@@ -5,7 +5,9 @@ that succeeded, the margin, the type fingerprint and the SHA-256 of the certific
 search is deterministic, so ``verify`` rebuilds the certificate from the committed catalogue,
 checks it in exact arithmetic and compares the hash. A rebuilt certificate that passes every
 check is a valid proof for its type even if its hash differs (another solver build): the
-solver only proposes the rational data.
+solver only proposes the rational data. ``archive`` writes the rebuilt certificates in the
+compact format of :mod:`inscribed.certify.archive` for deposit, and ``check_archive`` checks
+such files exactly without a solver.
 """
 
 from __future__ import annotations
@@ -13,20 +15,23 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import shutil
+import tarfile
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import asdict, dataclass
 from fractions import Fraction
 from multiprocessing.pool import Pool
 from pathlib import Path
 
-from ..certify import ConvexityCertificate, ConvexityVerifier
+from ..certify import ConvexityCertificate, ConvexityVerifier, archive
 from ..certify.convexity import canonical_json
 from ..sos import ROUTES, ConvexitySearch
 from ..store.provenance import capture
 from .catalogue import SHARD, TypeCatalogue, is_cycle_join
 
 DONE = ("proved", "winner")
+INDEX_HEADER = "label\troute\tsha256\tledger\tbytes"
 
 
 def below_two_pentagons(bound: Fraction) -> bool:
@@ -173,15 +178,66 @@ def _certify_job(job):
     return certify(label, bound, routes, winner)
 
 
+def _failures(cc: ConvexityCertificate, bound: Fraction) -> list[str]:
+    """Every exact check of a stored certificate against the catalogue; empty if it holds."""
+    catalogue, verifier = _CONTEXT["catalogue"], _CONTEXT["verifier"]
+    if cc.label not in catalogue:
+        return ["label not in the catalogue"]
+    failures = [] if cc.bound == bound else [f"bound {cc.bound} is not {bound}"]
+    if tuple(cc.certificate.facets) != catalogue.facets(cc.label):
+        failures.append("facets differ from the catalogue")
+    return failures + verifier.check(cc).failures()
+
+
 def _check_file(job):
     path, bound = job
     raw = Path(path).read_bytes()
     cc = ConvexityCertificate.from_json(json.loads(gzip.decompress(raw) if path.endswith(".gz")
                                                    else raw))
-    catalogue, verifier = _CONTEXT["catalogue"], _CONTEXT["verifier"]
-    same = (cc.label in catalogue and cc.bound == bound
-            and tuple(cc.certificate.facets) == catalogue.facets(cc.label))
-    return cc.label, same and verifier.check(cc).ok, bool(cc.multipliers), cc.digest()
+    return cc.label, not _failures(cc, bound), bool(cc.multipliers), cc.digest()
+
+
+def _archive_job(job):
+    label, bound, route = job
+    cc = certify(label, bound, (route,)).certificate
+    return label, None if cc is None else (cc.digest(), archive.encode(cc))
+
+
+def _check_archived(job):
+    """Decode the file at (path, offset, size) and check it; the SHA-256 is recomputed."""
+    name, path, offset, size, bound = job
+    with open(path, "rb") as fh:
+        fh.seek(offset)
+        raw = fh.read(size)
+    try:
+        cc, claimed = archive.decode(raw)
+    except Exception as exc:
+        return name, None, None, [f"unreadable: {type(exc).__name__}: {exc}"]
+    sha = cc.digest()
+    failures = [] if sha == claimed else ["SHA-256 differs from the file header"]
+    return name, cc.label, sha, failures + _failures(cc, bound)
+
+
+def _fixed_metadata(info: tarfile.TarInfo) -> tarfile.TarInfo:
+    info.uid = info.gid = info.mtime = 0
+    info.uname = info.gname = ""
+    info.mode = 0o644
+    return info
+
+
+def archived_files(paths: Iterable[Path]) -> Iterator[tuple[str, Path, int, int]]:
+    """(name, path, offset, size) of every certificate in folders, files and .tar bundles."""
+    for path in map(Path, paths):
+        if path.is_dir():
+            yield from archived_files(sorted(p for p in path.rglob("*") if p.is_file() and (
+                p.name.endswith(archive.SUFFIX) or p.suffix == ".tar")))
+        elif path.suffix == ".tar":
+            with tarfile.open(path) as tar:
+                for m in tar:
+                    if m.isfile() and m.name.endswith(archive.SUFFIX):
+                        yield f"{path}:{m.name}", path, m.offset_data, m.size
+        else:
+            yield str(path), path, 0, path.stat().st_size
 
 
 class ConvexCampaign:
@@ -256,6 +312,102 @@ class ConvexCampaign:
                     write.mkdir(parents=True, exist_ok=True)
                     (write / f"{label}.cert.json").write_bytes(canonical_json(cc.to_json()))
         self.log(" ".join(f"{k}: {len(v)}" for k, v in result.items()))
+        return result
+
+    def archive(self, labels: list[str], out: Path) -> dict[str, list[str]]:
+        """Rebuild the proved labels as OUT/certificates/SHARD/LABEL.cert.xz, resumably, and
+        bundle each shard into OUT/SHARD.tar once every proved label of it is written.
+        OUT/index.tsv gives the label, route, SHA-256, ledger match and size of each file."""
+        entries = self.ledger.entries()
+        proved = {label for label, e in entries.items()
+                  if e.status == "proved" and self.done(e, label)}
+
+        def shard(label: str) -> str:
+            return self.ledger._stem(label).name
+
+        def path(label: str) -> Path:
+            return out / "certificates" / shard(label) / f"{label}{archive.SUFFIX}"
+
+        todo = [label for label in dict.fromkeys(labels) if label in proved
+                and not path(label).exists() and not (out / f"{shard(label)}.tar").exists()]
+        out.mkdir(parents=True, exist_ok=True)
+        index = out / "index.tsv"
+        self.log(f"{len(labels)} labels, {len(todo)} to write, out {out}")
+        result: dict[str, list[str]] = {"match": [], "differ": [], "failed": []}
+        jobs = [(label, self.bound, entries[label].route) for label in todo]
+        with self._pool() as pool, index.open("a") as fh:
+            for k, (label, built) in enumerate(pool.imap_unordered(_archive_job, jobs), 1):
+                if built is None:
+                    result["failed"].append(label)
+                    self.log(f"{k}/{len(todo)} {label}: failed to rebuild")
+                    continue
+                sha, raw = built
+                match = "match" if sha == entries[label].sha256 else "differ"
+                result[match].append(label)
+                fh.write(f"{label}\t{entries[label].route}\t{sha}\t{match}\t{len(raw)}\n")
+                fh.flush()
+                target = path(label)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.with_suffix(".part").write_bytes(raw)
+                target.with_suffix(".part").rename(target)
+                self.log(f"[{time.strftime('%H:%M:%S')}] {k}/{len(todo)} {label}: "
+                         f"{len(raw) / 1024:.0f} KB, {match}")
+        self._bundle(out, proved, shard, path)
+        rows: dict[str, str] = {}
+        for line in index.read_text().splitlines():
+            if not line.startswith(INDEX_HEADER):
+                rows[line.split("\t", 1)[0]] = line
+        index.write_text(INDEX_HEADER + "\n" + "".join(
+            rows[label] + "\n" for label in sorted(rows, key=self.catalogue.index)))
+        self.log(" ".join(f"{k}: {len(v)}" for k, v in result.items()))
+        return result
+
+    def _bundle(self, out: Path, proved: set[str], shard: Callable[[str], str],
+                path: Callable[[str], Path]) -> None:
+        """Tar every shard folder that holds all proved labels of its shard, in label order and
+        with fixed metadata, then remove the folder."""
+        groups: dict[str, list[str]] = {}
+        for label in sorted(proved, key=self.catalogue.index):
+            groups.setdefault(shard(label), []).append(label)
+        for name, members in groups.items():
+            tar_path = out / f"{name}.tar"
+            if tar_path.exists() or not all(path(label).exists() for label in members):
+                continue
+            part = tar_path.with_suffix(".tar.part")
+            with tarfile.open(part, "w", format=tarfile.PAX_FORMAT) as tar:
+                for label in members:
+                    tar.add(path(label), arcname=f"{name}/{label}{archive.SUFFIX}",
+                            filter=_fixed_metadata)
+            part.rename(tar_path)
+            shutil.rmtree(path(members[0]).parent)
+            self.log(f"bundled {tar_path.name}: {len(members)} certificates")
+
+    def check_archive(self, paths: list[Path], expected: list[str] | None = None
+                      ) -> dict[str, list[str]]:
+        """Check every archived certificate exactly. A hash that differs from the ledger is
+        reported but is no failure; every label in ``expected`` must pass."""
+        entries = self.ledger.entries()
+        result: dict[str, list[str]] = {"passed": [], "differ": [], "failed": [],
+                                        "missing": []}
+        jobs = ((name, p, offset, size, self.bound)
+                for name, p, offset, size in archived_files(paths))
+        started = time.time()
+        with self._pool() as pool:
+            for k, (name, label, sha, failures) in enumerate(
+                    pool.imap_unordered(_check_archived, jobs, chunksize=4), 1):
+                if failures:
+                    result["failed"].append(label or name)
+                    self.log(f"{name}: FAILED {', '.join(failures)}")
+                    continue
+                result["passed"].append(label)
+                if label not in entries or entries[label].sha256 != sha:
+                    result["differ"].append(label)
+                if k % 1000 == 0:
+                    self.log(f"[{time.strftime('%H:%M:%S')}] {k} checked")
+        passed = set(result["passed"])
+        result["missing"] = [label for label in expected or () if label not in passed]
+        self.log(" ".join(f"{k}: {len(v)}" for k, v in result.items())
+                 + f" ({time.time() - started:.0f}s)")
         return result
 
     def complete(self, audit: dict) -> bool:

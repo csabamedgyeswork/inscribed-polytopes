@@ -9,10 +9,15 @@
     python scripts/eliminate_convex.py verify --labels firsching-10-7 --write /tmp/certs
     python scripts/eliminate_convex.py verify --complete --workers 14
     python scripts/eliminate_convex.py stats
+    python scripts/eliminate_convex.py archive --sample 50 --workers 14  # compact files to --out
+    python scripts/eliminate_convex.py archive --workers 14              # every proved type
+    python scripts/eliminate_convex.py check OUT --complete --workers 14 # check them, no solver
 
 Everything is written to results/certificates/d4-n10/: the exact type catalogue (types/),
 audit.json, manifest.json and the ledger (ledger/). Certificates are not stored; ``verify``
 rebuilds them from the catalogue, the bound and the recorded route, and checks them exactly.
+``archive`` rebuilds them into .cert.xz files under --out, bundled per ledger shard into .tar
+files for deposit; ``check`` checks such folders, files or .tar bundles in exact arithmetic.
 The input is Firsching's list data/polytopalsimplicialspheres10_4.txt (scripts/setup_data.py),
 needed only by ``catalogue``; its SHA-256 is pinned.
 """
@@ -58,8 +63,9 @@ def margins_from_summaries(directory: Path) -> dict[str, float]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=["catalogue", "audit", "import", "run", "verify",
-                                            "stats"])
-    parser.add_argument("paths", nargs="*", type=Path, help="certificate folders for import")
+                                            "archive", "check", "stats"])
+    parser.add_argument("paths", nargs="*", type=Path,
+                        help="certificate folders for import; folders, files or .tar for check")
     parser.add_argument("--bound", default=str(BOUND), help="volume bound, exact")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--range", nargs=2, type=int, metavar=("START", "STOP"))
@@ -70,6 +76,8 @@ def main() -> int:
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--complete", action="store_true")
     parser.add_argument("--write", type=Path, help="also save rebuilt certificates here")
+    parser.add_argument("--out", type=Path, help="archive folder",
+                        default=Path.home() / "Desktop" / "inscribed-certificates-d4-n10")
     parser.add_argument("--results", type=Path, default=certificate_dir(D, N))
     args = parser.parse_args()
 
@@ -107,6 +115,15 @@ def main() -> int:
         if args.complete:
             return 0 if campaign.complete(json.loads((root / "audit.json").read_text())) else 1
         result = campaign.verify(labels, args.write)
+        return 0 if not result["failed"] and not result["missing"] else 1
+    elif args.command == "archive":
+        return 1 if campaign.archive(labels or catalogue.labels(), args.out)["failed"] else 0
+    elif args.command == "check":
+        expected = None
+        if args.complete:
+            winner = json.loads((root / "audit.json").read_text())["winner"]
+            expected = [label for label in catalogue.labels() if label != winner]
+        result = campaign.check_archive(args.paths, expected)
         return 0 if not result["failed"] and not result["missing"] else 1
     print(json.dumps(campaign.stats(), indent=1))
     return 0
