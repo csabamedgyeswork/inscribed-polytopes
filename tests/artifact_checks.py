@@ -4,7 +4,7 @@ That group is a second bibliography whose entries are paths in this repository
 rather than papers, so its links rot silently whenever a file is renamed or a
 citation key is mistyped. These checks keep it closed on both sides: every
 \\artref resolves to an entry, every entry is cited at least once, and every
-path both exists and would survive a push. Each paper subclasses
+path is in the tree of the pinned commit. Each paper subclasses
 ``ArtifactChecks`` with its own ``PAPER``.
 """
 
@@ -85,26 +85,23 @@ class ArtifactChecks:
             with self.subTest(key=key):
                 self.assertIn(key, cited, f"entry {key} is never cited")
 
-    def test_every_path_exists(self):
-        for key, path in self._paths().items():
-            with self.subTest(key=key):
-                self.assertTrue((ROOT / path).exists(), f"{path} does not exist")
+    def _git(self, *args: str) -> int:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True).returncode
 
-    def test_no_path_is_ignored_by_git(self):
-        """An ignored path is absent from the pushed tree, so its link would
-        404. Merely uncommitted paths are fine; they are about to be pushed."""
+    def test_every_path_is_in_the_pinned_tree(self):
+        """The links point into \\repocommit, not the working tree, so a path removed
+        later still resolves; an ignored or uncommitted path would 404."""
+        commit = self._macro("repocommit")
+        if self._git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"):
+            self.skipTest(f"{commit} is not available locally; run git fetch --tags")
         for key, path in self._paths().items():
             with self.subTest(key=key):
-                ignored = subprocess.run(
-                    ["git", "check-ignore", "-q", path],
-                    cwd=ROOT,
-                    capture_output=True,
-                )
-                self.assertNotEqual(ignored.returncode, 0, f"{path} is gitignored")
+                self.assertEqual(self._git("cat-file", "-e", f"{commit}:{path}"), 0,
+                                 f"{path} is not in {commit}")
 
     def _macro(self, name: str) -> str:
         found = re.search(rf"\\newcommand\{{\\{name}\}}\{{([^}}]*)\}}", self._main())
-        self.assertIsNotNone(found, f"\\{name} is not defined")
+        assert found is not None, f"\\{name} is not defined"
         return found.group(1)
 
     def test_the_base_and_commit_are_defined_once(self):

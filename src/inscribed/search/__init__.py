@@ -10,7 +10,6 @@ from .initializers import (
 )
 from .maximize import MaximizeOutcome, maximize_type
 from .multistart import MultiStartSearch
-from .sweep import TypeResult, TypeSweep
 
 __all__ = [
     "ChainedInitializer",
@@ -25,7 +24,5 @@ __all__ = [
     "RandomInitializer",
     "SearchResult",
     "Solver",
-    "TypeResult",
-    "TypeSweep",
     "maximize_type",
 ]

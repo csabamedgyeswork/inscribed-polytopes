@@ -1,6 +1,6 @@
-"""Build vendored plantri and fetch external enumeration data into data/.
+"""Fetch Firsching's realisations of the simplicial 4-polytopes into data/.
 
-Usage:  python scripts/setup_data.py [--skip-download]
+Usage:  python scripts/setup_data.py
 """
 
 from __future__ import annotations
@@ -11,7 +11,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLANTRI_DIR = ROOT / "vendor" / "plantri"
 DATA_DIR = ROOT / "data"
 
 # Rational realisations of every simplicial 4-polytope with n vertices, most of
@@ -21,23 +20,6 @@ FIRSCHING_BASE = "ftp://ftp.imp.fu-berlin.de/pub/moritz/inscribe"
 FIRSCHING_FILES = {
     n: f"polytopalsimplicialspheres{n}_4.txt" for n in range(5, 11)
 }
-
-
-def build_plantri() -> Path:
-    binary = PLANTRI_DIR / "plantri"
-    source = PLANTRI_DIR / "plantri.c"
-    if binary.exists() and binary.stat().st_mtime >= source.stat().st_mtime:
-        print(f"plantri already built: {binary}")
-        return binary
-    print(f"compiling {source.name} ...")
-    subprocess.run(
-        ["cc", "-O3", "-o", str(binary), str(source)], check=True, cwd=PLANTRI_DIR
-    )
-    count = subprocess.run(
-        [str(binary), "-u", "10"], capture_output=True, text=True, check=True
-    )
-    print(f"  {count.stderr.strip() or count.stdout.strip()}")
-    return binary
 
 
 def fetch(url: str, target: Path, *, timeout: int = 300) -> bool:
@@ -72,14 +54,7 @@ def download_firsching() -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--skip-download", action="store_true",
-                        help="build plantri only, do not fetch Firsching data")
-    args = parser.parse_args()
-    build_plantri()
-    if args.skip_download:
-        print("skipping download")
-        return 0
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
     got = download_firsching()
     if got != len(FIRSCHING_FILES):
         print(

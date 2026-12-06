@@ -12,7 +12,6 @@ import numpy as np
 from ..combinatorics import OrientedComplex
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
-PLANTRI = ROOT / "vendor" / "plantri" / "plantri"
 DATA_DIR = ROOT / "data"
 
 

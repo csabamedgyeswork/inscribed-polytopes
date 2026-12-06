@@ -1,7 +1,7 @@
 """Exact verification of sum-of-squares certificates, with no solver dependency.
 
 Everything here uses rational arithmetic only; importing this package never
-imports cvxpy or the numerical search. The verifier in
+imports the solver or the numerical search. The verifier in
 :mod:`inscribed.certify.verify` is the part of the codebase a proof relies on.
 """
 

@@ -23,12 +23,12 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import pytest
+from tests.papers.maxvol_d4.test_eight import exact_facets, rational_points
 
 from inscribed.certify import CertificateVerifier, ExactCertificate, cyclic_types, facet_sets
 from inscribed.enumeration import FirschingSource
 from inscribed.sos import enumerated_types
 from inscribed.store import certificate_dir
-from tests.papers.maxvol_d4.test_eight import exact_facets, rational_points
 
 ROOT = Path(__file__).resolve().parents[3]
 PAPER = ROOT / "papers" / "maxvol-d4-n9"
@@ -81,9 +81,9 @@ def canonical(facets: set[frozenset[int]], n: int) -> tuple[int, ...]:
 
 def join_facets(cycle_a: list[int], cycle_b: list[int]) -> set[frozenset[int]]:
     """The facets of the join of two cycles."""
-    m, l = len(cycle_a), len(cycle_b)
-    return {frozenset({cycle_a[i], cycle_a[(i + 1) % m], cycle_b[j], cycle_b[(j + 1) % l]})
-            for i in range(m) for j in range(l)}
+    m, k = len(cycle_a), len(cycle_b)
+    return {frozenset({cycle_a[i], cycle_a[(i + 1) % m], cycle_b[j], cycle_b[(j + 1) % k]})
+            for i in range(m) for j in range(k)}
 
 
 class NinePoints(unittest.TestCase):
@@ -111,7 +111,7 @@ class TestFirschingData(NinePoints):
     1142 lines ... The facets of firsching-9-10 are exactly those of J_{4,5} for the
     4-cycle (1, 3, 6, 4) and the 5-cycle (0, 2, 8, 7, 5).' The paper needs no claim about
     inscribability; the two realisations off the sphere are checked because the loader
-    skips them and scripts/eliminate_non_inscribable.py certifies them."""
+    skips them."""
 
     def test_printed(self):
         paper = text()

@@ -1,15 +1,16 @@
-"""Per-type elimination campaigns: screen types, then certify rivals below a bound.
+"""Per-type elimination campaigns: certify every rival type below a volume bound.
 
-``Campaign`` uses the level-2 SOS pipeline of :mod:`inscribed.sos` and stores certificates
-per type in ``results/certificates``. ``ConvexCampaign`` adds convexity multipliers, works
-from an exact committed ``TypeCatalogue`` and records a ``Ledger`` instead of certificates,
-which are rebuilt and checked exactly on demand. ``Replication`` proves the stored
-certificates of ``Campaign`` again with the convexity routes. All resume where they stopped.
+``ConvexCampaign`` works from an exact committed ``TypeCatalogue`` and records a ``Ledger``
+of convexity certificates, which are rebuilt and checked exactly on demand or archived. The
+types that are not eliminated are the ``Maximiser`` types of the case; ``CASES`` gives the
+data, bound and maximisers of d = 4 with n = 7, 8, 9, 10. The campaign resumes where it
+stopped.
 """
 
-from .campaign import Attempt, Campaign, Status
-from .catalogue import ExactHull, TypeCatalogue, canonical_form, is_cycle_join
+from .cases import CASES, Case
+from .catalogue import ExactHull, TypeCatalogue, canonical_form, is_cycle_join, winners
 from .convex import (
+    AtMost,
     ConvexCampaign,
     Ledger,
     LedgerEntry,
@@ -18,10 +19,9 @@ from .convex import (
     prove,
     single_threaded_blas,
 )
-from .replication import AtMost, ReplicaEntry, Replication
-from .screening import Screening
+from .maximisers import BelowMaximiser, Maximiser
 
-__all__ = ["AtMost", "Attempt", "Campaign", "ConvexCampaign", "ExactHull", "Ledger",
-           "LedgerEntry", "Proof", "ReplicaEntry", "Replication", "Screening", "Status",
-           "TypeCatalogue", "below_two_pentagons", "canonical_form", "is_cycle_join", "prove",
-           "single_threaded_blas"]
+__all__ = ["AtMost", "BelowMaximiser", "CASES", "Case", "ConvexCampaign", "ExactHull",
+           "Ledger", "LedgerEntry", "Maximiser", "Proof", "TypeCatalogue",
+           "below_two_pentagons", "canonical_form", "is_cycle_join", "prove",
+           "single_threaded_blas", "winners"]

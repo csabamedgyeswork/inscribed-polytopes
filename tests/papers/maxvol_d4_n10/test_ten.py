@@ -28,15 +28,19 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import pytest
+from tests.papers.maxvol_d4_n9.test_nine import join_facets
 
 from inscribed.certify import ConvexityCertificate, ConvexityVerifier
-from inscribed.elimination import ConvexCampaign, Ledger, TypeCatalogue
-from inscribed.elimination.catalogue import (ExactHull, canonical_form, is_cycle_join,
-                                             rational_points)
+from inscribed.elimination import CASES, ConvexCampaign, Ledger, TypeCatalogue, winners
+from inscribed.elimination.catalogue import (
+    ExactHull,
+    canonical_form,
+    is_cycle_join,
+    rational_points,
+)
 from inscribed.elimination.convex import below_two_pentagons
 from inscribed.enumeration import FirschingSource
 from inscribed.store import certificate_dir
-from tests.papers.maxvol_d4_n9.test_nine import join_facets
 
 ROOT = Path(__file__).resolve().parents[3]
 PAPER = ROOT / "papers" / "maxvol-d4-n10"
@@ -63,8 +67,8 @@ def catalogue() -> TypeCatalogue:
 
 def campaign() -> ConvexCampaign:
     c = catalogue()
-    return ConvexCampaign(c, Ledger(RESULTS / "ledger", c), BOUND, workers=WORKERS,
-                          log=lambda _: None)
+    return ConvexCampaign(c, Ledger(RESULTS / "ledger", c), BOUND, CASES[10].maximisers,
+                          workers=WORKERS, log=lambda _: None)
 
 
 def rivals() -> list[str]:
@@ -132,10 +136,17 @@ class TestCatalogue(unittest.TestCase):
         self.assertEqual(self.audit["distinct_canonical_forms"], TYPES)
         self.assertEqual(self.audit["winner"], WINNER)
         self.assertEqual(self.audit["winner_candidates"], [WINNER])
+        self.assertEqual(winners(self.audit), [WINNER])
 
     def test_winner_is_the_join_of_the_printed_cycles(self):
         facets = {frozenset(f) for f in self.catalogue.facets(WINNER)}
         self.assertEqual(facets, join_facets(*CYCLES))
+
+    def test_case_maximiser_has_the_winner_type(self):
+        (maximiser,) = CASES[10].maximisers
+        self.assertTrue(maximiser.matches(self.catalogue.facets(WINNER), 10))
+        self.assertEqual(CASES[10].bound, BOUND)
+        self.assertEqual(CASES[10].data_sha256, DATA_SHA256)
 
     def test_canonical_form_is_invariant(self):
         """The direction the proof needs: relabelled types keep their canonical form, so
