@@ -15,6 +15,7 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import os
 import shutil
 import tarfile
 import time
@@ -26,12 +27,21 @@ from pathlib import Path
 
 from ..certify import ConvexityCertificate, ConvexityVerifier, archive
 from ..certify.convexity import canonical_json
-from ..sos import ROUTES, ConvexitySearch
+from ..combinatorics import OrientedComplex
+from ..sos import DEFAULT_ROUTES, ROUTE_REGISTRY, ConvexitySearch
 from ..store.provenance import capture
 from .catalogue import SHARD, TypeCatalogue, is_cycle_join
 
 DONE = ("proved", "winner")
 INDEX_HEADER = "label\troute\tsha256\tledger\tbytes"
+
+
+def single_threaded_blas() -> None:
+    """One BLAS thread per process for the worker pools created afterwards: they are spawned
+    and read these variables when they load numpy. Each solve is small, so threads in every
+    worker only contend for the cores."""
+    for name in ("VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+        os.environ.setdefault(name, "1")
 
 
 def below_two_pentagons(bound: Fraction) -> bool:
@@ -135,30 +145,29 @@ def _init(directory: str, prefix: str, d: int, n: int, threshold) -> None:
         resolvers=(catalogue.resolver,), threshold=threshold))
 
 
-def certify(label: str, bound: Fraction, routes: tuple[str, ...] = ROUTES,
-            winner: tuple[int, int] = (5, 5)) -> Outcome:
+@dataclass(frozen=True)
+class Proof:
+    """The outcome of searching the routes for one type: the certificate that passed every
+    exact check and its route and margin, or None; every attempt and error on the way."""
+
+    certificate: ConvexityCertificate | None
+    route: str | None
+    margin: float | None
+    attempts: tuple[tuple[str, float], ...]
+    errors: tuple[str, ...]
+
+
+def prove(cx: OrientedComplex, label: str, bound: Fraction, routes: tuple[str, ...],
+          verifier: ConvexityVerifier) -> Proof:
     """Search the routes in order; the first certificate that passes every exact check wins.
     An error in a route is recorded and the next route is tried, so one type cannot stop a
     campaign."""
-    catalogue, verifier = _CONTEXT["catalogue"], _CONTEXT["verifier"]
-    started = time.time()
     attempts: list[tuple[str, float]] = []
     errors: list[str] = []
-    facets = catalogue.facets(label)
-
-    def entry(status, route=None, margin=None, sha=None):
-        return LedgerEntry(label, str(bound), status, route,
-                           None if margin is None else round(margin, 6), sha,
-                           catalogue.fingerprint(label), round(time.time() - started, 1),
-                           tuple(attempts), "; ".join(errors) or None)
-
-    if is_cycle_join(facets, catalogue.n, *winner):
-        return Outcome(entry("winner"), None)
     try:
-        search = ConvexitySearch(catalogue.complex(label), bound, label)
+        search = ConvexitySearch(cx, bound, label)
     except Exception as exc:
-        errors.append(f"setup: {type(exc).__name__}: {exc}")
-        return Outcome(entry("failed"), None)
+        return Proof(None, None, None, (), (f"setup: {type(exc).__name__}: {exc}",))
     for route in routes:
         try:
             solution = search.solve(route)
@@ -167,15 +176,38 @@ def certify(label: str, bound: Fraction, routes: tuple[str, ...] = ROUTES,
                 continue
             cc = search.round_exact(solution, route)
             if verifier.check(cc).ok:
-                return Outcome(entry("proved", route, solution.margin, cc.digest()), cc)
+                return Proof(cc, route, solution.margin, tuple(attempts), tuple(errors))
         except Exception as exc:
             errors.append(f"{route}: {type(exc).__name__}: {exc}")
-    return Outcome(entry("failed"), None)
+    return Proof(None, None, None, tuple(attempts), tuple(errors))
+
+
+def certify(label: str, bound: Fraction, routes: tuple[str, ...] = DEFAULT_ROUTES,
+            winner: tuple[int, int] = (5, 5)) -> Outcome:
+    """Prove one type of the catalogue below ``bound``, unless it is the winner."""
+    catalogue, verifier = _CONTEXT["catalogue"], _CONTEXT["verifier"]
+    started = time.time()
+
+    def entry(status, proof=Proof(None, None, None, (), ())):
+        cc = proof.certificate
+        return LedgerEntry(label, str(bound), status, proof.route,
+                           None if proof.margin is None else round(proof.margin, 6),
+                           None if cc is None else cc.digest(), catalogue.fingerprint(label),
+                           round(time.time() - started, 1), proof.attempts,
+                           "; ".join(proof.errors) or None)
+
+    if is_cycle_join(catalogue.facets(label), catalogue.n, *winner):
+        return Outcome(entry("winner"), None)
+    proof = prove(catalogue.complex(label), label, bound, routes, verifier)
+    return Outcome(entry("proved" if proof.certificate else "failed", proof), proof.certificate)
 
 
 def _certify_job(job):
-    label, bound, routes, winner = job
-    return certify(label, bound, routes, winner)
+    """The outcome, with the certificate only if ``keep``: unpickling its Fractions in the
+    parent would otherwise cost more than the solve."""
+    label, bound, routes, winner, keep = job
+    outcome = certify(label, bound, routes, winner)
+    return outcome if keep else Outcome(outcome.entry, None)
 
 
 def _failures(cc: ConvexityCertificate, bound: Fraction) -> list[str]:
@@ -268,13 +300,13 @@ class ConvexCampaign:
                 and (retry_failed or label not in entries or entries[label].status != "failed"
                      or Fraction(entries[label].bound) != self.bound)]
 
-    def run(self, labels: list[str], *, routes: tuple[str, ...] = ROUTES,
+    def run(self, labels: list[str], *, routes: tuple[str, ...] = DEFAULT_ROUTES,
             retry_failed: bool = False) -> dict[str, int]:
         todo = self.pending(labels, retry_failed)
         self.log(f"{len(labels)} labels, {len(labels) - len(todo)} already done")
         counts: dict[str, int] = {}
         with self._pool() as pool:
-            jobs = [(label, self.bound, routes, self.winner) for label in todo]
+            jobs = [(label, self.bound, routes, self.winner, False) for label in todo]
             for k, outcome in enumerate(pool.imap_unordered(_certify_job, jobs), 1):
                 e = outcome.entry
                 self.ledger.append(e)
@@ -300,14 +332,15 @@ class ConvexCampaign:
             elif e is None or not self.done(e, label):
                 result["missing"].append(label)
             else:
-                jobs.append((label, self.bound, (e.route,), self.winner))
+                jobs.append((label, self.bound, (e.route,), self.winner, write is not None))
         with self._pool() as pool:
             for outcome in pool.imap_unordered(_certify_job, jobs):
                 label, cc = outcome.entry.label, outcome.certificate
-                if cc is None:
+                if outcome.entry.status != "proved":
                     result["failed"].append(label)
                     continue
-                result["match" if cc.digest() == entries[label].sha256 else "differ"].append(label)
+                match = outcome.entry.sha256 == entries[label].sha256
+                result["match" if match else "differ"].append(label)
                 if write is not None:
                     write.mkdir(parents=True, exist_ok=True)
                     (write / f"{label}.cert.json").write_bytes(canonical_json(cc.to_json()))
@@ -463,5 +496,5 @@ class ConvexCampaign:
     def manifest(self, data_sha256: str) -> dict:
         return {"bound": str(self.bound), "data_sha256": data_sha256,
                 "catalogue_sha256": self.catalogue.sha256(), "types": len(self.catalogue),
-                "routes": list(ROUTES), "denominator": 10**9,
+                "routes": [asdict(r) for r in ROUTE_REGISTRY.values()], "denominator": 10**9,
                 "versions": {**capture(), "scs": __import__("scs").__version__}}
