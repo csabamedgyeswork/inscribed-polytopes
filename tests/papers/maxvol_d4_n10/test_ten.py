@@ -28,15 +28,19 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import pytest
+from tests.papers.maxvol_d4_n9.test_nine import join_facets
 
 from inscribed.certify import ConvexityCertificate, ConvexityVerifier
 from inscribed.elimination import ConvexCampaign, Ledger, TypeCatalogue
-from inscribed.elimination.catalogue import (ExactHull, canonical_form, is_cycle_join,
-                                             rational_points)
+from inscribed.elimination.catalogue import (
+    ExactHull,
+    canonical_form,
+    is_cycle_join,
+    rational_points,
+)
 from inscribed.elimination.convex import below_two_pentagons
 from inscribed.enumeration import FirschingSource
 from inscribed.store import certificate_dir
-from tests.papers.maxvol_d4_n9.test_nine import join_facets
 
 ROOT = Path(__file__).resolve().parents[3]
 PAPER = ROOT / "papers" / "maxvol-d4-n10"

@@ -1,7 +1,7 @@
 """Rebuild the stored level-2 certificates of a case with the convexity routes, resumably.
 
 ``Replication`` reads every ``LABEL.certificate.json.gz`` of ``results/certificates/dD-nNN``
-(written by :class:`~inscribed.elimination.Campaign` with Clarabel), takes its facets and
+(found with Clarabel by the first campaigns), takes its facets and
 volume bound, and proves the same bound again with the routes of
 :mod:`inscribed.sos.convexity`. Each new certificate passes every exact check, the type
 check against an exact catalogue of Firsching's list (built once under OUT) or the cyclic

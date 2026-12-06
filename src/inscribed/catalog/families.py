@@ -7,7 +7,7 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 
-from ..combinatorics import OrientedComplex, bipyramid, simplex
+from ..combinatorics import OrientedComplex, simplex
 
 
 def regular_polygon(m: int, *, offset: float = 0.0) -> np.ndarray:
@@ -83,35 +83,9 @@ class CrossPolytope(ConfigurationFamily):
         return 2.0**d / math.factorial(d)
 
 
-class Bipyramid(ConfigurationFamily):
-    """Double ``m``-pyramid with the belt on the equator; its class maximum."""
-
-    name = "bipyramid"
-
-    def build(self, m: int) -> np.ndarray:
-        belt = regular_polygon(m)
-        rows = [[p[0], p[1], 0.0] for p in belt]
-        rows += [[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]]
-        return np.array(rows)
-
-    def parameters_for(self, n: int, d: int) -> dict:
-        if d != 3:
-            raise ValueError("bipyramids are three-dimensional")
-        return {"m": n - 2}
-
-    def closed_form_volume(self, m: int) -> float:
-        return (m / 3) * math.sin(2 * math.pi / m)
-
-    def complex(self, m: int) -> OrientedComplex:
-        return bipyramid(m)
-
-
 class OrthogonalPolygonPair(ConfigurationFamily):
-    """Regular ``m``-gon and ``k``-gon in orthogonal 2-planes of ``R^4``.
-
-    ``vol_4(m, k) = (m k / 24) sin(2 pi / m) sin(2 pi / k)``; see
-    papers/sweep/sections/results-4d.tex.
-    """
+    """Regular ``m``-gon and ``k``-gon in orthogonal 2-planes of ``R^4``, with
+    ``vol_4(m, k) = (m k / 24) sin(2 pi / m) sin(2 pi / k)``."""
 
     name = "orthogonal polygon pair"
 
@@ -139,46 +113,3 @@ class OrthogonalPolygonPair(ConfigurationFamily):
         if m < 3 or k < 3:
             raise ValueError("both polygons must have at least 3 vertices")
         return (m * k / 24) * math.sin(2 * math.pi / m) * math.sin(2 * math.pi / k)
-
-
-# The user's class 1, verbatim from the original problem statement, in their
-# own 1-based labelling: the triaugmented triangular prism (Johnson solid J51).
-TRIAUGMENTED_PRISM_FACETS = (
-    (6, 2, 3), (6, 3, 4), (6, 5, 2), (6, 4, 5),
-    (9, 4, 3), (9, 3, 8), (9, 8, 7), (9, 7, 4),
-    (1, 5, 7), (1, 7, 8), (1, 8, 2), (1, 2, 5),
-    (4, 7, 5), (8, 3, 2),
-)
-
-
-class TriaugmentedPrism(ConfigurationFamily):
-    """The Hoehner--Ledford maximiser for 9 vertices on S^2, arXiv:2608.04392."""
-
-    name = "triaugmented triangular prism"
-
-    def build(self) -> np.ndarray:
-        h = math.sqrt(2 * math.sqrt(3) - 3)
-        r = math.sqrt(3) - 1
-
-        def at(az_deg: float, rad: float, z: float):
-            t = math.radians(az_deg)
-            return [rad * math.cos(t), rad * math.sin(t), z]
-
-        rows = {
-            4: at(60, r, h), 3: at(60, r, -h),
-            7: at(180, r, h), 8: at(180, r, -h),
-            5: at(300, r, h), 2: at(300, r, -h),
-            6: at(0, 1, 0), 9: at(120, 1, 0), 1: at(240, 1, 0),
-        }
-        return np.array([rows[i + 1] for i in range(9)])
-
-    def parameters_for(self, n: int, d: int) -> dict:
-        if (n, d) != (9, 3):
-            raise ValueError("the triaugmented prism has 9 vertices in R^3")
-        return {}
-
-    def closed_form_volume(self) -> float:
-        return 3 * math.sqrt(2 * math.sqrt(3) - 3)
-
-    def complex(self) -> OrientedComplex:
-        return OrientedComplex.from_labels(TRIAUGMENTED_PRISM_FACETS, one_indexed=True)

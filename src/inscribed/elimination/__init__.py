@@ -1,13 +1,11 @@
-"""Per-type elimination campaigns: screen types, then certify rivals below a bound.
+"""Per-type elimination campaigns: certify every rival type below a volume bound.
 
-``Campaign`` uses the level-2 SOS pipeline of :mod:`inscribed.sos` and stores certificates
-per type in ``results/certificates``. ``ConvexCampaign`` adds convexity multipliers, works
-from an exact committed ``TypeCatalogue`` and records a ``Ledger`` instead of certificates,
-which are rebuilt and checked exactly on demand. ``Replication`` proves the stored
-certificates of ``Campaign`` again with the convexity routes. All resume where they stopped.
+``ConvexCampaign`` works from an exact committed ``TypeCatalogue`` and records a ``Ledger``
+of convexity certificates, which are rebuilt and checked exactly on demand or archived.
+``Replication`` proves the stored level-2 certificates of results/certificates again with
+the convexity routes. Both resume where they stopped.
 """
 
-from .campaign import Attempt, Campaign, Status
 from .catalogue import ExactHull, TypeCatalogue, canonical_form, is_cycle_join
 from .convex import (
     ConvexCampaign,
@@ -19,9 +17,7 @@ from .convex import (
     single_threaded_blas,
 )
 from .replication import AtMost, ReplicaEntry, Replication
-from .screening import Screening
 
-__all__ = ["AtMost", "Attempt", "Campaign", "ConvexCampaign", "ExactHull", "Ledger",
-           "LedgerEntry", "Proof", "ReplicaEntry", "Replication", "Screening", "Status",
-           "TypeCatalogue", "below_two_pentagons", "canonical_form", "is_cycle_join", "prove",
-           "single_threaded_blas"]
+__all__ = ["AtMost", "ConvexCampaign", "ExactHull", "Ledger", "LedgerEntry", "Proof",
+           "ReplicaEntry", "Replication", "TypeCatalogue", "below_two_pentagons",
+           "canonical_form", "is_cycle_join", "prove", "single_threaded_blas"]
