@@ -1,82 +1,175 @@
 # inscribed-polytopes
 
-Code and data for the maximum volume of a convex polytope with n vertices on the
-unit sphere of R^4, proved for n = 7, 8, 9 and 10 by exact sum-of-squares
-certificates. The project is managed with [poetry](https://python-poetry.org/).
+Computer-assisted proofs of the maximum volume of a convex polytope with n vertices
+inscribed in the unit sphere of R^4, for n = 7, 8, 9 and 10. Every step a proof relies on is
+an exact rational computation that a reviewer can repeat without trusting a numerical
+solver.
 
-    poetry install              # core, plus the dev tools
-    poetry install -E sos       # adds scs for the certificate search
-    poetry run python scripts/setup_data.py   # fetches Firsching's realisations into data/
-    poetry run pytest tests
+## The problem and the results
 
-The committed certificates make a clone about 370 MB. The code and data of the
-sweep paper (d = 3, and d = 4 for n <= 9 by search) were removed from `main`
-after the tags below; `git log -- scripts/sweep_types.py` finds them.
+Let v4(n) be the largest volume of a convex polytope with n vertices on the unit sphere
+S^3 of R^4. Every combinatorial type of simplicial 4-polytope with n vertices is a
+candidate; Firsching listed them all with rational coordinates (5 types for n = 7, 37 for
+n = 8, 1,142 for n = 9 and 162,004 for n = 10). For each n, one type attains the maximum, the
+join of two regular polygons in orthogonal planes, and every other type (a *rival*) is
+proved to have volume at most a bound strictly below it:
+
+| n | maximiser | v4(n) | rivals | bound on every rival |
+| --- | --- | --- | --- | --- |
+| 7 | triangle and square | √3/4 ≈ 0.43301 | 4 | 41/100 |
+| 8 | two squares (the cross-polytope) | 2/3 ≈ 0.66667 | 36 | 13/20 |
+| 9 | square and pentagon | 5√(10+2√5)/24 ≈ 0.79255 | 1,141 | 39/50 |
+| 10 | two pentagons | 25(10+2√5)/384 ≈ 0.94220 | 162,003 | 471/500 |
+
+The preprints are in `papers/` (`maxvol-d4` for n ≤ 8, `maxvol-d4-n9`, `maxvol-d4-n10`).
+
+## What a certificate proves
+
+For a type with facets F and vertices p_1, ..., p_n, D(p) = 4! · volume is a polynomial in
+the coordinates, and the convexity of the type is the polynomial inequalities
+A_{F,j}(p) ≥ 0 (vertex j lies on the inner side of facet F). A *convexity certificate* for
+the bound γ/4! is an identity of polynomials
+
+    γ − D(p) = Σ v(p)ᵀ Q v(p) + Σ_i h_i(p) (|p_i|² − 1) + Σ_{F,j} λ_{F,j}(p) A_{F,j}(p)
+
+with Q positive semidefinite and λ sums of squares. On any inscribed polytope of that type,
+the second sum vanishes and the others are non-negative, so the volume is at most γ/4!. All
+entries are rational; the identity, the positive semidefiniteness (by an exact LDLᵀ
+factorisation) and the facets of the type are checked in exact arithmetic.
+
+**Trust model.** A reviewer has to trust only `src/inscribed/certify/` (exact polynomials and
+the verifiers, no solver dependency) and the facets of each type, which are recomputed
+exactly from Firsching's rational vertices. The semidefinite solver (SCS) only proposes
+numbers; a certificate that fails any exact check is rejected.
+
+**Why only one type is left.** Each case lists its *maximisers* in
+`src/inscribed/elimination/cases.py`: explicit polytopes with rational vertices exactly on
+the sphere. Each maximiser's exact hull fixes its combinatorial type, and its exact volume is
+a lower bound on v4(n). The audit shows that the catalogue types are pairwise distinct (by
+canonical forms) and that each maximiser matches exactly one of them. The campaign then
+certifies every other type below a bound that is strictly smaller than a maximiser's volume.
+A case can have several maximisers of any type, not only joins.
+
+## Installing
+
+Python 3.10 or later and [poetry](https://python-poetry.org/). About 400 MB for the clone
+(mostly the committed n = 9 certificates of the preprint) and 85 MB for the data.
+
+    git clone https://github.com/csabamedgyeswork/inscribed-polytopes && cd inscribed-polytopes
+    poetry install -E sos                       # the package, scs and the dev tools
+    poetry run python scripts/setup_data.py     # Firsching's lists into data/ (FTP, curl)
+
+`setup_data.py` downloads `polytopalsimplicialspheresN_4.txt` for n = 5, ..., 10 from
+`ftp://ftp.imp.fu-berlin.de/pub/moritz/inscribe` (FTP must not be blocked). The campaign
+refuses a file whose SHA-256 differs from the one pinned in `cases.py`.
+
+## Checking a proof (reviewer walkthrough)
+
+The certificates for deposit are `.cert.xz` files (compact exact rationals), bundled in one
+`.tar` per 10,000 types, with an `index.tsv` of label, route, SHA-256 and size. To check a
+deposited case, for example n = 9, after installing:
+
+    # 1. the exact facets of every type from Firsching's list, then the audit
+    poetry run python scripts/eliminate_convex.py -n 9 catalogue --workers 12
+    poetry run python scripts/eliminate_convex.py -n 9 audit --workers 12
+    # 2. every rival has a certificate that passes every exact check (no solver)
+    poetry run python scripts/eliminate_convex.py -n 9 check PATH/TO/d4-n09 --complete --workers 12
+
+`audit` exits with an error unless every type is a simplicial sphere, the types are pairwise
+distinct and each maximiser matches exactly one type. `check --complete` exits with an error
+unless every label other than the maximisers' has a certificate in the given folders or
+`.tar` files, at the case's bound, for the catalogue's facets, passing every exact check.
+The committed `results/certificates/d4-nNN/{audit,manifest}.json` record the expected hashes
+of the catalogue and of the data.
+
+## Producing the certificates
+
+Every command takes `-n {7,8,9,10}` (default 10) and `--workers`; all are resumable.
+
+    poetry run python scripts/eliminate_convex.py -n 9 catalogue --workers 12
+    poetry run python scripts/eliminate_convex.py -n 9 audit --workers 12
+    poetry run python scripts/eliminate_convex.py -n 9 run --workers 12      # the ledger
+    poetry run python scripts/eliminate_convex.py -n 9 archive --workers 12  # .cert.xz files
+    poetry run python scripts/eliminate_convex.py -n 9 check --complete --workers 12
+
+`catalogue`, `audit` and `run` write to `results/certificates/d4-nNN/`: the exact type
+catalogue (`types/`), `audit.json`, `manifest.json` (bound, maximisers, data and catalogue
+hashes, solver routes and versions) and the ledger (`ledger/`, one JSON line per type with
+its route, margin and certificate SHA-256). `archive` rebuilds the certificates deterministically
+from the ledger's routes into `--out` (default `~/Desktop/inscribed-certificates-d4-nNN`), and
+`check` without paths checks that folder. `verify --sample K` rebuilds K certificates and
+compares their hashes with the ledger. The routes are tried in the order `sym`, `sym-fine`,
+`bare`, `convex` (`inscribed.sos.ROUTE_REGISTRY`); the `sym` routes use the 192 signed
+coordinate permutations of determinant 1 to block-diagonalise the semidefinite program.
+
+For n = 10 the catalogue, audit and ledger are committed. Almost every committed entry was
+proved with the unreduced `bare` route, and rebuilding all of them takes about 130 hours. A
+fresh ledger outside the committed one uses the symmetry-reduced routes; running it and
+archiving from it takes about 3 hours together:
+
+    poetry run python scripts/eliminate_convex.py -n 10 run --workers 12 --ledger ~/n10/ledger
+    poetry run python scripts/eliminate_convex.py -n 10 archive --workers 12 --ledger ~/n10/ledger
+
+### Runtimes and sizes
+
+On a 12-core laptop with `--workers 12`. The n = 7, 8, 9 `run` times are measured; the
+other figures are estimates from samples (about 275 KB per n = 10 certificate).
+
+| n | catalogue + audit | run | archive | check | archive size |
+| --- | --- | --- | --- | --- | --- |
+| 7 | seconds | 1 s | seconds | seconds | about 1 MB |
+| 8 | seconds | 2 s | seconds | seconds | about 10 MB |
+| 9 | under a minute | 40 s | a few minutes | a few minutes | up to 300 MB |
+| 10 | minutes | about 2 h (fresh ledger) | about 1 h (fresh ledger) | a few hours | about 45 GB |
+
+## Tests
+
+    poetry run pytest                                  # about a minute
+    INSCRIBED_WORKERS=12 poetry run pytest -m slow     # about 10 minutes
+
+The default run includes the whole pipeline for n = 7 in a temporary folder (catalogue,
+audit, campaign, archive, solver-free check), several maximisers including a type that is not
+a join, and the tests under `tests/papers/` that read each preprint's LaTeX and check its
+numbers against code and data. The slow run adds the pipelines for n = 8 and 9 and recomputes
+the n = 10 catalogue and a sample of its certificates; `INSCRIBED_FULL_VERIFY=1` rebuilds all
+of them, which takes hours. `INSCRIBED_SAMPLE` sets the sample size (default 20).
 
 ## Layout
 
 | path | contents |
 | --- | --- |
-| `src/inscribed/certify/` | exact polynomial arithmetic and the certificate verifiers, the part a proof relies on (no solver dependency) |
-| `src/inscribed/sos/` | parity bases, symmetry reduction, the conic certificate search and exact rounding |
-| `src/inscribed/elimination/` | the exact type catalogue and resumable campaigns certifying every rival type below a bound |
-| `src/inscribed/search/` | ascent and multistart search for maximisers and lower bounds |
-| `src/inscribed/combinatorics/`, `enumeration/` | oriented simplicial spheres; Firsching's type source |
-| `src/inscribed/analysis/`, `catalog/`, `store/` | validators and symmetry detection, closed-form families, records and paths |
-| `scripts/` | `eliminate_convex.py`, `replicate_certificates.py`, `optimize.py`, `setup_data.py`; each supports `--help` |
-| `results/certificates/d4-n0{7,8,9}/` | committed level-2 certificates; `d4-n09/` also holds the screening cache |
-| `results/certificates/d4-n10/` | the exact type catalogue, audit, manifest and ledger of the n = 10 campaign |
+| `src/inscribed/certify/` | exact polynomials, certificate formats and verifiers: the trusted part |
+| `src/inscribed/sos/` | symmetry reduction, the semidefinite certificate search and exact rounding |
+| `src/inscribed/elimination/` | the case table, maximisers, exact type catalogue, ledger and campaign |
+| `src/inscribed/search/` | numerical search for maximisers (`scripts/optimize.py`) |
+| `src/inscribed/combinatorics/`, `enumeration/` | oriented simplicial spheres; Firsching's lists |
+| `src/inscribed/analysis/`, `catalog/`, `store/` | validators, closed-form families, paths and provenance |
+| `scripts/` | `eliminate_convex.py`, `optimize.py`, `setup_data.py`; each supports `--help` |
+| `results/certificates/d4-nNN/` | the campaign's catalogue, audit, manifest and ledger; for n = 7, 8, 9 also the certificates of the preprints |
 | `results/d4-n08.json` | the numerical maxima of the eight-vertex types cited by `papers/maxvol-d4/` |
-| `papers/` | the preprints; each builds with its own `build.sh` |
-| `tests/certify/`, `sos/`, `elimination/`, `search/`, `combinatorics/` | tests of the package |
-| `tests/papers/` | tests that read each paper's LaTeX and check it against code and data |
+| `papers/` | the preprints, each linking files at its own tag (`maxvol-d4-v1`, `maxvol-d4-n9-v1`, `maxvol-d4-n10-v1`) |
+| `tests/` | tests of the package, and `tests/papers/` for the preprints |
 
-Each paper links files at its own tag (`maxvol-d4-v1`, `maxvol-d4-n9-v1`,
-`maxvol-d4-n10-v1`), so its links stay valid as `main` changes;
-`tests/artifact_checks.py` checks them against the tagged tree.
+## Glossary
 
-## Certificate campaigns
+- **type**: a combinatorial type of simplicial 4-polytope, named `firsching-N-K` after line K
+  of Firsching's list for N vertices.
+- **rival**: a type other than a maximiser's.
+- **maximiser**: an explicit polytope with rational vertices on the sphere; its type is not
+  eliminated and its exact volume bounds v4(n) from below.
+- **bound**: the volume every rival is certified below; strictly less than a maximiser's
+  volume.
+- **route**: one formulation of the certificate search (`sym`, `sym-fine`, `bare`, `convex`).
+- **margin**: how far the solver's proposal is inside the feasible region; positive margins
+  round to exact certificates.
+- **ledger**: one JSON line per type with its status, route, margin and certificate SHA-256.
+- **canonical form**: an invariant equal for two facet systems exactly when they are the
+  same type up to relabelling.
 
-`scripts/eliminate_convex.py` proves every rival type of d = 4, n = 10 below
-471/500 and records one ledger line per type in `results/certificates/d4-n10/`.
-It tries the routes `sym`, `sym-fine`, `bare`, `convex` in that order
-(`inscribed.sos.ROUTE_REGISTRY`). The `sym` routes solve the SOS program reduced
-by the 192 signed coordinate permutations of determinant 1, which fix the sphere
-constraints and the determinant up to sign; averaging a feasible Gram matrix over
-the group gives an invariant one, so the reduced program has the same optimum,
-and its blocks are split further into joint eigenspaces of commuting involutions
-(`inscribed.sos.reduction`). The solver only proposes the numbers: every
-certificate is rounded to rationals and checked exactly, in int64 over a common
-denominator where the numbers allow it (`inscribed.certify.integer`) and in
-Fractions otherwise. A ten-vertex type takes about half a second on one core.
+## Citing
 
-    poetry run python scripts/eliminate_convex.py run --workers 12
-    poetry run python scripts/eliminate_convex.py verify --sample 200 --workers 12
-
-The ledger holds the SHA-256 of each certificate, not the certificate. `archive`
-rebuilds the certificates into `.cert.xz` files bundled per ledger shard, for
-deposit, and `check` verifies such files in exact arithmetic without a solver:
-
-    poetry run python scripts/eliminate_convex.py archive --workers 12 --out DIR
-    poetry run python scripts/eliminate_convex.py check DIR --complete --workers 12
-
-`scripts/replicate_certificates.py` proves the stored n = 7, 8, 9 certificates
-again with the same routes, into a ledger outside `results/` (by default
-`~/Desktop/inscribed-fast-certificates`); `--write` keeps the certificates:
-
-    poetry run python scripts/replicate_certificates.py -d 4 -n 9 --workers 12 --write
-
-## Checking the papers
-
-The default run takes about a minute. The slow tests rebuild the exact facets of
-every type and solve a sample of certificates in minutes; with
-`INSCRIBED_FULL_VERIFY=1` they re-verify every stored n = 9 certificate and
-rebuild every n = 10 one, which takes hours (`INSCRIBED_WORKERS` sets the pool
-size, default 5):
-
-    poetry run pytest tests
-    INSCRIBED_WORKERS=12 poetry run pytest tests -m slow
-    INSCRIBED_FULL_VERIFY=1 INSCRIBED_WORKERS=12 poetry run pytest tests/papers -m slow
+Please cite the software (`CITATION.cff`) and the certificate deposit on Zenodo,
+DOI: `10.5281/zenodo.XXXXXXX` (to be assigned).
 
 ## License
 
