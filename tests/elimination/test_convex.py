@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from inscribed.elimination import (
+    CASES,
     ConvexCampaign,
     Ledger,
     LedgerEntry,
@@ -27,6 +28,7 @@ from inscribed.geometry import oriented_hull
 LINES = FirschingSource()._lines(8)
 BOUND = Fraction(13, 20)
 CROSS = 23
+MAXIMISERS = CASES[8].maximisers
 
 
 def catalogue_of(directory: Path, lines: list[str]) -> TypeCatalogue:
@@ -45,7 +47,7 @@ class TestCommittedLedger(unittest.TestCase):
         from inscribed.store import certificate_dir
 
         root = certificate_dir(4, 10)
-        convex._init(str(root / "types"), "firsching-10", 4, 10, below_two_pentagons)
+        convex._init(str(root / "types"), "firsching-10", 4, 10, CASES[10].maximisers)
         catalogue = convex._CONTEXT["catalogue"]
         label = "firsching-10-30511"
         entry = Ledger(root / "ledger", catalogue).entries()[label]
@@ -89,10 +91,10 @@ class TestCatalogue(unittest.TestCase):
             self.assertEqual(catalogue_of(Path(other), LINES).sha256(), self.catalogue.sha256())
 
     def test_audit(self):
-        audit = self.catalogue.audit((4, 4), workers=1)
+        audit = self.catalogue.audit(MAXIMISERS, workers=1)
         self.assertEqual(audit["types"], 37)
         self.assertTrue(audit["spheres"] and audit["pairwise_distinct"])
-        self.assertEqual(audit["winner"], self.catalogue.label(CROSS))
+        self.assertEqual(audit["winners"], [self.catalogue.label(CROSS)])
         self.assertEqual(audit["catalogue_sha256"], self.catalogue.sha256())
 
     def test_canonical_form_ignores_relabelling(self):
@@ -104,7 +106,7 @@ class TestCatalogue(unittest.TestCase):
     def test_audit_detects_a_duplicate(self):
         with tempfile.TemporaryDirectory() as other:
             twice = catalogue_of(Path(other), LINES[:3] + LINES[:1])
-            self.assertFalse(twice.audit((4, 4), workers=1)["pairwise_distinct"])
+            self.assertFalse(twice.audit(MAXIMISERS, workers=1)["pairwise_distinct"])
 
     def test_cycle_join(self):
         winners = [k for k in range(37)
@@ -147,7 +149,7 @@ class TestConvexCampaign(unittest.TestCase):
             root = Path(tmp)
             catalogue = catalogue_of(root, [LINES[k] for k in picks])
             campaign = ConvexCampaign(catalogue, Ledger(root / "ledger", catalogue), BOUND,
-                                      winner=(4, 4), workers=2, log=lambda _: None)
+                                      MAXIMISERS, workers=2, log=lambda _: None)
             labels = catalogue.labels()
             counts = campaign.run(labels[:3])
             self.assertEqual(counts, {"proved": 3})
@@ -159,10 +161,10 @@ class TestConvexCampaign(unittest.TestCase):
             result = campaign.verify(labels, write=out)
             self.assertEqual(sorted(result["match"]), sorted(labels[:3]))
             self.assertEqual(result["winner"], labels[3:])
-            self.assertTrue(campaign.complete(catalogue.audit((4, 4), workers=1)))
+            self.assertTrue(campaign.complete(catalogue.audit(MAXIMISERS, workers=1)))
 
             other = ConvexCampaign(catalogue, Ledger(root / "imported", catalogue), BOUND,
-                                   winner=(4, 4), log=lambda _: None)
+                                   MAXIMISERS, log=lambda _: None)
             counts = other.import_certificates(sorted(out.glob("*.cert.json")))
             self.assertEqual(counts, {"imported": 3, "rejected": 0, "skipped": 0})
             self.assertEqual({k: e.sha256 for k, e in other.ledger.entries().items()},
@@ -177,5 +179,5 @@ class TestConvexCampaign(unittest.TestCase):
             (label,) = catalogue.labels()
             ledger.append(LedgerEntry(label, "2/3", "proved", "bare", 0.1, "00",
                                       catalogue.fingerprint(label), 1.0))
-            campaign = ConvexCampaign(catalogue, ledger, BOUND, winner=(4, 4))
+            campaign = ConvexCampaign(catalogue, ledger, BOUND, MAXIMISERS)
             self.assertEqual(campaign.pending([label]), [label])

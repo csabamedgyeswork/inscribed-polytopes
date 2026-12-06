@@ -15,18 +15,22 @@ import hashlib
 import io
 import json
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from fractions import Fraction
 from itertools import combinations
 from math import lcm
 from multiprocessing import Pool
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 from scipy.spatial import ConvexHull, QhullError
 
 from ..certify import ExactCertificate
 from ..combinatorics import OrientedComplex
+
+if TYPE_CHECKING:
+    from .maximisers import Maximiser
 
 DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
 SHARD = 10_000
@@ -250,22 +254,32 @@ class TypeCatalogue:
             return None
         return {frozenset(f) for f in self.facets(cert.label)}
 
-    def audit(self, winner: tuple[int, int], workers: int = 1) -> dict:
+    def audit(self, maximisers: Sequence[Maximiser], workers: int = 1) -> dict:
         """The combinatorial facts the proof needs: every type is a simplicial sphere with
-        n vertices (re-checked here), the canonical forms are pairwise distinct, and exactly
-        one type is the join of cycles of lengths ``winner``."""
+        n vertices (re-checked here), the canonical forms are pairwise distinct, and each
+        maximiser has the type of exactly one label, its winner."""
         labels = self.labels()
         systems = [self.facets(label) for label in labels]
         spheres = all(self.complex(label).is_valid() for label in labels)
         with Pool(workers) as pool:
             forms = pool.starmap(canonical_form, [(f, self.n) for f in systems], chunksize=200)
-        joins = [label for label, f in zip(labels, systems)
-                 if is_cycle_join(f, self.n, *winner)]
+        found = {m.name: [label for label, form in zip(labels, forms) if form == m.form]
+                 for m in maximisers}
         return {"types": len(labels), "spheres": spheres,
                 "distinct_canonical_forms": len(set(forms)),
                 "pairwise_distinct": len(set(forms)) == len(labels),
-                "winner": joins[0] if len(joins) == 1 else None, "winner_candidates": joins,
+                "maximisers": found,
+                "winners": sorted({label for v in found.values() for label in v},
+                                  key=self.index)
+                if all(len(v) == 1 for v in found.values()) else None,
                 "catalogue_sha256": self.sha256()}
+
+
+def winners(audit: dict) -> list[str] | None:
+    """The winners of an audit; also reads the single ``winner`` of the first n = 10 audit."""
+    if "winners" in audit:
+        return audit["winners"]
+    return [audit["winner"]] if audit.get("winner") else None
 
 
 def write_json(path: Path, data: dict) -> None:
