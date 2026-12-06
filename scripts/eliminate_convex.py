@@ -32,10 +32,10 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from inscribed.elimination import ConvexCampaign, Ledger, TypeCatalogue
+from inscribed.elimination import ConvexCampaign, Ledger, TypeCatalogue, single_threaded_blas
 from inscribed.elimination.catalogue import write_json
 from inscribed.enumeration import FirschingSource
-from inscribed.sos import ROUTES
+from inscribed.sos import DEFAULT_ROUTES, ROUTES
 from inscribed.store import certificate_dir
 
 D, N = 4, 10
@@ -72,16 +72,21 @@ def main() -> int:
     parser.add_argument("--labels", nargs="*", default=[])
     parser.add_argument("--sample", type=int)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--routes", nargs="+", choices=ROUTES, default=list(ROUTES))
+    parser.add_argument("--routes", nargs="+", choices=ROUTES, default=list(DEFAULT_ROUTES))
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--complete", action="store_true")
     parser.add_argument("--write", type=Path, help="also save rebuilt certificates here")
     parser.add_argument("--out", type=Path, help="archive folder",
                         default=Path.home() / "Desktop" / "inscribed-certificates-d4-n10")
     parser.add_argument("--results", type=Path, default=certificate_dir(D, N))
+    parser.add_argument("--ledger", type=Path,
+                        help="ledger folder, default RESULTS/ledger; another folder (with its "
+                             "manifest.json) leaves the committed ledger untouched")
     args = parser.parse_args()
+    single_threaded_blas()
 
     root = args.results
+    ledger_dir = args.ledger or root / "ledger"
     catalogue = TypeCatalogue(root / "types", f"firsching-{N}", D, N)
     if args.command == "catalogue":
         print("catalogue sha256", catalogue.build(data_lines(), args.workers))
@@ -94,7 +99,7 @@ def main() -> int:
         print(json.dumps(audit, indent=1))
         return 0 if audit["pairwise_distinct"] and audit["winner"] else 1
 
-    campaign = ConvexCampaign(catalogue, Ledger(root / "ledger", catalogue),
+    campaign = ConvexCampaign(catalogue, Ledger(ledger_dir, catalogue),
                               Fraction(args.bound), workers=args.workers)
     labels = list(args.labels)
     if args.range:
@@ -108,7 +113,8 @@ def main() -> int:
         margins = {k: v for d in args.paths for k, v in margins_from_summaries(d).items()}
         print(campaign.import_certificates(files, margins))
     elif args.command == "run":
-        write_json(root / "manifest.json", campaign.manifest(DATA_SHA256))
+        manifest = root if args.ledger is None else ledger_dir.parent
+        write_json(manifest / "manifest.json", campaign.manifest(DATA_SHA256))
         print(campaign.run(labels or catalogue.labels(), routes=tuple(args.routes),
                            retry_failed=args.retry_failed))
     elif args.command == "verify":

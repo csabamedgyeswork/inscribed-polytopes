@@ -18,14 +18,12 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from fractions import Fraction
 from itertools import permutations
-from math import lcm
-
-import numpy as np
 
 from ..combinatorics.complex import permutation_parity
 from .certificate import ExactCertificate
+from .integer import integer_identity
 from .polynomial import Monomial, Polynomial
-from .verify import CertificateVerifier, bareiss_positive_definite
+from .verify import CertificateVerifier, congruence_positive_definite, positive_definite
 
 Facet = tuple[int, ...]
 
@@ -80,36 +78,6 @@ class ConvexityCertificate:
         return hashlib.sha256(canonical_json(self.to_json())).hexdigest()
 
 
-def congruence_positive_definite(gram: list[list[Fraction]], bits: int = 40) -> bool:
-    """Sufficient exact test: with R an integer upper triangular matrix with nonzero diagonal
-    (a rounded inverse Cholesky factor), if M = R^T A R is strictly diagonally dominant with
-    positive diagonal then A is positive definite. The floating point only chooses R."""
-    k = len(gram)
-    scale = lcm(*(x.denominator for row in gram for x in row))
-    a = np.array([[x.numerator * (scale // x.denominator) for x in row] for row in gram],
-                 dtype=object)
-    try:
-        lower = np.linalg.cholesky(np.array([[float(x) for x in row] for row in gram]))
-    except np.linalg.LinAlgError:
-        return False
-    r = np.linalg.inv(lower).T
-    r = r / np.abs(r).max()
-    rint = np.array([[int(round(v * 2**bits)) if j >= i else 0 for j, v in enumerate(row)]
-                     for i, row in enumerate(r)], dtype=object)
-    if any(rint[i, i] == 0 for i in range(k)):
-        return False
-    m = rint.T.dot(a).dot(rint)
-    return all(m[i, i] > sum(abs(m[i, j]) for j in range(k) if j != i) for i in range(k))
-
-
-def positive_definite(gram: list[list[Fraction]]) -> bool:
-    """Exact: symmetric, and positive definite by the congruence test or else by Bareiss."""
-    k = len(gram)
-    if any(gram[i][j] != gram[j][i] for i in range(k) for j in range(i)):
-        return False
-    return congruence_positive_definite(gram) or bareiss_positive_definite(gram)
-
-
 @dataclass(frozen=True)
 class ConvexityReport:
     """Every check of one convexity certificate; ``ok`` is their conjunction."""
@@ -150,6 +118,14 @@ class ConvexityVerifier(CertificateVerifier):
                 terms[m] = terms.get(m, Fraction(0)) + w * c
         return self.residual(cc.certificate) - Polynomial(terms)
 
+    def convexity_identity_holds(self, cc: ConvexityCertificate) -> bool:
+        """The identity, exactly: over the common denominator in int64 when every scaled
+        number is small enough, and with Fractions otherwise."""
+        d = cc.certificate.d
+        extra = [(w, facet_polynomial(f, j, d).terms) for f, j, w in cc.multipliers]
+        fast = integer_identity(cc.certificate, extra)
+        return self.convexity_residual(cc).is_zero() if fast is None else fast
+
     def check(self, cc: ConvexityCertificate) -> ConvexityReport:
         cert = cc.certificate
         valid = self.multipliers_valid(cc)
@@ -157,7 +133,7 @@ class ConvexityVerifier(CertificateVerifier):
             type_matches=self.type_matches(cert),
             coherent=self.coherent(cert),
             multipliers_valid=valid,
-            identity=valid and self.convexity_residual(cc).is_zero(),
+            identity=valid and self.convexity_identity_holds(cc),
             positive_definite=all(positive_definite(g) for g in cert.grams),
             below_threshold=cc.bound == cert.volume_bound and self.threshold(cert.volume_bound),
         )

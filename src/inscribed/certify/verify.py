@@ -1,9 +1,11 @@
 """Exact verification of a certificate, independent of the solver that produced it.
 
-The identity gamma - D = sum v^T Q v + sum h_i (|p_i|^2 - 1) is expanded with
-rational arithmetic and must vanish exactly; every Gram block must be symmetric and
-positive definite by Sylvester's criterion, checked with fraction-free Bareiss
-elimination on the scaled integer matrix. The facets must form a coherently oriented
+The identity gamma - D = sum v^T Q v + sum h_i (|p_i|^2 - 1) must vanish exactly: it is
+expanded in int64 over the common denominator when no partial sum can overflow
+(:mod:`inscribed.certify.integer`), and with Fractions otherwise. Every Gram block must be
+symmetric and positive definite: shown by an exact congruence to a diagonally dominant
+matrix when one is found, and otherwise decided by Sylvester's criterion with fraction-free
+Bareiss elimination on the scaled integer matrix. The facets must form a coherently oriented
 sphere, so that D is d! times the volume, up to sign, on every convex realisation; and
 their vertex sets must be those of the type the certificate names.
 
@@ -18,9 +20,12 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from math import lcm
 
+import numpy as np
+
 from ..combinatorics import Facet, OrientedComplex
 from .certificate import ExactCertificate
 from .cyclic import cyclic_facets
+from .integer import exact_matmul, integer_identity
 from .polynomial import Polynomial, SignedVolume
 
 TypeResolver = Callable[[ExactCertificate], "set[frozenset[int]] | None"]
@@ -47,6 +52,51 @@ def bareiss_positive_definite(gram: list[list[Fraction]]) -> bool:
                 a[i][j] = (a[i][j] * a[k][k] - a[i][k] * a[k][j]) // previous
         previous = a[k][k]
     return True
+
+
+def _scaled(gram: list[list[Fraction]]) -> np.ndarray:
+    """The integer matrix lcm(denominators) * gram, as Python integers."""
+    scale = lcm(*{x.denominator for row in gram for x in row})
+    return np.array([[x.numerator * (scale // x.denominator) for x in row] for row in gram],
+                    dtype=object)
+
+
+def _congruence(a: np.ndarray, approx: np.ndarray, bits: int) -> bool:
+    k = len(a)
+    try:
+        lower = np.linalg.cholesky(approx)
+    except np.linalg.LinAlgError:
+        return False
+    r = np.linalg.inv(lower).T
+    r = r / np.abs(r).max()
+    rint = np.triu(np.round(r * 2**bits)).astype(np.int64).astype(object)
+    if any(rint[i, i] == 0 for i in range(k)):
+        return False
+    m = exact_matmul(exact_matmul(rint.T.copy(), a), rint)
+    diagonal = np.diagonal(m)
+    off = np.abs(m).sum(axis=1) - np.abs(diagonal)
+    return all(diagonal[i] > off[i] for i in range(k))
+
+
+def congruence_positive_definite(gram: list[list[Fraction]], bits: int = 40) -> bool:
+    """Sufficient exact test: with R an integer upper triangular matrix with nonzero diagonal
+    (a rounded inverse Cholesky factor), if M = R^T A R is strictly diagonally dominant with
+    positive diagonal then A is positive definite. The floating point only chooses R; M is
+    computed exactly."""
+    approx = np.array([[float(x) for x in row] for row in gram])
+    return _congruence(_scaled(gram), approx, bits)
+
+
+def positive_definite(gram: list[list[Fraction]]) -> bool:
+    """Exact: symmetric, and positive definite by the congruence test with a 20-bit and then a
+    40-bit R, or else by Bareiss."""
+    k = len(gram)
+    if any(gram[i][j] != gram[j][i] for i in range(k) for j in range(i)):
+        return False
+    a = _scaled(gram)
+    approx = np.array([[float(x) for x in row] for row in gram])
+    return (_congruence(a, approx, 20) or _congruence(a, approx, 40)
+            or bareiss_positive_definite(gram))
 
 
 def cyclic_types(cert: ExactCertificate) -> set[frozenset[int]] | None:
@@ -123,11 +173,17 @@ class CertificateVerifier:
                 return facet_sets(cert.facets) == expected
         return False
 
+    def identity_holds(self, cert: ExactCertificate) -> bool:
+        """The identity, exactly: in int64 over the common denominator when every scaled
+        number is small enough, and with Fractions otherwise."""
+        fast = integer_identity(cert)
+        return self.residual(cert).is_zero() if fast is None else fast
+
     def verify(self, cert: ExactCertificate) -> VerificationReport:
         """Run every check and return the report."""
         return VerificationReport(
-            identity=self.residual(cert).is_zero(),
-            positive_definite=all(bareiss_positive_definite(g) for g in cert.grams),
+            identity=self.identity_holds(cert),
+            positive_definite=all(positive_definite(g) for g in cert.grams),
             coherent=self.coherent(cert),
             type_matches=self.type_matches(cert),
             volume_bound=cert.volume_bound,
