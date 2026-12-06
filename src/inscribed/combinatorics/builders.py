@@ -5,19 +5,6 @@ from __future__ import annotations
 from .complex import OrientedComplex
 
 
-def bipyramid(m: int) -> OrientedComplex:
-    """Double ``m``-pyramid: an ``m``-cycle plus two apexes, ``m + 2`` vertices."""
-    if m < 3:
-        raise ValueError("need m >= 3")
-    top, bot = m, m + 1
-    facets = []
-    for j in range(m):
-        a, b = j, (j + 1) % m
-        facets.append((top, a, b))
-        facets.append((bot, b, a))
-    return OrientedComplex(d=3, n=m + 2, facets=tuple(facets))
-
-
 def simplex(d: int) -> OrientedComplex:
     """Boundary of the ``d``-simplex: ``d + 1`` vertices in ``R^d``."""
     verts = tuple(range(d + 1))

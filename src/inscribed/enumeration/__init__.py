@@ -1,18 +1,12 @@
-"""Sources of combinatorial types to sweep.
+"""Sources of combinatorial types: Firsching's realisations of the simplicial 4-polytopes."""
 
-See papers/sweep/sections/method.tex.
-"""
-
-from .base import DATA_DIR, PLANTRI, ROOT, ComplexSource, TypeRecord
+from .base import DATA_DIR, ROOT, ComplexSource, TypeRecord
 from .firsching import FirschingSource
-from .plantri import PlantriSource
 
 __all__ = [
     "DATA_DIR",
-    "PLANTRI",
     "ROOT",
     "ComplexSource",
     "FirschingSource",
-    "PlantriSource",
     "TypeRecord",
 ]

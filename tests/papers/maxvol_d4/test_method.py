@@ -29,7 +29,6 @@ from .configuration import (
 
 ROOT = Path(__file__).resolve().parents[3]
 METHOD = ROOT / "papers" / "maxvol-d4" / "sections" / "method.tex"
-SCRIPT = ROOT / "scripts" / "sos_certificate.py"
 LABEL = "cyclic-4-7"
 D = 4
 
@@ -123,7 +122,6 @@ class TestComputation(unittest.TestCase):
 
     def test_denominator(self):
         self.assertIn("a rational with denominator $10^{9}$", self.text)
-        self.assertIn("default=10**9", SCRIPT.read_text())
         for row in self.cert["multipliers"]:
             for x in row:
                 self.assertEqual(10**9 % Fraction(x).denominator, 0)

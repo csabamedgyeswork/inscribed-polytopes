@@ -19,7 +19,7 @@ import os
 import shutil
 import tarfile
 import time
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import asdict, dataclass
 from fractions import Fraction
 from multiprocessing.pool import Pool
@@ -30,7 +30,9 @@ from ..certify.convexity import canonical_json
 from ..combinatorics import OrientedComplex
 from ..sos import DEFAULT_ROUTES, ROUTE_REGISTRY, ConvexitySearch
 from ..store.provenance import capture
-from .catalogue import SHARD, TypeCatalogue, is_cycle_join
+from .cases import Case
+from .catalogue import SHARD, TypeCatalogue, winners
+from .maximisers import BelowMaximiser, Maximiser
 
 DONE = ("proved", "winner")
 INDEX_HEADER = "label\troute\tsha256\tledger\tbytes"
@@ -139,10 +141,22 @@ class Outcome:
 _CONTEXT: dict = {}
 
 
-def _init(directory: str, prefix: str, d: int, n: int, threshold) -> None:
+def _init(directory: str, prefix: str, d: int, n: int,
+          maximisers: tuple[Maximiser, ...]) -> None:
     catalogue = TypeCatalogue(Path(directory), prefix, d, n)
-    _CONTEXT.update(catalogue=catalogue, verifier=ConvexityVerifier(
-        resolvers=(catalogue.resolver,), threshold=threshold))
+    _CONTEXT.update(catalogue=catalogue, maximisers=maximisers, verifier=ConvexityVerifier(
+        resolvers=(catalogue.resolver,), threshold=BelowMaximiser(maximisers)))
+
+
+@dataclass(frozen=True)
+class AtMost:
+    """A verifier threshold: the certified bound is at most ``bound``. A class rather than a
+    closure so that it pickles."""
+
+    bound: Fraction
+
+    def __call__(self, value: Fraction) -> bool:
+        return value <= self.bound
 
 
 @dataclass(frozen=True)
@@ -182,9 +196,9 @@ def prove(cx: OrientedComplex, label: str, bound: Fraction, routes: tuple[str, .
     return Proof(None, None, None, tuple(attempts), tuple(errors))
 
 
-def certify(label: str, bound: Fraction, routes: tuple[str, ...] = DEFAULT_ROUTES,
-            winner: tuple[int, int] = (5, 5)) -> Outcome:
-    """Prove one type of the catalogue below ``bound``, unless it is the winner."""
+def certify(label: str, bound: Fraction, routes: tuple[str, ...] = DEFAULT_ROUTES) -> Outcome:
+    """Prove one type of the catalogue below ``bound``, unless it is the type of a
+    maximiser."""
     catalogue, verifier = _CONTEXT["catalogue"], _CONTEXT["verifier"]
     started = time.time()
 
@@ -196,7 +210,8 @@ def certify(label: str, bound: Fraction, routes: tuple[str, ...] = DEFAULT_ROUTE
                            round(time.time() - started, 1), proof.attempts,
                            "; ".join(proof.errors) or None)
 
-    if is_cycle_join(catalogue.facets(label), catalogue.n, *winner):
+    facets = catalogue.facets(label)
+    if any(m.matches(facets, catalogue.n) for m in _CONTEXT["maximisers"]):
         return Outcome(entry("winner"), None)
     proof = prove(catalogue.complex(label), label, bound, routes, verifier)
     return Outcome(entry("proved" if proof.certificate else "failed", proof), proof.certificate)
@@ -205,8 +220,8 @@ def certify(label: str, bound: Fraction, routes: tuple[str, ...] = DEFAULT_ROUTE
 def _certify_job(job):
     """The outcome, with the certificate only if ``keep``: unpickling its Fractions in the
     parent would otherwise cost more than the solve."""
-    label, bound, routes, winner, keep = job
-    outcome = certify(label, bound, routes, winner)
+    label, bound, routes, keep = job
+    outcome = certify(label, bound, routes)
     return outcome if keep else Outcome(outcome.entry, None)
 
 
@@ -273,22 +288,32 @@ def archived_files(paths: Iterable[Path]) -> Iterator[tuple[str, Path, int, int]
 
 
 class ConvexCampaign:
-    """Every type of a catalogue except the winner, the join of cycles of lengths ``winner``,
-    at one bound, resumably. ``threshold`` must be a module-level function (it is pickled)."""
+    """Every type of a catalogue except the types of the maximisers, at one bound below the
+    volume of a maximiser, resumably."""
 
     def __init__(self, catalogue: TypeCatalogue, ledger: Ledger, bound: Fraction,
-                 *, threshold: Callable[[Fraction], bool] = below_two_pentagons,
-                 winner: tuple[int, int] = (5, 5), workers: int = 1,
+                 maximisers: Sequence[Maximiser], *, workers: int = 1,
                  log: Callable[[str], None] = print):
-        if not threshold(bound):
-            raise ValueError(f"bound {bound} does not exclude a rival")
+        self.maximisers = tuple(maximisers)
+        if not BelowMaximiser(self.maximisers)(bound):
+            raise ValueError(f"bound {bound} is not below the volume of a maximiser")
         self.catalogue, self.ledger, self.bound = catalogue, ledger, bound
-        self.threshold, self.winner, self.workers, self.log = threshold, winner, workers, log
+        self.workers, self.log = workers, log
+
+    @classmethod
+    def for_case(cls, case: Case, *, results: Path | None = None, ledger: Path | None = None,
+                 workers: int = 1, log: Callable[[str], None] = print) -> ConvexCampaign:
+        """The campaign of a case on its committed catalogue, by default in its results
+        folder."""
+        root = results or case.results
+        catalogue = TypeCatalogue(root / "types", case.prefix, case.d, case.n)
+        return cls(catalogue, Ledger(ledger or root / "ledger", catalogue), case.bound,
+                   case.maximisers, workers=workers, log=log)
 
     def _pool(self) -> Pool:
         c = self.catalogue
         return Pool(self.workers, initializer=_init,
-                    initargs=(str(c.directory), c.prefix, c.d, c.n, self.threshold))
+                    initargs=(str(c.directory), c.prefix, c.d, c.n, self.maximisers))
 
     def done(self, entry: LedgerEntry | None, label: str) -> bool:
         return (entry is not None and entry.status in DONE and Fraction(entry.bound) == self.bound
@@ -306,7 +331,7 @@ class ConvexCampaign:
         self.log(f"{len(labels)} labels, {len(labels) - len(todo)} already done")
         counts: dict[str, int] = {}
         with self._pool() as pool:
-            jobs = [(label, self.bound, routes, self.winner, False) for label in todo]
+            jobs = [(label, self.bound, routes, False) for label in todo]
             for k, outcome in enumerate(pool.imap_unordered(_certify_job, jobs), 1):
                 e = outcome.entry
                 self.ledger.append(e)
@@ -332,7 +357,7 @@ class ConvexCampaign:
             elif e is None or not self.done(e, label):
                 result["missing"].append(label)
             else:
-                jobs.append((label, self.bound, (e.route,), self.winner, write is not None))
+                jobs.append((label, self.bound, (e.route,), write is not None))
         with self._pool() as pool:
             for outcome in pool.imap_unordered(_certify_job, jobs):
                 label, cc = outcome.entry.label, outcome.certificate
@@ -443,17 +468,24 @@ class ConvexCampaign:
                  + f" ({time.time() - started:.0f}s)")
         return result
 
-    def complete(self, audit: dict) -> bool:
-        """The computations of the paper: the audit holds, and every label but the winner has
-        a certificate that is rebuilt and passes every exact check."""
-        labels = self.catalogue.labels()
-        if not (audit.get("spheres") and audit.get("pairwise_distinct") and audit.get("winner")
+    def rivals(self, audit: dict) -> list[str] | None:
+        """Every label but the winners, if the audit establishes the catalogue facts."""
+        found = winners(audit)
+        if not (audit.get("spheres") and audit.get("pairwise_distinct") and found
                 and audit.get("catalogue_sha256") == self.catalogue.sha256()):
             self.log("the audit does not establish the catalogue facts")
+            return None
+        return [label for label in self.catalogue.labels() if label not in found]
+
+    def complete(self, audit: dict) -> bool:
+        """The computations of the paper: the audit holds, and every label but the winners
+        has a certificate that is rebuilt and passes every exact check."""
+        rivals = self.rivals(audit)
+        if rivals is None:
             return False
-        result = self.verify([label for label in labels if label != audit["winner"]])
+        result = self.verify(rivals)
         ok = not result["failed"] and not result["missing"] and not result["winner"]
-        self.log("COMPLETE: every type other than the winner is eliminated" if ok
+        self.log("COMPLETE: every type other than the winners is eliminated" if ok
                  else "INCOMPLETE")
         return ok
 
@@ -495,6 +527,7 @@ class ConvexCampaign:
 
     def manifest(self, data_sha256: str) -> dict:
         return {"bound": str(self.bound), "data_sha256": data_sha256,
+                "maximisers": [m.describe() for m in self.maximisers],
                 "catalogue_sha256": self.catalogue.sha256(), "types": len(self.catalogue),
                 "routes": [asdict(r) for r in ROUTE_REGISTRY.values()], "denominator": 10**9,
                 "versions": {**capture(), "scs": __import__("scs").__version__}}
