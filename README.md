@@ -61,6 +61,26 @@ tests rebuild the exact facets of all 1142 types, and with
     poetry run pytest tests/papers/maxvol_d4_n9
     INSCRIBED_FULL_VERIFY=1 INSCRIBED_WORKERS=12 poetry run pytest tests/papers/maxvol_d4_n9 -m slow
 
+## Fast routes
+
+The convexity campaign (`scripts/eliminate_convex.py`) tries the routes `sym`,
+`sym-fine`, `bare`, `convex` in that order (`inscribed.sos.ROUTE_REGISTRY`). The
+`sym` routes solve the same SOS program reduced by the 192 signed coordinate
+permutations of determinant 1, which fix the sphere constraints and the
+determinant up to sign; averaging a feasible Gram matrix over the group gives an
+invariant one, so the reduced program has the same optimum, and its blocks are
+split further into joint eigenspaces of commuting involutions
+(`inscribed.sos.reduction`). The solver only proposes the numbers: every
+certificate is rounded to rationals and checked exactly, now in int64 over a
+common denominator where the numbers allow it (`inscribed.certify.integer`), and
+otherwise as before. A d = 4, n = 10 type takes about half a second on one core
+instead of ten. Rebuild the stored n = 7, 8, 9 certificates this way, or time a
+sample of ten-vertex types into a separate ledger; neither writes to `results/`:
+
+    poetry run python scripts/replicate_certificates.py -d 4 -n 9 --workers 12
+    poetry run python scripts/eliminate_convex.py run --sample 2000 --workers 12 \
+        --ledger ~/Desktop/inscribed-fast-certificates/d4-n10/ledger
+
 ## License
 
 Apache 2.0; see LICENSE and NOTICE. The vendored plantri is by Brinkmann and McKay.

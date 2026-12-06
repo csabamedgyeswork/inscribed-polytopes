@@ -145,16 +145,21 @@ class SymmetryGroup:
         return tuple(-1 if k == 0 else 1 for k in range(self.cx.d))
 
     def _coordinate_generators(self) -> list[Symmetry]:
+        return self.coordinate_generators(self.cx.n, self.cx.d)
+
+    @staticmethod
+    def coordinate_generators(n: int, d: int) -> list[Symmetry]:
         """Signed coordinate permutations of determinant one, acting on every vertex alike."""
-        d = self.cx.d
+        identity = Symmetry.identity(n, d)
+        reflection = tuple(-1 if k == 0 else 1 for k in range(d))
         generators = []
         for k in range(d - 1):
             swap = list(range(d))
             swap[k], swap[k + 1] = swap[k + 1], swap[k]
-            generators.append(Symmetry(self.identity.vertices, tuple(swap), self._reflection()))
+            generators.append(Symmetry(identity.vertices, tuple(swap), reflection))
         double = tuple(-1 if k < 2 else 1 for k in range(d))
-        generators.append(Symmetry(self.identity.vertices, self.identity.coords, double))
-        if len(closure(generators, self.identity)) != factorial(d) * 2 ** (d - 1):
+        generators.append(Symmetry(identity.vertices, identity.coords, double))
+        if len(closure(generators, identity)) != factorial(d) * 2 ** (d - 1):
             raise RuntimeError("coordinate generators do not generate the rotation subgroup")
         return generators
 

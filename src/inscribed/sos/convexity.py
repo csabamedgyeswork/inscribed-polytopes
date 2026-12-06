@@ -6,8 +6,11 @@ The conic program is: maximise t subject to the identity
 
 holding coefficientwise in floating point, Q_B - t I positive semidefinite, t <= 1 and every
 lambda >= 0. The ``bare`` route has no lambda columns; the ``convex`` route has one per facet
-F and vertex j not in F. SCS runs single-threaded from a cold start, so a solve is
-deterministic for a fixed build. Nothing here is trusted: the exact verifier decides.
+F and vertex j not in F. The ``sym`` and ``sym-fine`` routes solve the bare program reduced
+by the coordinate symmetries (:mod:`inscribed.sos.reduction`), at a loose and at the usual
+tolerance; the certificate they give has the same form as a bare one. SCS runs
+single-threaded from a cold start, so a solve is deterministic for a fixed build. Nothing
+here is trusted: the exact verifier decides.
 """
 
 from __future__ import annotations
@@ -23,10 +26,37 @@ from ..certify import ConvexityCertificate, ExactCertificate, Polynomial
 from ..certify.convexity import facet_polynomial
 from ..certify.verify import CertificateVerifier
 from ..combinatorics import OrientedComplex
+from .reduction import ReducedProgram
+from .rounding import IntegerRounder
 from .search import CertificateSearch
 
-ROUTES = ("bare", "convex")
 _R2 = np.sqrt(2.0)
+
+
+@dataclass(frozen=True)
+class Route:
+    """How a certificate is searched for. ``eps`` None means the search's own tolerance."""
+
+    name: str
+    reduced: bool = False
+    convexity: bool = False
+    eps: float | None = None
+
+
+ROUTE_REGISTRY = {r.name: r for r in (
+    Route("sym", reduced=True, eps=1e-3),
+    Route("sym-fine", reduced=True, eps=1e-5),
+    Route("bare"),
+    Route("convex", convexity=True),
+)}
+ROUTES = tuple(ROUTE_REGISTRY)
+DEFAULT_ROUTES = ROUTES
+
+
+def route(name: str) -> Route:
+    if name not in ROUTE_REGISTRY:
+        raise ValueError(f"unknown route {name}")
+    return ROUTE_REGISTRY[name]
 
 
 @dataclass(frozen=True)
@@ -47,16 +77,17 @@ class ConvexitySearch:
         self.search = CertificateSearch.for_volume_bound(cx, bound)
         self.eps, self.max_iters, self.denominator = eps, max_iters, denominator
 
-    def convexity_terms(self, route: str) -> list[tuple[tuple[tuple[int, ...], int], Polynomial]]:
-        if route not in ROUTES:
-            raise ValueError(f"unknown route {route}")
-        if route == "bare":
+    def convexity_terms(self, name: str) -> list[tuple[tuple[tuple[int, ...], int], Polynomial]]:
+        if not route(name).convexity:
             return []
         return [((f, j), facet_polynomial(f, j, self.cx.d))
                 for f in self.cx.facets for j in range(self.cx.n) if j not in f]
 
-    def solve(self, route: str) -> ConicSolution:
-        polys = self.convexity_terms(route)
+    def solve(self, name: str) -> ConicSolution:
+        spec = route(name)
+        if spec.reduced:
+            return self._solve_reduced(spec.eps)
+        polys = self.convexity_terms(name)
         search, d, n = self.search, self.cx.d, self.cx.n
         blocks = [[tuple(m) for m in b] for b in search.basis.blocks]
         mbasis = [tuple(m) for m in search.multiplier_basis]
@@ -138,6 +169,12 @@ class ConvexitySearch:
         return ConicSolution(float(x[t_col]), int(sol["info"]["iter"]), grams,
                              x[h_col:lam_col].reshape(n, len(mbasis)), x[lam_col:t_col])
 
+    def _solve_reduced(self, eps: float | None) -> ConicSolution:
+        search = self.search
+        program = ReducedProgram.shared(search.d, search.n, search.level)
+        sol = program.solve(search.target, self.eps if eps is None else eps)
+        return ConicSolution(sol.margin, sol.iterations, sol.grams, sol.h, np.zeros(0))
+
     def _rational(self, x: float) -> Fraction:
         return Fraction(round(x * self.denominator), self.denominator)
 
@@ -149,10 +186,23 @@ class ConvexitySearch:
                                 multiplier_basis=s.multiplier_basis,
                                 multipliers=[row[:] for row in h])
 
-    def round_exact(self, solution: ConicSolution, route: str) -> ConvexityCertificate:
+    def round_exact(self, solution: ConicSolution, name: str) -> ConvexityCertificate:
         """Round to the fixed denominator, clip lambda at 0, and move the exact residual of the
-        identity into the Gram entries of its monomial, so the identity holds exactly."""
-        polys = self.convexity_terms(route)
+        identity into the Gram entries of its monomial, so the identity holds exactly. Without
+        convexity terms this is done on integer numerators, with the same result."""
+        polys = self.convexity_terms(name)
+        if not polys:
+            s = self.search
+            rounded = IntegerRounder.shared(s.d, s.n, s.level, self.denominator).round(
+                s, solution.grams, solution.h)
+            if rounded is not None:
+                return ConvexityCertificate(self.bound, self._certificate(*rounded), ())
+        return self.round_fractions(solution, polys)
+
+    def round_fractions(self, solution: ConicSolution,
+                        polys: list[tuple[tuple[tuple[int, ...], int], Polynomial]]
+                        ) -> ConvexityCertificate:
+        """``round_exact`` in Fractions throughout, for any convexity terms."""
         grams = [[[self._rational(x) for x in row] for row in (g + g.T) / 2]
                  for g in solution.grams]
         h = [[self._rational(x) for x in row] for row in solution.h]
