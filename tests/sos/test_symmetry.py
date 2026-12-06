@@ -5,13 +5,8 @@ from __future__ import annotations
 import unittest
 
 from inscribed.certify import SignedVolume
-from inscribed.enumeration import FirschingSource, PlantriSource
+from inscribed.enumeration import FirschingSource
 from inscribed.sos import Symmetry, SymmetryGroup
-
-
-def tetrahedron():
-    """The unique simplicial type on 4 vertices."""
-    return next(r for r in PlantriSource().types(4))
 
 
 def simplex4():
@@ -45,15 +40,15 @@ class TestSymmetry(unittest.TestCase):
         self.assertEqual(sign, -1)
 
     def test_acts_on_polynomial(self):
-        p = SignedVolume(tetrahedron().complex).polynomial
-        s = Symmetry.identity(4, 3)
-        self.assertEqual(s.acts_on(p, 3), p)
+        p = SignedVolume(simplex4().complex).polynomial
+        s = Symmetry.identity(5, 4)
+        self.assertEqual(s.acts_on(p, 4), p)
 
 
 class TestTypeAutomorphisms(unittest.TestCase):
-    def test_tetrahedron_count(self):
-        group = SymmetryGroup.for_signed_volume(tetrahedron().complex)
-        self.assertEqual(len(group.automorphisms), 24)
+    def test_simplex_count(self):
+        group = SymmetryGroup.for_signed_volume(simplex4().complex)
+        self.assertEqual(len(group.automorphisms), 120)
 
     def test_cyclic_count(self):
         group = SymmetryGroup.for_signed_volume(cyclic47().complex)
@@ -61,15 +56,15 @@ class TestTypeAutomorphisms(unittest.TestCase):
 
 
 class TestSymmetryGroup(unittest.TestCase):
-    def test_tetrahedron_order(self):
-        self.assertEqual(SymmetryGroup.for_signed_volume(tetrahedron().complex).order(), 576)
+    def test_simplex_order(self):
+        self.assertEqual(SymmetryGroup.for_signed_volume(simplex4().complex).order(), 120 * 192)
 
     def test_cyclic_order(self):
-        self.assertEqual(SymmetryGroup.for_signed_volume(cyclic47().complex).order(), 2688)
+        self.assertEqual(SymmetryGroup.for_signed_volume(cyclic47().complex).order(), 14 * 192)
 
     def test_coordinate_only_order(self):
-        group = SymmetryGroup(tetrahedron().complex, use_type_automorphisms=False)
-        self.assertEqual(group.order(), 24)
+        group = SymmetryGroup(cyclic47().complex, use_type_automorphisms=False)
+        self.assertEqual(group.order(), 192)
 
     def test_generators_leave_signed_volume_invariant(self):
         SymmetryGroup.for_signed_volume(simplex4().complex)
