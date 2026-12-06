@@ -104,23 +104,24 @@ coordinate permutations of determinant 1 to block-diagonalise the semidefinite p
 
 For n = 10 the catalogue, audit and ledger are committed. Almost every committed entry was
 proved with the unreduced `bare` route, and rebuilding all of them takes about 130 hours. A
-fresh ledger outside the committed one uses the symmetry-reduced routes; running it and
-archiving from it takes about 3 hours together:
+fresh ledger outside the committed one uses the symmetry-reduced routes (every type so far
+is proved by `sym`), at about 14 types per second on 12 workers:
 
     poetry run python scripts/eliminate_convex.py -n 10 run --workers 12 --ledger ~/n10/ledger
     poetry run python scripts/eliminate_convex.py -n 10 archive --workers 12 --ledger ~/n10/ledger
 
 ### Runtimes and sizes
 
-On a 12-core laptop with `--workers 12`. The n = 7, 8, 9 `run` times are measured; the
-other figures are estimates from samples (about 275 KB per n = 10 certificate).
+Measured on a 12-core laptop with `--workers 12`, except the n = 10 `archive`, `check` and
+size figures, which are extrapolated from n = 9 (`archive` rebuilds each certificate, so it costs
+somewhat more than `run`).
 
 | n | catalogue + audit | run | archive | check | archive size |
 | --- | --- | --- | --- | --- | --- |
-| 7 | seconds | 1 s | seconds | seconds | about 1 MB |
-| 8 | seconds | 2 s | seconds | seconds | about 10 MB |
-| 9 | under a minute | 40 s | a few minutes | a few minutes | up to 300 MB |
-| 10 | minutes | about 2 h (fresh ledger) | about 1 h (fresh ledger) | a few hours | about 45 GB |
+| 7 | 1 s | 1 s | 1 s | 1 s | 56 KB |
+| 8 | 2 s | 2 s | 2 s | 1 s | 744 KB |
+| 9 | 10 s | 40 s | 65 s | 44 s | 42 MB |
+| 10 | minutes (committed) | 3.2 h | about 5 h | a few hours | about 10 GB |
 
 ## Tests
 
