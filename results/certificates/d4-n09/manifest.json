@@ -1,0 +1,45 @@
+{
+ "bound": "39/50",
+ "catalogue_sha256": "ca08c618fba4db64b55a8e83f594ce517d51f245ec9c6b91c5bd4ead3faced81",
+ "data_sha256": "a15bcf242b2a2ff36610e125194bdeb0d671b286c29bbdd21c9a182c03cd5f76",
+ "denominator": 1000000000,
+ "maximisers": [
+  {
+   "name": "join of a 4-cycle and a 5-cycle",
+   "volume": "61700453799293351899792759982857070889559669346506753768409529300489141389217280/77850835665978519031237128902924248292053610883171777119996566595242740316827997",
+   "volume_float": 0.7925470969126279
+  }
+ ],
+ "routes": [
+  {
+   "convexity": false,
+   "eps": 0.001,
+   "name": "sym",
+   "reduced": true
+  },
+  {
+   "convexity": false,
+   "eps": 1e-05,
+   "name": "sym-fine",
+   "reduced": true
+  },
+  {
+   "convexity": false,
+   "eps": null,
+   "name": "bare",
+   "reduced": false
+  },
+  {
+   "convexity": true,
+   "eps": null,
+   "name": "convex",
+   "reduced": false
+  }
+ ],
+ "types": 1142,
+ "versions": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "scs": "3.3.1"
+ }
+}
