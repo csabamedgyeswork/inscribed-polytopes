@@ -65,15 +65,22 @@ refuses a file whose SHA-256 differs from the one pinned in `cases.py`.
 
 ## Checking a proof (reviewer walkthrough)
 
-The certificates for deposit are `.cert.xz` files (compact exact rationals), bundled in one
-`.tar` per 10,000 types, with an `index.tsv` of label, route, SHA-256 and size. To check a
-deposited case, for example n = 9, after installing:
+The certificates are deposited on Zenodo,
+[doi:10.5281/zenodo.24926435](https://doi.org/10.5281/zenodo.24926435), as one
+`inscribed-certificates-d4-nNN.tar` per case, with `SHA256SUMS` and the log of the run. Each
+unpacks to a folder of `.cert.xz` files (compact exact rationals), bundled in one `.tar` per
+10,000 types, with an `index.tsv` of label, route, SHA-256 and size. To check a case, for
+example n = 9, after installing:
 
+    grep n09 SHA256SUMS | shasum -a 256 -c
+    tar -xf inscribed-certificates-d4-n09.tar
     # 1. the exact facets of every type from Firsching's list, then the audit
     poetry run python scripts/eliminate_convex.py -n 9 catalogue --workers 12
     poetry run python scripts/eliminate_convex.py -n 9 audit --workers 12
     # 2. every rival has a certificate that passes every exact check (no solver)
-    poetry run python scripts/eliminate_convex.py -n 9 check PATH/TO/d4-n09 --complete --workers 12
+    poetry run python scripts/eliminate_convex.py -n 9 check inscribed-certificates-d4-n09 --complete --workers 12
+
+For n = 10 the archive is 8.8 GB and `check` takes about 3 hours on 12 workers.
 
 `audit` exits with an error unless every type is a simplicial sphere, the types are pairwise
 distinct and each maximiser matches exactly one type. `check --complete` exits with an error
@@ -170,7 +177,7 @@ of them, which takes hours. `INSCRIBED_SAMPLE` sets the sample size (default 20)
 ## Citing
 
 Please cite the software (`CITATION.cff`) and the certificate deposit on Zenodo,
-DOI: `10.5281/zenodo.XXXXXXX` (to be assigned).
+[doi:10.5281/zenodo.24926435](https://doi.org/10.5281/zenodo.24926435).
 
 ## License
 
