@@ -1,0 +1,110 @@
+\section{Seven vertices}
+\label{sec:seven}
+
+\begin{theorem}[{\cite[Table~3]{firsching-2017}}]
+  \label{thm:countseven}
+  There are exactly $5$ combinatorial types of simplicial $4$-polytopes with
+  $7$ vertices.
+\end{theorem}
+
+Firsching's data \cite{firsching-2017} give a polytope with rational
+vertices for each line of a file with $5$ lines \artref{data}; we label
+them \texttt{firsching-7-0} to \texttt{firsching-7-4}.
+
+\begin{lemma}
+  \label{lem:dataseven}
+  The polytopes \texttt{firsching-7-0} to \texttt{firsching-7-4} represent
+  every combinatorial type of simplicial $4$-polytope with seven vertices,
+  each exactly once, the type of \texttt{firsching-7-0} is $C_{4}(7)$, and
+  the type of \texttt{firsching-7-2} is that of the polytope of
+  Lemma~\ref{lem:freesum} with $(m, l) = (3, 4)$.
+\end{lemma}
+
+\begin{proof}
+  We check in exact arithmetic that these $5$ polytopes are simplicial and
+  pairwise not combinatorially equivalent \artref{catalogue}: the facets of
+  each are the $4$-subsets of its vertices with every other vertex strictly
+  on one side of their hyperplane, every $3$-subset of a facet lies in
+  exactly two facets, and the $5$ facet systems have pairwise distinct
+  canonical forms under relabelling. By Theorem~\ref{thm:countseven} they
+  represent every type. The $14$ facet vertex sets of \texttt{firsching-7-0}
+  are, after relabelling, the $4$-subsets of $\{1, \ldots, 7\}$ that satisfy
+  Gale's evenness condition (Theorem~\ref{thm:gale}) \artref{testseven}, so
+  its type is $C_{4}(7)$. The facets of \texttt{firsching-7-2} are exactly
+  those of $\mathcal{J}_{3,4}$ for the $3$-cycle $(1, 5, 6)$ and the
+  $4$-cycle $(0, 2, 4, 3)$ of its zero-based vertex labels
+  \artref{catalogue}. By Lemma~\ref{lem:freesum}, the facets of the polytope
+  there are those of $\mathcal{J}_{3,4}$ too, so the two are combinatorially
+  equivalent.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:seven}
+  Every $P \in \mathcal{P}_{4}(7)$ of combinatorial type $C_{4}(7)$ has
+  $\vol_{4}(P) \leq 41/100$.
+\end{theorem}
+
+\begin{proof}
+  By Lemma~\ref{lem:dataseven}, $C_{4}(7)$ is the type of
+  \texttt{firsching-7-0}. The catalogue \artref{catalogue} gives a coherently
+  oriented $\mathcal{C} = (7, \mathcal{F})$ whose facet vertex sets are those
+  of \texttt{firsching-7-0}, and there is a convexity certificate for
+  $\mathcal{C}$ and $\beta = 246/25$ that passes the checks of
+  Section~\ref{sec:verification} \artref{verifier},
+  \cite{medgyes-certificates-2026} (Section~\ref{sec:computation}). After
+  relabelling its vertices, $P$ realises $\mathcal{C}$, so
+  Proposition~\ref{prop:convexity-certificate} gives
+  $\vol_{4}(P) \leq \beta/4! = 41/100$.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:problem2}
+  If $P \in \mathcal{P}_{4}(7)$ has volume $v_{4}(7)$, then $P$ is not
+  cyclic. This answers Problem~2 for $d = 4$.
+\end{corollary}
+
+\begin{proof}
+  By Remark~\ref{rem:dim4}, $v_{4}(7) \geq \sqrt{3}/4 > 41/100$
+  \artref{testseven}. By Remark~\ref{rem:cyclictype} a cyclic
+  $P \in \mathcal{P}_{4}(7)$ has type $C_{4}(7)$, so by
+  Theorem~\ref{thm:seven} it has volume at most $41/100 < v_{4}(7)$.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:seven}
+  $v_{4}(7) = \sqrt{3}/4$.
+\end{corollary}
+
+\begin{proof}
+  Let $P \in \mathcal{P}_{4}(7)$ have volume $v_{4}(7)$; such $P$ exist by
+  Remark~\ref{rem:attained}. By Remark~\ref{rem:propertyz}, $P$ satisfies
+  Property~Z, and by Corollary~\ref{cor:problem2} it is not cyclic. Hence $P$
+  has maximal volume over the non-cyclic elements of $\mathcal{P}_{4}(7)$
+  satisfying Property~Z, and Theorem~\ref{thm:hl} with
+  Remark~\ref{rem:dim4} gives $\vol_{4}(P) = \sqrt{3}/4$.
+\end{proof}
+
+\begin{remark}
+  \label{rem:joinseven}
+  The polytope of Remark~\ref{rem:dim4} is the polytope of
+  Lemma~\ref{lem:freesum} with $(m, l) = (3, 4)$: the two diameters span the
+  orthogonal complement of the plane of the triangle, and their endpoints are
+  the vertices of a square in it. Corollary~\ref{cor:pair} gives the same
+  volume,
+  $\frac{1}{24} \cdot 3\sin\frac{2\pi}{3} \cdot 4\sin\frac{2\pi}{4}
+  = \sqrt{3}/4$, and by Lemma~\ref{lem:dataseven} its type is that of
+  \texttt{firsching-7-2}.
+\end{remark}
+
+\begin{remark}
+  The proof of Theorem~\ref{thm:seven} is computer-assisted: it relies on the
+  exact verifier \artref{verifier} and on the stored certificate, not on any
+  floating-point computation. The deposit also holds certificates with the
+  same $\beta$ for \texttt{firsching-7-1}, \texttt{firsching-7-3} and
+  \texttt{firsching-7-4} (Table~\ref{tab:computation}); they are not needed
+  here, since
+  Theorem~\ref{thm:hl} covers the non-cyclic polytopes. We do not claim that
+  $41/100$ is sharp; the largest volume of type $C_{4}(7)$ found numerically
+  is about $0.3891$ \artref{ascent}. Problem~2 remains open for even
+  $d \geq 6$.
+\end{remark}

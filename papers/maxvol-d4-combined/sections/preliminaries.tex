@@ -12,10 +12,18 @@
   $v_{d}(n) = \max\{\vol_{d}(P) : P \in \mathcal{P}_{d}(n)\}$.
 \end{cited}
 
-\begin{remark}[{\cite[Remark~2.1]{medgyes-maxvol-d4}}]
+\begin{remark}
   \label{rem:attained}
   For $n \geq d + 1$, $v_{d}(n)$ is attained by some
-  $P \in \mathcal{P}_{d}(n)$.
+  $P \in \mathcal{P}_{d}(n)$. Indeed, the volume of
+  $\conv\{p_{1}, \ldots, p_{n}\}$ is continuous on the compact set
+  $(\mathbb{S}^{d-1})^{n}$, so it attains its maximum at some $p$, and this
+  maximum is positive. Every point of $\mathbb{S}^{d-1}$ other than the
+  $p_{i}$ lies outside their convex hull, so if two $p_{i}$ coincided,
+  replacing one of them by such a point would strictly increase the volume.
+  Hence the $p_{i}$ are distinct, they are the vertices of
+  $\conv\{p_{1}, \ldots, p_{n}\} \in \mathcal{P}_{d}(n)$, and its volume is
+  $v_{d}(n)$.
 \end{remark}
 
 \begin{definition}[{\cite[Definition~2.1, Section~2.2 and Proposition~2.16]{ziegler-1995}}]
@@ -46,10 +54,16 @@ facets of one onto those of the other.
   then we say that $P$ satisfies Property Z.
 \end{definition}
 
-\begin{remark}[{\cite{berman-hanes-1970}, \cite[Remark~2.4]{medgyes-maxvol-d4}}]
+\begin{remark}
   \label{rem:propertyz}
   Every $P \in \mathcal{P}_{d}(n)$ with $\vol_{d}(P) = v_{d}(n)$ satisfies
-  Property Z.
+  Property Z. Property Z is a local form of maximality: moving a single
+  vertex slightly on the sphere does not increase the volume. Berman and
+  Hanes \cite{berman-hanes-1970} introduced it for $d = 3$ and used, as we
+  do, that every maximiser satisfies it: for $q$ outside
+  $V(P) \setminus \{p_{i}\}$ the new hull has $n$ points of
+  $\mathbb{S}^{d-1}$ as vertices, so it lies in $\mathcal{P}_{d}(n)$ or has
+  dimension less than $d$.
 \end{remark}
 
 \begin{lemma}[{\cite[Lemma~1]{horvath-langi-2016}}]
@@ -62,7 +76,7 @@ facets of one onto those of the other.
 For $v_{1}, \ldots, v_{d} \in \mathbb{R}^{d}$, $\det(v_{1}, \ldots, v_{d})$
 denotes the determinant of the matrix with columns $v_{1}, \ldots, v_{d}$.
 
-\begin{definition}[{\cite[Definition~3.1]{medgyes-maxvol-d4}}]
+\begin{definition}
   \label{def:signed-volume}
   An \emph{orientation} of a finite set is an ordering of its elements up to
   even permutations. Let $\mathcal{C} = (n, \mathcal{F})$, where
@@ -87,7 +101,7 @@ denotes the determinant of the matrix with columns $v_{1}, \ldots, v_{d}$.
 We write $j \in F$ if $j$ is one of the entries of $F$, and $p_{F}$ for the
 set $\{p_{F_{1}}, \ldots, p_{F_{d}}\}$.
 
-\begin{lemma}[{\cite[Lemma~3.2]{medgyes-maxvol-d4}}]
+\begin{lemma}
   \label{lem:volume}
   If the orientation of $\mathcal{C}$ is coherent and $p$ realises
   $\mathcal{C}$, then
@@ -96,49 +110,309 @@ set $\{p_{F_{1}}, \ldots, p_{F_{d}}\}$.
   \]
 \end{lemma}
 
+\begin{proof}
+  Let $P = \conv\{p_{1}, \ldots, p_{n}\}$. Fix $y \in \mathbb{R}^{d}$ and
+  expand $\det(p_{F_{1}} - y, \ldots, p_{F_{d}} - y)$ by multilinearity.
+  Terms containing $y$ twice vanish. A term containing $y$ once is, up to
+  sign, the determinant of $y$ and the vertices of a ridge of $F$ in their
+  induced order, and by coherence the two facets at that ridge contribute it
+  with opposite signs. Hence
+  $D(p) = \sum_{F} \det(p_{F_{1}} - y, \ldots, p_{F_{d}} - y)$ for every $y$.
+  Take $y$ in the interior of $P$. The simplices $\conv(\{y\} \cup p_{F})$
+  tile $P$, and each summand is $\pm d!$ times the volume of one of them. The
+  sign is $+$ exactly when the ordering of $F$ agrees with the orientation
+  that $P$ induces on its boundary. That orientation is coherent. Any two
+  facets of $P$ are joined by a sequence of facets in which consecutive ones
+  share a ridge, and along such a sequence a coherent orientation is
+  determined by its value on the first facet. Hence the orientation of
+  $\mathcal{C}$ agrees with that of the boundary on every facet or on none,
+  and the signs are all $+$ or all $-$.
+\end{proof}
+
+\begin{remark}[{\cite{berman-hanes-1970}, \cite[Lemma~3.5]{hoehner-ledford-2026}}]
+  For $d = 3$, Berman and Hanes state this identity without proof, and Hoehner
+  and Ledford prove it with the divergence theorem.
+\end{remark}
+
 We write $x_{i} = (x_{i,1}, \ldots, x_{i,d})$ for the coordinates of $p_{i}$
 and regard $D$ as a polynomial in the $x_{i,a}$, homogeneous of degree $d$
 with integer coefficients.
 
-\subsection{The join of two pentagons}
+\subsection{Polytopes with \texorpdfstring{$d+3$}{d+3} vertices}
 
-We use the following results of \cite{medgyes-maxvol-d4-n9} with
-$m = l = 5$. For $m, l \geq 3$, $\mathcal{J}_{m,l}$ denotes the join of an
-$m$-cycle and an $l$-cycle \cite[Definition~3.1]{medgyes-maxvol-d4-n9}, a
-coherently oriented type with $m + l$ vertices
-\cite[Lemma~3.3]{medgyes-maxvol-d4-n9}.
+\begin{theorem}[{\cite[Theorem~3]{horvath-langi-2016}}]
+  \label{thm:hl}
+  Let $P \in \mathcal{P}_{d}(d+3)$ satisfy Property Z. If $d$ is even, assume
+  that $P$ is not cyclic. Then $P = \conv\{P_{1} \cup P_{2} \cup P_{3}\}$,
+  where $P_{1}$, $P_{2}$ and $P_{3}$ are regular simplices inscribed in
+  $\mathbb{S}^{d-1}$ and contained in three mutually orthogonal linear
+  subspaces of $\mathbb{R}^{d}$. Furthermore:
+  \begin{itemize}
+    \item If $d$ is odd and $P$ has maximal volume over
+      $\mathcal{P}_{d}(d+3)$, then the dimensions of $P_{1}$, $P_{2}$ and
+      $P_{3}$ are $\lfloor d/3 \rfloor$ or $\lceil d/3 \rceil$. In particular,
+      in this case we have
+      \begin{equation*}
+        (v_{d}(d+3) =) \vol_{d}(P) = \frac{1}{d!} \cdot \prod_{i=1}^{3}
+          (k_{i}+1)^{\frac{k_{i}+1}{2}} k_{i}^{-\frac{k_{i}}{2}},
+      \end{equation*}
+      where $k_{1} + k_{2} + k_{3} = d$ and for every $i$, we have
+      $k_{i} \in \{\lfloor \frac{d}{3} \rfloor, \lceil \frac{d}{3} \rceil\}$.
+    \item The same holds for the dimensions of $P_{1}$, $P_{2}$ and $P_{3}$, if
+      $d$ is even, and $P$ has maximal volume over the family of not cyclic
+      elements of $\mathcal{P}_{d}(d+3)$, satisfying Property Z.
+  \end{itemize}
+\end{theorem}
 
-\begin{lemma}[{\cite[Lemma~3.2]{medgyes-maxvol-d4-n9}}]
-  \label{lem:freesum}
-  Let $m, l \geq 3$, let $u_{1}, u_{2}, u_{3}, u_{4}$ be an orthonormal basis of
-  $\mathbb{R}^{4}$, and for $i \in \mathbb{Z}_{m}$, $j \in \mathbb{Z}_{l}$ let
-  \[
-    a_{i} = \cos\tfrac{2\pi i}{m}\,u_{1} + \sin\tfrac{2\pi i}{m}\,u_{2}, \qquad
-    b_{j} = \cos\tfrac{2\pi j}{l}\,u_{3} + \sin\tfrac{2\pi j}{l}\,u_{4}.
-  \]
-  Then $P = \conv\{a_{i}, b_{j}\} \in \mathcal{P}_{4}(m + l)$, and the point
-  $p = (a_{1}, \ldots, a_{m}, b_{1}, \ldots, b_{l})$ realises
-  $\mathcal{J}_{m,l}$.
+\begin{remark}[{\cite[Remark~8]{horvath-langi-2016}}]
+  \label{rem:dim4}
+  For $d = 4$ the dimensions are $1$, $1$ and $2$, and the formula gives the
+  volume
+  ${\frac{1}{24} \cdot 2 \cdot 2 \cdot \frac{3\sqrt{3}}{2} = \frac{\sqrt{3}}{4}}$
+  \artref{testseven}. It is attained by the convex hull of a regular triangle
+  and two diameters of $\mathbb{S}^{3}$ in mutually orthogonal linear
+  subspaces.
+\end{remark}
+
+\subsection{Cyclic polytopes}
+
+\begin{definition}[{\cite[Section~4]{horvath-langi-2016}}]
+  A $d$-polytope with $n$ vertices is cyclic, if it is combinatorially
+  equivalent to the convex hull of $n$ points on the moment curve
+  $\gamma(t) = (t, t^{2}, \ldots, t^{d})$, $t \in \mathbb{R}$.
+\end{definition}
+
+\begin{theorem}[{Gale's evenness condition \cite{gale-1963},
+    \cite[Theorem~0.7]{ziegler-1995}}]
+  \label{thm:gale}
+  Let $n > d \geq 2$ and $t_{1} < \cdots < t_{n}$. Then
+  $\conv\{\gamma(t_{1}), \ldots, \gamma(t_{n})\}$ is a simplicial $d$-polytope,
+  and a $d$-subset $S \subseteq \{1, \ldots, n\}$ indexes the vertices of a facet
+  if and only if, for all $i < j$ not in $S$, the number of $k \in S$ with
+  $i < k < j$ is even.
+\end{theorem}
+
+\begin{remark}
+  \label{rem:cyclictype}
+  By Theorem~\ref{thm:gale} the facets depend only on the order of the points
+  along the curve, so all cyclic $d$-polytopes with $n$ vertices have one
+  combinatorial type \cite[Example~0.6]{ziegler-1995}, which we denote
+  $C_{d}(n)$ (in \cite{horvath-langi-2016} $C_{4}(7)$ denotes a particular
+  polytope of this type).
+\end{remark}
+
+For even $d$, Theorem~\ref{thm:hl} leaves the cyclic polytopes open:
+
+\begin{cited}{Problem 2}{{\cite[Section~5]{horvath-langi-2016}}}
+  Is it true that if $P \in \mathcal{P}_{d}(d+3)$, where $d$ is even, has
+  volume $v_{d}(d+3)$, then $P$ is not cyclic?
+\end{cited}
+
+We answer Problem~2 for $d = 4$. By Remark~\ref{rem:cyclictype}, every cyclic
+$P \in \mathcal{P}_{4}(7)$ has type $C_{4}(7)$, so it suffices to show that
+every such polytope has volume less than the $\sqrt{3}/4$ of
+Remark~\ref{rem:dim4}. Section~\ref{sec:seven} proves this bound.
+
+\subsection{Cross-polytopes}
+
+\begin{definition}
+  \label{def:cross}
+  A $d$-polytope is a \emph{cross-polytope} if it is combinatorially
+  equivalent to $\conv\{\pm e_{1}, \ldots, \pm e_{d}\}$, whose $2^{d}$ facets
+  are the convex hulls of the sets containing exactly one of $e_{i}$ and
+  $-e_{i}$ for each $i$. A
+  cross-polytope $\conv\{\pm u_{1}, \ldots, \pm u_{d}\}$ with $u_{1}, \ldots,
+  u_{d}$ an orthonormal basis is \emph{regular}; it lies in
+  $\mathcal{P}_{d}(2d)$ and has volume $2^{d}/d!$, which is $2/3$ for
+  $d = 4$~\artref{testeight}.
+\end{definition}
+
+\begin{theorem}[{\cite[Corollary~3]{horvath-langi-2016}}]
+  \label{thm:cross}
+  If $P \in \mathcal{P}_{d}(2d)$ has maximal volume in the combinatorial class
+  of cross-polytopes inscribed in $\mathbb{S}^{d-1}$, then it is a regular
+  cross-polytope.
+\end{theorem}
+
+\subsection{Direct sums}
+
+\begin{cited}{Direct sum}{{\cite[Section~15.1.3]{henk-richter-gebert-ziegler-2017}}}
+  Let $P \subseteq \mathbb{R}^{d}$ be a $d$-polytope with $n$ vertices and $m$
+  facets, and $P' \subseteq \mathbb{R}^{d'}$ a $d'$-polytope with $n'$
+  vertices and $m'$ facets, both with the origin in their interiors. The
+  \emph{direct sum}
+  $P \oplus P' = \conv(\{(p, 0) : p \in P\} \cup \{(0, p') : p' \in P'\})$ is
+  $(d + d')$-dimensional, and has $n + n'$ vertices and $m \cdot m'$ facets.
+\end{cited}
+
+We use this for two regular polygons in orthogonal $2$-planes through the
+origin, in Lemma~\ref{lem:freesum}. A polygon has as many edges (its facets)
+as vertices, so for polygons with $m$ and $l$ vertices the direct sum has
+$m + l$ vertices and $ml$ facets. For $m \geq 3$, $R_{m}$ denotes a regular
+$m$-gon inscribed in a unit circle; $\area(R_{m}) = \frac{m}{2}\sin\frac{2\pi}{m}$.
+
+\subsection{Bivectors}
+
+Let $e_{1}, \ldots, e_{N}$ be the standard basis of $\mathbb{R}^{N}$ and
+$v \cdot w$ the standard inner product. We use the usual identification of
+bivectors with skew-symmetric matrices: the space $\Lambda^{2}\mathbb{R}^{N}$
+of \emph{bivectors} is the space of real skew-symmetric $N \times N$ matrices,
+and for $v, w \in \mathbb{R}^{N}$ the \emph{wedge product} is
+\[
+  v \wedge w = vw^{\mathsf{T}} - wv^{\mathsf{T}}.
+\]
+It is bilinear and satisfies $w \wedge v = -\,v \wedge w$, so $v \wedge v = 0$.
+A skew-symmetric matrix $X$ is determined by its entries $X_{kl}$, $k < l$,
+above the diagonal, and $e_{kl} = e_{k} \wedge e_{l}$ has entry $1$ at
+$(k, l)$, $-1$ at $(l, k)$ and $0$ elsewhere. Hence the $e_{kl}$, $k < l$, form
+a basis of $\Lambda^{2}\mathbb{R}^{N}$, we write
+$X = \sum_{k<l} X_{kl}\, e_{kl}$, and
+\[
+  (v \wedge w)_{kl} = v_{k} w_{l} - v_{l} w_{k},
+\]
+which is the signed area of the projection of the parallelogram spanned by
+$v$ and $w$ onto the plane of $e_{k}$ and $e_{l}$. Every bivector is a sum of
+wedge products, but for $N \geq 4$ not every bivector is a single wedge
+product: $v \wedge w$ has rank at most $2$, while $e_{12} + e_{34}$ has
+rank $4$.
+
+We use the inner product
+$\langle X, Y\rangle = \frac12\operatorname{tr}(X^{\mathsf{T}}Y)
+= \sum_{k<l} X_{kl}Y_{kl}$ on $\Lambda^{2}\mathbb{R}^{N}$, and
+$|X| = \langle X, X\rangle^{1/2}$; the factor $\frac12$ accounts for each pair
+$k < l$ appearing twice in $\operatorname{tr}(X^{\mathsf{T}}Y) = \sum_{i,j}
+X_{ij}Y_{ij}$. Expanding the trace with
+$\operatorname{tr}\bigl((pq^{\mathsf{T}})^{\mathsf{T}} rs^{\mathsf{T}}\bigr)
+= (p \cdot r)(q \cdot s)$ gives
+\[
+  \langle a \wedge b, c \wedge d\rangle = (a \cdot c)(b \cdot d) - (a \cdot d)(b \cdot c).
+\]
+By this formula, $u_{k} \wedge u_{l}$, $k < l$, are orthonormal for every
+orthonormal basis $u_{1}, \ldots, u_{N}$ of $\mathbb{R}^{N}$. Taking $c = a$
+and $d = b$ in the formula gives the following.
+
+\begin{lemma}[Lagrange's identity]
+  \label{lem:lagrange}
+  For $a, b \in \mathbb{R}^{N}$,
+  $|a \wedge b|^{2} = |a|^{2}|b|^{2} - (a \cdot b)^{2}$.
 \end{lemma}
 
-\begin{corollary}[{\cite[Corollary~5.2]{medgyes-maxvol-d4-n9}}]
-  \label{cor:pair}
-  Let $m, l \in \{3, 4, 5\}$. If $P \in \mathcal{P}_{4}(m+l)$ is
-  combinatorially equivalent to the polytope of Lemma~\ref{lem:freesum}, then
-  \[
-    \vol_{4}(P) \leq \frac{1}{24}\, m\sin\frac{2\pi}{m}\; l\sin\frac{2\pi}{l},
-  \]
-  with equality if and only if $P$ is the polytope of Lemma~\ref{lem:freesum}
-  for some orthonormal basis $u_{1}, \ldots, u_{4}$, that is, up to an
-  orthogonal transformation, the convex hull of a regular $m$-gon and a
-  regular $l$-gon inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes
-  through the origin.
-\end{corollary}
+We use Lemma~\ref{lem:lagrange} in the form $|a \wedge b| \leq |a|\,|b| \leq
+\frac12(|a|^{2} + |b|^{2})$, where both inequalities are equalities if and only
+if $a \cdot b = 0$ and $|a| = |b|$.
 
-For $m = l = 5$ the bound is $V^{*} = \frac{25}{24}\sin^{2}\frac{2\pi}{5}$.
-Since $\sin^{2}\frac{2\pi}{5} = \frac{1}{16}(10 + 2\sqrt{5})$,
+Let $\Pi \subseteq \mathbb{R}^{N}$ be a $2$-plane through the origin and
+$\Pi^{\perp}$ its orthogonal complement. For an orthonormal basis $u_{1},
+u_{2}$ of $\Pi$, the \emph{unit area element} of $\Pi$ is
+$\omega_{\Pi} = u_{1} \wedge u_{2}$; for instance, $e_{kl}$ is that of the
+plane spanned by $e_{k}$ and $e_{l}$. By bilinearity and antisymmetry,
+changing the orthonormal basis multiplies $u_{1} \wedge u_{2}$ by the
+determinant of the change of basis, which is $\pm 1$; statements about
+$\omega_{\Pi}$ below hold for either sign. By Lemma~\ref{lem:lagrange}, $|\omega_{\Pi}| = 1$.
+
+\subsection{The Hodge star on \texorpdfstring{$\Lambda^{2}\mathbb{R}^{4}$}{Lambda2R4}}
+
+We use the Hodge star only for $N = 4$. For $k < l$ in $\{1, 2, 3, 4\}$ let
+$\{k', l'\}$, $k' < l'$, be the complement of $\{k, l\}$, so that the plane
+spanned by $e_{k'}, e_{l'}$ is the orthogonal complement of the plane spanned
+by $e_{k}, e_{l}$. Let $\varepsilon_{kl} = \pm 1$ be the sign of the
+permutation $(k, l, k', l')$ of $(1, 2, 3, 4)$. The \emph{Hodge star} is the
+linear map $\star$ of $\Lambda^{2}\mathbb{R}^{4}$ with
+\[
+  \star e_{kl} = \varepsilon_{kl}\, e_{k'l'},
+\]
+that is, it sends the unit area element of each coordinate plane to that of its
+orthogonal complement, up to sign:
+\[
+  \star e_{12} = e_{34}, \quad \star e_{34} = e_{12}, \quad
+  \star e_{14} = e_{23}, \quad \star e_{23} = e_{14}, \quad
+  \star e_{13} = -e_{24}, \quad \star e_{24} = -e_{13}.
+\]
+It permutes the orthonormal basis $e_{kl}$ up to signs, so it is an isometry.
+Its use here is that, by Laplace expansion, it turns a $4 \times 4$
+determinant into an inner product of bivectors.
+
+\subsection{The Laplace expansion}
+
+\begin{theorem}[{The Laplace expansion theorem, \cite[Section~0.8.9]{horn-johnson-2013}}]
+  \label{thm:laplace}
+  Let $A \in M_{n}(F)$, let $k \in \{1, \ldots, n\}$ be given, and let
+  $\beta \subseteq \{1, \ldots, n\}$ be any given index set of cardinality $k$.
+  Then
+  \[
+    \det A = \sum_{\alpha} (-1)^{p(\alpha,\beta)} \det A[\alpha, \beta]
+      \det A[\alpha^{c}, \beta^{c}]
+    = \sum_{\alpha} (-1)^{p(\alpha,\beta)} \det A[\beta, \alpha]
+      \det A[\beta^{c}, \alpha^{c}]
+  \]
+  in which the sums are over all index sets $\alpha \subseteq \{1, \ldots, n\}$
+  of cardinality $k$, and
+  $p(\alpha, \beta) = \sum_{i \in \alpha} i + \sum_{j \in \beta} j$.
+\end{theorem}
+
+Here $M_{n}(F)$ denotes the $n \times n$ matrices over a field $F$,
+$A[\alpha, \beta]$ is the submatrix of $A$ with rows indexed by $\alpha$ and
+columns indexed by $\beta$, and $\alpha^{c}$, $\beta^{c}$ are the complements
+of $\alpha$, $\beta$ \cite[Section~0.7.1]{horn-johnson-2013}. We use the first
+expansion of Theorem~\ref{thm:laplace} for the $4 \times 4$ matrix $A$ with columns $v, v', w, w'$, index
+sets of cardinality $2$, and $\beta = \{1, 2\}$, the columns of $v, v'$. For
+$\alpha = \{k, l\}$, $k < l$, with complement $\{k', l'\}$, $k' < l'$, the
+minor $\det A[\alpha, \beta]$ is $v_{k}v'_{l} - v_{l}v'_{k} =
+(v \wedge v')_{kl}$, the complementary minor $\det A[\alpha^{c}, \beta^{c}]$
+is $(w \wedge w')_{k'l'}$, and $(-1)^{p(\alpha, \beta)} = (-1)^{k + l + 1 + 2}$,
+which is the sign $\varepsilon_{kl}$ of the permutation $(k, l, k', l')$.
+Hence
+\[
+  \det(v, v', w, w')
+  = \sum_{k<l} \varepsilon_{kl}\,(v \wedge v')_{kl}\,(w \wedge w')_{k'l'}.
+\]
+This sum is an inner product, as the following remark shows.
+
+\begin{remark}
+  \label{rem:starcoord}
+  For $Y \in \Lambda^{2}\mathbb{R}^{4}$, write $Y = \sum_{k<l} Y_{kl}\, e_{kl}$.
+  Linearity of $\star$ gives
+  \[
+    \star Y = \sum_{k<l} Y_{kl}\, \star e_{kl}
+    = \sum_{k<l} \varepsilon_{kl}\, Y_{kl}\, e_{k'l'}.
+  \]
+  The pair $\{k, l\}$ is the complement of its complement, so the only term of
+  this sum that contributes to $e_{kl}$ is the one indexed by $\{k', l'\}$, and
+  $(\star Y)_{kl} = \varepsilon_{k'l'} Y_{k'l'}$. Moreover $\varepsilon_{k'l'} =
+  \varepsilon_{kl}$, since $(k', l', k, l)$ arises from $(k, l, k', l')$ by
+  moving each of $k', l'$ past both $k$ and $l$, that is, by four
+  transpositions. Hence $(\star Y)_{kl} = \varepsilon_{kl} Y_{k'l'}$, and with
+  $\langle X, Y\rangle = \sum_{k<l} X_{kl} Y_{kl}$,
+  \[
+    \langle v \wedge v', \star(w \wedge w')\rangle
+    = \sum_{k<l} (v \wedge v')_{kl}\, \bigl(\star(w \wedge w')\bigr)_{kl}
+    = \sum_{k<l} \varepsilon_{kl}\,(v \wedge v')_{kl}\,(w \wedge w')_{k'l'}.
+  \]
+\end{remark}
+
+By Remark~\ref{rem:starcoord}, the expansion above becomes
 \begin{equation}
-  \label{eq:vstar}
-  24\,V^{*} = \frac{25}{16}\bigl(10 + 2\sqrt{5}\bigr), \qquad
-  V^{*} = \frac{25}{384}\bigl(10 + 2\sqrt{5}\bigr) = 0.942196\ldots.
+  \label{eq:detstar}
+  \det(v, v', w, w') = \langle v \wedge v', \star(w \wedge w')\rangle.
 \end{equation}
+For example, $\det(e_{1}, e_{2}, e_{3}, e_{4}) = \langle e_{12}, \star
+e_{34}\rangle = \langle e_{12}, e_{12}\rangle = 1$. So, up to the areas
+$|v \wedge v'|$ and $|w \wedge w'|$, the determinant compares the plane of
+$v, v'$ with the orthogonal complement of that of $w, w'$.
+
+\begin{remark}
+  The description of $\star$ on coordinate planes holds for every plane: for
+  a $2$-plane $\Pi \subseteq \mathbb{R}^{4}$ through the origin,
+  \begin{equation}
+    \label{eq:starplane}
+    \star\,\omega_{\Pi} = \pm\,\omega_{\Pi^{\perp}}.
+  \end{equation}
+  Indeed, extend an orthonormal basis $u_{1}, u_{2}$ of $\Pi$ by one $u_{3},
+  u_{4}$ of $\Pi^{\perp}$. By \eqref{eq:detstar}, $\langle u_{i} \wedge u_{j},
+  \star(u_{1} \wedge u_{2})\rangle = \det(u_{i}, u_{j}, u_{1}, u_{2})$, which
+  vanishes unless $\{i, j\} = \{3, 4\}$ and is $\pm 1$ then. The six
+  $u_{i} \wedge u_{j}$, $i < j$, are orthonormal, hence a basis of
+  $\Lambda^{2}\mathbb{R}^{4}$, and these inner products are the coordinates
+  of $\star\omega_{\Pi}$ in it; so $\star\omega_{\Pi} = \pm\, u_{3} \wedge
+  u_{4} = \pm\,\omega_{\Pi^{\perp}}$.
+\end{remark}

@@ -12,8 +12,9 @@ data of Table~\ref{tab:cases} change from case to case \artref{cases}.
   \centering
   \caption{The four cases. The optimum is the convex hull of a regular
     $m$-gon and a regular $l$-gon in orthogonal $2$-planes, of volume
-    $V^{*} = \frac{ml}{24}\sin\frac{2\pi}{m}\sin\frac{2\pi}{l}$; its type is
-    the one listed in Firsching's data. Every other type is bounded by
+    $V^{*} = \frac{ml}{24}\sin\frac{2\pi}{m}\sin\frac{2\pi}{l}$
+    (Corollary~\ref{cor:pair}), and its type is the one listed in
+    Firsching's data. Every other type is bounded by
     $\beta/4!$, and the last column is the gap $V^{*} - \beta/4!$.}
   \label{tab:cases}
   \begin{tabular}{rcllll}
@@ -36,8 +37,9 @@ For each $n$ the computation has five steps.
   \item \emph{Catalogue.} Firsching's list of simplicial $4$-polytopes with
     $n$ vertices is read, and is rejected unless its SHA-256 equals the one
     pinned in the case table \artref{cases}. For each polytope the facets
-    are computed exactly and oriented coherently, as in the proof of
-    Lemma~\ref{lem:data} \artref{catalogue}.
+    are computed exactly and oriented coherently, as in the proofs of
+    Lemmas~\ref{lem:dataseven}, \ref{lem:dataeight}, \ref{lem:datanine}
+    and~\ref{lem:dataten} \artref{catalogue}.
   \item \emph{Audit.} The canonical forms of the facet systems are compared,
     and the type of the optimum is identified by an explicit inscribed
     polytope with rational vertices: the points
@@ -129,7 +131,7 @@ SHA-256 and size, one folder per $n$, and are deposited at
 Table~\ref{tab:computation} summarises the computation. For $n \leq 9$ every
 type other than that of the optimum is eliminated by \texttt{sym}. For
 $n = 10$, \texttt{sym} eliminates all but one, and only the cyclic polytope
-$C_{4}(10)$ needs \texttt{convex} (Remark~\ref{rem:cyclic}). The smallest
+$C_{4}(10)$ needs \texttt{convex} (Remark~\ref{rem:cyclicten}). The smallest
 margins are comparable for all $n$, although the gap of
 Table~\ref{tab:cases} shrinks a hundredfold from $n = 7$ to $n = 10$.
 
