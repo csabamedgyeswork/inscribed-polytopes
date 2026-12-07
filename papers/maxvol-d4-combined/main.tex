@@ -1,4 +1,4 @@
-\pdfoutput=1
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
 \documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
@@ -42,6 +42,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -68,7 +69,7 @@
   $10$. In each case it is attained by the convex hull of a regular $m$-gon
   and a regular $l$-gon inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes
   through the origin, with $(m, l) = (3, 4)$, $(4, 4)$, $(4, 5)$ and $(5, 5)$,
-  and for $n \geq 8$ only by it, up to orthogonal transformations. For seven
+  and only by it, up to orthogonal transformations. For seven
   vertices this shows that no optimal polytope is cyclic, answering a
   question of Horv\'ath and L\'angi for $d = 4$. Since an optimal polytope is
   simplicial, by a result of Horv\'ath and L\'angi, we compare the
@@ -95,6 +96,7 @@
 \input{sections/nine}
 \input{sections/ten}
 \input{sections/computation}
+\input{sections/conjectures}
 
 \section*{AI assistance}
 
@@ -141,27 +143,22 @@ from the bibliography.
   \artifact{testseven}{tests/papers/maxvol\_d4/test\_preliminaries.py}{tests
     of the facets of $C_{4}(7)$, of its label in Firsching's data, and of the
     volume $\sqrt{3}/4$ of Remark~\ref{rem:dim4}}
-  \artifact{ascent}{src/inscribed/search/ascent.py}{block-coordinate ascent on
-    $D$, with the result for $C_{4}(7)$ in
-    \artpath{results/certificates/d4-n07/cyclic-4-7.relaxation.json}; tests in
-    \artpath{tests/papers/maxvol\_d4/test\_seven.py}}
   \artifact{testeight}{tests/papers/maxvol\_d4/test\_eight.py}{tests backing
     Lemma~\ref{lem:dataeight}, Definition~\ref{def:cross} and
     Section~\ref{sec:eight}, including the exact facet and equivalence checks}
-  \artifact{sweepeight}{results/d4-n08.json}{the numerical maxima of $D/4!$
-    for the $37$ types with eight vertices}
   \artifact{testnine}{tests/papers/maxvol\_d4\_n9/test\_nine.py}{tests of the
     claims about Firsching's data with nine vertices; the checks over all
     $1142$ types run with \texttt{poetry run pytest -m slow}}
   \artifact{testten}{tests/papers/maxvol\_d4\_n10/test\_ten.py}{tests of the
     claims about Firsching's data and the certificates; the checks over all
     $162004$ types run with \texttt{poetry run pytest -m slow}}
+  \artifact{testcombined}{tests/papers/maxvol\_d4\_combined/test\_combined.py}{tests
+    of this paper against the committed results for all four $n$: the
+    printed cycles, the type $C_{4}(7)$, the values of $V^{*}$ and $\beta$,
+    and Tables~\ref{tab:cases} and~\ref{tab:computation}}
 \end{artifactlist}
 }
 
-% amsplain replaces a repeated author by a dash; the only repeated author here
-% is the author of this paper, so print the name instead.
-\renewcommand{\bysame}{Csaba Medgyes}
 \bibliographystyle{amsplain}
 \bibliography{references}
 

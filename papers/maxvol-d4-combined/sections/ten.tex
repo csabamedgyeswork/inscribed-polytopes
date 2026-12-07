@@ -1,14 +1,13 @@
 \section{Ten vertices}
 \label{sec:ten}
 
-For $m = l = 5$ the bound of Corollary~\ref{cor:pair} is
-$V^{*} = \frac{25}{24}\sin^{2}\frac{2\pi}{5}$.
-Since $\sin^{2}\frac{2\pi}{5} = \frac{1}{16}(10 + 2\sqrt{5})$,
+For $(m, l) = (5, 5)$ the bound of Corollary~\ref{cor:pair} is
 \begin{equation}
-  \label{eq:vstar}
-  24\,V^{*} = \frac{25}{16}\bigl(10 + 2\sqrt{5}\bigr), \qquad
-  V^{*} = \frac{25}{384}\bigl(10 + 2\sqrt{5}\bigr) = 0.942196\ldots.
+  \label{eq:vstarten}
+  V^{*} = \frac{1}{24} \cdot 5\sin\frac{2\pi}{5} \cdot 5\sin\frac{2\pi}{5}
+    = \frac{25}{384}\bigl(10 + 2\sqrt{5}\bigr) = 0.942196\ldots,
 \end{equation}
+since $\sin^{2}\frac{2\pi}{5} = \frac{1}{16}(10 + 2\sqrt{5})$.
 
 \begin{theorem}[{\cite[Theorem~25(i) and Table~3]{firsching-2017}}]
   \label{thm:countten}
@@ -25,7 +24,7 @@ them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
   The polytopes \texttt{firsching-10-0} to \texttt{firsching-10-162003}
   represent every combinatorial type of simplicial $4$-polytope with ten
   vertices, each exactly once, and the type of \texttt{firsching-10-11} is
-  that of the polytope of Lemma~\ref{lem:freesum} with $m = l = 5$.
+  that of the polytope of Lemma~\ref{lem:freesum} with $(m, l) = (5, 5)$.
 \end{lemma}
 
 \begin{proof}
@@ -46,8 +45,7 @@ them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
 \begin{proposition}
   \label{prop:rivalsten}
   Every simplicial $P \in \mathcal{P}_{4}(10)$ that is not combinatorially
-  equivalent to \texttt{firsching-10-11} has
-  $\vol_{4}(P) \leq 471/500 < V^{*}$, with $V^{*}$ as in \eqref{eq:vstar}.
+  equivalent to \texttt{firsching-10-11} has $\vol_{4}(P) \leq 471/500$.
 \end{proposition}
 
 \begin{proof}
@@ -65,8 +63,7 @@ them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
   \texttt{firsching-10-$k$} onto those of $P$. Numbering the vertices of $P$
   through it as $p = (p_{1}, \ldots, p_{10})$, $p$ realises
   $\mathcal{C}_{k}$. Proposition~\ref{prop:convexity-certificate} gives
-  $\vol_{4}(P) \leq \beta/4! = 471/500$, and $471/500 < V^{*}$ by
-  \eqref{eq:vstar}.
+  $\vol_{4}(P) \leq \beta/4! = 471/500$.
 \end{proof}
 
 \begin{remark}
@@ -85,9 +82,6 @@ them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
   hull is the pair of pentagons, so this point does not realise $C_{4}(10)$,
   and an exact computation gives $|D| = 24 V^{*} > \beta$ there; by
   Remark~\ref{rem:what-it-bounds}, this excludes such a certificate.
-  Numerically, $24 V^{*}$ is also the maximum of
-  $|D|$ on $(\mathbb{S}^{3})^{10}$ for this type. Its convexity certificate
-  has margin $0.059$.
 \end{remark}
 
 \begin{theorem}
@@ -102,17 +96,18 @@ them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
 \end{theorem}
 
 \begin{proof}
-  By Lemma~\ref{lem:freesum} and Corollary~\ref{cor:pair} with
-  $m = l = 5$, the pair of pentagons lies in $\mathcal{P}_{4}(10)$ and has
-  volume $V^{*}$, so $v_{4}(10) \geq V^{*}$.
+  Let $V^{*}$ be as in \eqref{eq:vstarten}, the stated value. By
+  Lemma~\ref{lem:freesum} and Corollary~\ref{cor:pair} with
+  $(m, l) = (5, 5)$, the pair of pentagons lies in $\mathcal{P}_{4}(10)$ and
+  has volume $V^{*}$, so $v_{4}(10) \geq V^{*}$.
 
   Let $P \in \mathcal{P}_{4}(10)$ with $\vol_{4}(P) = v_{4}(10)$, which exists
   by Remark~\ref{rem:attained}. By Remark~\ref{rem:propertyz} and
-  Lemma~\ref{lem:simplicial}, $P$ is simplicial. Since
-  $\vol_{4}(P) \geq V^{*}$, Proposition~\ref{prop:rivalsten} shows that $P$ is
-  combinatorially equivalent to \texttt{firsching-10-11}, and so, by
-  Lemma~\ref{lem:dataten}, to the polytope of Lemma~\ref{lem:freesum} with
-  $m = l = 5$. Corollary~\ref{cor:pair} gives
+  Lemma~\ref{lem:simplicial}, $P$ is simplicial. Since $471/500 < V^{*}$,
+  Proposition~\ref{prop:rivalsten} shows that $P$ has the combinatorial type
+  of \texttt{firsching-10-11}, which by Lemma~\ref{lem:dataten} is that of
+  the polytope of Lemma~\ref{lem:freesum} with $(m, l) = (5, 5)$.
+  Corollary~\ref{cor:pair} gives
   $v_{4}(10) = \vol_{4}(P) \leq V^{*}$, so $v_{4}(10) = V^{*}$, and its
   equality case identifies $P$.
 \end{proof}

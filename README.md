@@ -30,12 +30,15 @@ the coordinates, and the convexity of the type is the polynomial inequalities
 A_{F,j}(p) ≥ 0 (vertex j lies on the inner side of facet F). A *convexity certificate* for
 the bound γ/4! is an identity of polynomials
 
-    γ − D(p) = Σ v(p)ᵀ Q v(p) + Σ_i h_i(p) (|p_i|² − 1) + Σ_{F,j} λ_{F,j}(p) A_{F,j}(p)
+    γ − D(p) = Σ_b v_b(p)ᵀ Q_b v_b(p) + Σ_i h_i(p) (|p_i|² − 1) + Σ_{F,j} λ_{F,j} A_{F,j}(p)
 
-with Q positive semidefinite and λ sums of squares. On any inscribed polytope of that type,
-the second sum vanishes and the others are non-negative, so the volume is at most γ/4!. All
-entries are rational; the identity, the positive semidefiniteness (by an exact LDLᵀ
-factorisation) and the facets of the type are checked in exact arithmetic.
+with every Q_b positive definite and every λ_{F,j} ≥ 0 a constant. On any inscribed polytope
+of that type, the second sum vanishes and the others are non-negative, so the volume is at
+most γ/4!. All entries are rational; the identity, the positive definiteness and the facets
+of the type are checked in exact arithmetic. Positive definiteness is shown by an exact
+congruence RᵀQ_bR, with R upper triangular, that is strictly diagonally dominant with
+positive diagonal, or else by positive leading principal minors computed with Bareiss's
+fraction-free elimination.
 
 **Trust model.** A reviewer has to trust only `src/inscribed/certify/` (exact polynomials and
 the verifiers, no solver dependency) and the facets of each type, which are recomputed
