@@ -1,17 +1,8 @@
 \section{Convexity certificates}
 \label{sec:convexity}
 
-The first conclusion of Proposition~\ref{prop:certificate} concerns every
-configuration on the sphere, convex or not. A certificate therefore cannot
-exist for $\beta$ below the maximum of $|D|$ on
-$(\mathbb{S}^{d-1})^{n}$, even if that maximum is attained only by
-configurations that realise no polytope of the type.
-This section removes this restriction.
-
 Throughout this section $\mathcal{C} = (n, \mathcal{F})$ is as in
 Definition~\ref{def:signed-volume}, with $d$-tuples as facets.
-We write $j \in F$ if $j$ is one of the entries of $F$, and $p_{F}$ is as in
-Section~\ref{sec:method}.
 
 \subsection{Facet polynomials}
 
@@ -39,19 +30,72 @@ $\mathcal{F}$, up to even permutations, and not only on its vertex set.
 \end{lemma}
 
 \begin{proof}
-  Let $P = \conv\{p_{1}, \ldots, p_{n}\}$ and $a_{F}$ be as in
-  Lemma~\ref{lem:volume}, so that $A_{F,j}(p) = a_{F}(p_{j})$. Fix
-  $y \in \interior P$. By Lemma~\ref{lem:volume}, the $a_{F}(y)$ are nonzero,
-  of the same sign, and sum to $D(p) > 0$, so all are positive.
+  Let $P = \conv\{p_{1}, \ldots, p_{n}\}$, and for $F \in \mathcal{F}$ and
+  $y \in \mathbb{R}^{d}$ put
+  \[
+    a_{F}(y) = \det\bigl(p_{F_{1}} - y, \ldots, p_{F_{d}} - y\bigr),
+  \]
+  so that $A_{F,j}(p) = a_{F}(p_{j})$. Since $p$ realises $\mathcal{C}$,
+  $F \mapsto \conv p_{F}$ maps $\mathcal{F}$ onto the facets of $P$. It is
+  injective: two tuples with the same vertex set would share all their
+  ridges, and a ridge of one of them would lie in at least three tuples,
+  the two and the other tuple at that ridge, against coherence.
 
-  Fix $F \in \mathcal{F}$ and $j \notin F$. By multilinearity, $a_{F}$ is an
-  affine function of $y$. It vanishes at each $p_{F_{k}}$, since then column
-  $k$ is zero, and it is not constant, as $a_{F}(y) \neq 0$, so its zero set
-  is the hyperplane
-  $H_{F} = \aff p_{F}$. As $\conv p_{F}$ is a facet of $P$, $P$ lies in one
-  closed half-space of $H_{F}$ and $P \cap H_{F} = \conv p_{F}$. That
-  half-space contains $y$, so it is $\{a_{F} \geq 0\}$, and
-  $a_{F}(p_{j}) \geq 0$. If $a_{F}(p_{j}) = 0$, then
+  \emph{Step 1: $D(p) = \sum_{F \in \mathcal{F}} a_{F}(y)$ for every
+  $y \in \mathbb{R}^{d}$.} Expand $a_{F}(y)$ by multilinearity, writing each
+  column $p_{F_{a}} - y$ as the sum of $p_{F_{a}}$ and $-y$. Terms with $-y$
+  in two columns vanish, since two of their columns are equal. The term
+  without $y$ is $\det(p_{F_{1}}, \ldots, p_{F_{d}})$. The term with $-y$ in
+  column $a$ is, after moving $y$ to the first column past $a - 1$ columns,
+  \[
+    -(-1)^{a-1}\det\bigl(y, p_{F_{1}}, \ldots, \widehat{p_{F_{a}}}, \ldots,
+    p_{F_{d}}\bigr)
+    = (-1)^{a}\det\bigl(y, p_{F_{1}}, \ldots, \widehat{p_{F_{a}}}, \ldots,
+    p_{F_{d}}\bigr).
+  \]
+  For an ordered $(d-1)$-tuple $R$ put
+  $\phi_{y}(R) = \det(y, p_{R_{1}}, \ldots, p_{R_{d-1}})$. It is unchanged
+  by even permutations of $R$ and changes sign under odd ones, so it is a
+  function of the oriented ridge that changes sign when the orientation is
+  reversed. By Definition~\ref{def:signed-volume}, the ridge obtained from
+  $F$ by deleting $F_{a}$ carries the orientation of
+  $(F_{1}, \ldots, \widehat{F_{a}}, \ldots, F_{d})$ if $a$ is even and the
+  opposite one if $a$ is odd, so the term above is $\phi_{y}$ of that
+  oriented ridge. By coherence, every ridge lies in exactly two facets,
+  which induce opposite orientations on it, so in $\sum_{F} a_{F}(y)$ these
+  terms cancel in pairs. What remains is
+  $\sum_{F} \det(p_{F_{1}}, \ldots, p_{F_{d}}) = D(p)$.
+
+  \emph{Step 2: $a_{F}(y) > 0$ for all $F \in \mathcal{F}$ and all
+  $y \in \interior P$.} Fix $y \in \interior P$ and put
+  $S_{F} = \conv(\{y\} \cup p_{F})$, so that $|a_{F}(y)| = d!\,\vol_{d}(S_{F})$.
+  The simplices $S_{F}$ cover $P$: for $z \in P \setminus \{y\}$, the ray from
+  $y$ through $z$ leaves $P$ at a unique point $w \in \partial P$ with
+  $z \in [y, w]$, and $w$ lies in some facet $\conv p_{F}$, so $z \in S_{F}$.
+  Their interiors are pairwise disjoint: a point $z$ of the interior of
+  $S_{F}$ is $z = (1 - t)y + tu$ with $t \in (0, 1)$ and $u$ in the relative
+  interior of $\conv p_{F}$, so $u$ is the point $w$ where the ray from $y$
+  through $z$ leaves $P$; if $z$ were also interior to $S_{G}$, then $w$
+  would lie in the relative interiors of the facets $\conv p_{F}$ and
+  $\conv p_{G}$, and distinct faces of a polytope have disjoint relative
+  interiors, so $F = G$. Hence, using Step~1 and Lemma~\ref{lem:volume},
+  \[
+    \Bigl|\sum_{F} a_{F}(y)\Bigr| = |D(p)| = d!\,\vol_{d}(P)
+    = \sum_{F} d!\,\vol_{d}(S_{F}) = \sum_{F} |a_{F}(y)|.
+  \]
+  Equality in the triangle inequality means that the nonzero $a_{F}(y)$
+  all have the same sign. None is zero: $a_{F}(y) = 0$ would put $y$ in the
+  affine hull of $p_{F}$, a supporting hyperplane of $P$, which misses
+  $\interior P$. Since their sum $D(p)$ is positive, every $a_{F}(y)$ is
+  positive.
+
+  \emph{Step 3: conclusion.} Fix $F \in \mathcal{F}$ and $j \notin F$. By the
+  expansion in Step~1, $a_{F}$ is an affine function of $y$. It vanishes at
+  each $p_{F_{k}}$, since then column $k$ is zero, and it is not constant, by
+  Step~2; so its zero set is the hyperplane $H_{F} = \aff p_{F}$. As
+  $\conv p_{F}$ is a facet of $P$, $P$ lies in one closed half-space of
+  $H_{F}$ and $P \cap H_{F} = \conv p_{F}$. By Step~2 that half-space is
+  $\{a_{F} \geq 0\}$, so $a_{F}(p_{j}) \geq 0$. If $a_{F}(p_{j}) = 0$, then
   $p_{j} \in P \cap H_{F} = \conv p_{F}$, so the vertex $p_{j}$ of $P$
   would be a vertex of the facet $\conv p_{F}$, that is, $p_{j} = p_{F_{k}}$
   for some $k$; this is impossible, since $j \notin F$ and the $n$ vertices
@@ -83,13 +127,8 @@ every $A_{F,j}$.
 \end{definition}
 
 Several blocks $v_{b}$ allow the block-diagonal Gram matrices used in the
-computations of Section~\ref{sec:found}. In every certificate used here the
-blocks partition the entries of the vector $v$ of
-Section~\ref{sec:method}. The $Q_{b}$ are then the diagonal blocks of a
-single positive definite matrix $Q$ with
-$\sum_{b} v_{b}^{\mathsf{T}} Q_{b}\, v_{b} = v^{\mathsf{T}} Q\, v$, so a
-convexity certificate with every $\lambda_{F,j} = 0$ is a certificate in the
-sense of Definition~\ref{def:certificate}.
+computations (Section~\ref{sec:search}); a block may omit monomials, and two
+blocks may share one.
 
 \begin{proposition}
   \label{prop:convexity-certificate}
@@ -129,24 +168,28 @@ sense of Definition~\ref{def:certificate}.
   \cite[Section~5]{parrilo-2003}. It says nothing about $D$ outside
   $K_{\mathcal{C}}$, nor about $-D$. The proof above needs neither, since
   every realisation has a mirror image with $D > 0$, which lies in
-  $K_{\mathcal{C}}$ by Lemma~\ref{lem:facet-sign}. So, unlike a certificate
-  of Definition~\ref{def:certificate}, a convexity certificate can exist for
-  $\beta$ below the maximum of $|D|$ on $(\mathbb{S}^{d-1})^{n}$, but not
-  below the maximum of $D$ on $K_{\mathcal{C}}$. That maximum is at least
+  $K_{\mathcal{C}}$ by Lemma~\ref{lem:facet-sign}. This is the role of the
+  facet polynomials. If every $\lambda_{F,j} = 0$, the identity gives
+  $D \leq \beta$ on all of $(\mathbb{S}^{d-1})^{n}$, and hence, applied to
+  mirror images, $|D| \leq \beta$ there; such a certificate cannot exist for
+  $\beta$ below the maximum of $|D|$ on $(\mathbb{S}^{d-1})^{n}$, even if
+  that maximum is attained only by configurations that realise no polytope
+  of the type. With the facet polynomials, a convexity certificate can exist
+  for such $\beta$, but not below the maximum of $D$ on $K_{\mathcal{C}}$.
+  That maximum is at least
   $d!$ times the largest volume of an inscribed realisation, and may be
   larger, since $K_{\mathcal{C}}$ also contains configurations that realise
   no polytope, for instance ones in which two points coincide.
 \end{remark}
 
 \subsection{Verification}
-\label{sec:convex-verification}
+\label{sec:verification}
 
 A convexity certificate is finite rational data: the ordered facets of
 $\mathcal{C}$, $\beta$, the blocks $v_{b}$ and entries of the $Q_{b}$, the
 coefficients of the $h_{i}$, and the triples $(F, j, \lambda_{F,j})$ with
 $\lambda_{F,j} \neq 0$. The verifier checks the hypotheses of
-Proposition~\ref{prop:convexity-certificate} in exact rational arithmetic
-\artref{verifier-convex}:
+Proposition~\ref{prop:convexity-certificate} in exact rational arithmetic:
 \begin{enumerate}
   \item \emph{Multipliers.} For every stored triple, $\lambda_{F,j} \geq 0$,
     $F$ is one of the stored facets with its stored ordering, and
@@ -163,8 +206,8 @@ Proposition~\ref{prop:convexity-certificate} in exact rational arithmetic
     entries, or $Q_{b}$ has positive leading principal minors, computed by
     the fraction-free elimination of Bareiss \cite{bareiss-1968}. In the
     first case $M$ is positive definite
-    \cite[Theorem~6.1.10(c)]{horn-johnson-2013}, and hence so is $Q_{b}$,
-    since $R$ is invertible; in the second, Sylvester's criterion
+    \cite[Theorem~6.1.10(c)]{horn-johnson-2013}, and hence so is $Q_{b}$, since
+    $R$ is invertible; in the second, Sylvester's criterion
     \cite[Theorem~7.2.5]{horn-johnson-2013} applies. The verifier takes for
     $R$ a rounded floating-point inverse Cholesky factor of $Q_{b}$, with
     integer entries, and computes $M$ exactly; the rounding only chooses $R$.
@@ -175,6 +218,6 @@ Proposition~\ref{prop:convexity-certificate} in exact rational arithmetic
 \end{enumerate}
 Checks 1 to 3 show that the data is a convexity certificate, and check~4
 that $\mathcal{C}$ is coherent and is the intended type. Check~4 needs the
-facets of the type to be exact: in Section~\ref{sec:ten} they come from
-polytopes with rational vertices, by exact supporting-hyperplane tests as in
-Lemma~\ref{lem:data-nine}.
+facets of the type to be exact: in Section~\ref{sec:reduction} they come
+from polytopes with rational vertices, by exact supporting-hyperplane tests
+as in \cite[Lemma~6.1]{medgyes-maxvol-d4-n9}.

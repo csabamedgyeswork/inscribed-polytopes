@@ -1,23 +1,18 @@
-\section{Ten vertices}
-\label{sec:ten}
+\section{The other types and the main theorem}
+\label{sec:reduction}
 
-For $m = l = 5$ the bound of Corollary~\ref{cor:pair} is
-$V^{*} = \frac{25}{24}\sin^{2}\frac{2\pi}{5}$.
-Since $\sin^{2}\frac{2\pi}{5} = \frac{1}{16}(10 + 2\sqrt{5})$,
-\begin{equation}
-  \label{eq:vstar}
-  24\,V^{*} = \frac{25}{16}\bigl(10 + 2\sqrt{5}\bigr), \qquad
-  V^{*} = \frac{25}{384}\bigl(10 + 2\sqrt{5}\bigr) = 0.942196\ldots.
-\end{equation}
-
-\subsection{The other combinatorial types}
+\begin{theorem}[{\cite[Theorem~25(i) and Table~3]{firsching-2017}}]
+  \label{thm:count}
+  There are exactly $162004$ combinatorial types of simplicial $4$-polytopes
+  with $10$ vertices.
+\end{theorem}
 
 Firsching's data \cite{firsching-2017} give a polytope with rational
-vertices for each line of a file with $162004$ lines \artref{data-ten}; we
-label them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
+vertices for each line of a file with $162004$ lines \artref{data}; we label
+them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
 
 \begin{lemma}
-  \label{lem:data-ten}
+  \label{lem:data}
   The polytopes \texttt{firsching-10-0} to \texttt{firsching-10-162003}
   represent every combinatorial type of simplicial $4$-polytope with ten
   vertices, each exactly once, and the type of \texttt{firsching-10-11} is
@@ -25,14 +20,14 @@ label them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
 \end{lemma}
 
 \begin{proof}
-  We check in exact arithmetic, as for nine vertices in
-  Lemma~\ref{lem:data-nine}, that these $162004$ polytopes are simplicial
-  and pairwise not combinatorially equivalent \artref{catalogue},
+  We check in exact arithmetic, as for nine vertices
+  \cite[Lemma~6.1]{medgyes-maxvol-d4-n9}, that these $162004$ polytopes are
+  simplicial and pairwise not combinatorially equivalent \artref{catalogue},
   \artref{testten}: the facets of each are the $4$-subsets of its vertices
   with every other vertex strictly on one side of their hyperplane, every
   $3$-subset of a facet lies in exactly two facets, and the $162004$ facet
   systems have pairwise distinct canonical forms under relabelling. By
-  Theorem~\ref{thm:count-ten} they represent every type. The facets of
+  Theorem~\ref{thm:count} they represent every type. The facets of
   \texttt{firsching-10-11} are exactly the sets
   $\{a_{i}, a_{i+1}, b_{j}, b_{j+1}\}$, indices modulo $5$, for the
   $5$-cycles $(a_{0}, \ldots, a_{4}) = (0, 2, 7, 5, 6)$ and
@@ -48,23 +43,21 @@ realisation the conclusion of Proposition~\ref{prop:convexity-certificate}
 holds vacuously.
 
 \begin{proposition}
-  \label{prop:rivals-ten}
+  \label{prop:rivals}
   Every simplicial $P \in \mathcal{P}_{4}(10)$ that is not combinatorially
   equivalent to \texttt{firsching-10-11} has
   $\vol_{4}(P) \leq 471/500 < V^{*}$, with $V^{*}$ as in \eqref{eq:vstar}.
 \end{proposition}
 
 \begin{proof}
-  By Lemma~\ref{lem:data-ten}, $P$ is combinatorially equivalent to
+  By Lemma~\ref{lem:data}, $P$ is combinatorially equivalent to
   \texttt{firsching-10-$k$} for some $k \neq 11$. For each of these $162003$
   values of $k$, the catalogue \artref{catalogue} gives a coherently oriented
   $\mathcal{C}_{k} = (10, \mathcal{F}_{k})$ whose facet vertex sets are those
   of \texttt{firsching-10-$k$}, and there is a convexity certificate for
   $\mathcal{C}_{k}$ and $\beta = 2826/125$ that passes the exact checks of
-  Section~\ref{sec:convex-verification}: the certificates are deposited
-  \artref{zenodo}, and the command \texttt{check} of
-  Remark~\ref{rem:computations} runs these checks on all of them with the
-  exact verifier \artref{verifier-convex}.
+  Section~\ref{sec:verification} \artref{verifier}, \cite{medgyes-certificates-2026}
+  (Section~\ref{sec:computation}).
 
   Since $P$ is simplicial, the combinatorial equivalence is a bijection
   between the vertex sets that maps the facet vertex sets of
@@ -76,30 +69,28 @@ holds vacuously.
 \end{proof}
 
 \begin{remark}
-  \label{rem:cyclic-ten}
+  \label{rem:cyclic}
   Only one type needs the facet polynomials. For $162002$ of the $162003$
-  values of $k$, the certificate found has every $\lambda_{F,j} = 0$, so,
-  as its blocks partition $v$, it is a certificate in the sense of
-  Definition~\ref{def:certificate} \artref{ledger}. The exception is \texttt{firsching-10-157156}, the cyclic
-  polytope $C_{4}(10)$: its $35$ facet vertex sets are, after relabelling,
-  the $4$-subsets of $\{1, \ldots, 10\}$ that satisfy Gale's evenness
-  condition (Theorem~\ref{thm:gale}). For this type no certificate of
-  Definition~\ref{def:certificate} with $\beta = 2826/125$ exists. Place the
-  vertices with zero-based labels $0, 6, 2, 4, 7$ and $1, 9, 3, 5, 8$, in
+  values of $k$, the certificate found has every $\lambda_{F,j} = 0$
+  (Table~\ref{tab:computation}). The exception is
+  \texttt{firsching-10-157156}, the cyclic polytope $C_{4}(10)$: its $35$
+  facet vertex sets are, after relabelling, the $4$-subsets of
+  $\{1, \ldots, 10\}$ that satisfy Gale's evenness condition
+  \cite[Theorem~0.7]{ziegler-1995}. For this type no convexity certificate
+  with $\beta = 2826/125$ and every $\lambda_{F,j} = 0$ exists. Place
+  the vertices with zero-based labels $0, 6, 2, 4, 7$ and $1, 9, 3, 5, 8$, in
   this order, at the consecutive vertices of two regular pentagons inscribed
   in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the origin. The convex
   hull is the pair of pentagons, so this point does not realise $C_{4}(10)$,
-  and an exact computation gives $|D| = 24 V^{*} > \beta$ there
-  \artref{testten}; hence Proposition~\ref{prop:certificate} excludes such a
-  certificate. Numerically, $24 V^{*}$ is also the maximum of $|D|$ on
-  $(\mathbb{S}^{3})^{10}$ for this type. The convexity certificate for it is
-  stored \artref{cyclic-ten}.
+  and an exact computation gives $|D| = 24 V^{*} > \beta$ there; by
+  Remark~\ref{rem:what-it-bounds}, this excludes such a certificate.
+  Numerically, $24 V^{*}$ is also the maximum of
+  $|D|$ on $(\mathbb{S}^{3})^{10}$ for this type. Its convexity certificate
+  has margin $0.059$.
 \end{remark}
 
-\subsection{The main theorem}
-
 \begin{theorem}
-  \label{thm:ten}
+  \label{thm:main}
   \[
     v_{4}(10) = \frac{25}{24}\sin^{2}\frac{2\pi}{5}
       = \frac{25}{384}\bigl(10 + 2\sqrt{5}\bigr) = 0.942196\ldots,
@@ -117,20 +108,10 @@ holds vacuously.
   Let $P \in \mathcal{P}_{4}(10)$ with $\vol_{4}(P) = v_{4}(10)$, which exists
   by Remark~\ref{rem:attained}. By Remark~\ref{rem:propertyz} and
   Lemma~\ref{lem:simplicial}, $P$ is simplicial. Since
-  $\vol_{4}(P) \geq V^{*}$, Proposition~\ref{prop:rivals-ten} shows that $P$ is
+  $\vol_{4}(P) \geq V^{*}$, Proposition~\ref{prop:rivals} shows that $P$ is
   combinatorially equivalent to \texttt{firsching-10-11}, and so, by
-  Lemma~\ref{lem:data-ten}, to the polytope of Lemma~\ref{lem:freesum} with
+  Lemma~\ref{lem:data}, to the polytope of Lemma~\ref{lem:freesum} with
   $m = l = 5$. Corollary~\ref{cor:pair} gives
   $v_{4}(10) = \vol_{4}(P) \leq V^{*}$, so $v_{4}(10) = V^{*}$, and its
   equality case identifies $P$.
 \end{proof}
-
-\begin{remark}
-  \label{rem:eleven}
-  The method does not extend directly to eleven vertices. No enumeration of
-  the simplicial $4$-polytopes with eleven vertices is available; the
-  triangulations of $\mathbb{S}^{3}$ themselves are known only up to ten
-  vertices \cite[Section~3.2]{firsching-2017}. And a pair of polygons with
-  eleven vertices in total has one with at least six, while
-  Proposition~\ref{prop:polygon} covers polygons with at most five.
-\end{remark}
