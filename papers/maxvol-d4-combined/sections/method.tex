@@ -1,0 +1,221 @@
+\section{Method}
+\label{sec:method}
+
+By Section~\ref{sec:prelim}, an optimal polytope is simplicial, so it
+suffices to bound the volume on each simplicial combinatorial type: for
+seven vertices on $C_{4}(7)$, for eight vertices on every type other than
+the cross-polytope, and for nine and ten vertices on every type other than
+that of the optimum (Sections~\ref{sec:results} to~\ref{sec:ten}). The
+type of the optimum for nine and ten vertices is treated directly in
+Sections~\ref{sec:lemmas} to~\ref{sec:pair}. For one type at a time, we
+write $d!$ times the volume
+as a polynomial $D$ in the coordinates of the vertices, bound $D$ on
+$(\mathbb{S}^{d-1})^{n}$ by an algebraic identity whose right-hand side is
+visibly non-negative there, and check that identity in exact arithmetic.
+
+\subsection{The signed volume}
+
+\begin{definition}
+  \label{def:signed-volume}
+  An \emph{orientation} of a finite set is an ordering of its elements up to
+  even permutations. Let $\mathcal{C} = (n, \mathcal{F})$, where
+  $\mathcal{F}$ is a finite set of ordered $d$-tuples
+  $F = (F_{1}, \ldots, F_{d})$ of distinct elements of $\{1, \ldots, n\}$,
+  called facets. Deleting $F_{a}$ gives a ridge,
+  with the orientation of $(F_{1}, \ldots, \widehat{F_{a}}, \ldots, F_{d})$
+  if $a$ is even and the opposite one if $a$ is odd. The orientation of
+  $\mathcal{C}$ is \emph{coherent} if every ridge lies in exactly two facets
+  and these induce opposite orientations on it. A point
+  $p = (p_{1}, \ldots, p_{n}) \in (\mathbb{R}^{d})^{n}$ \emph{realises}
+  $\mathcal{C}$ if $P = \conv\{p_{1}, \ldots, p_{n}\}$ has the $p_{i}$ as its
+  vertices and its facets are exactly the simplices
+  $\conv\{p_{j} : j \in F\}$, $F \in \mathcal{F}$. The \emph{signed volume} of
+  $p$ is
+  \begin{equation}
+    \label{eq:signed-volume}
+    D(p) \;=\; \sum_{F \in \mathcal{F}}
+      \det\bigl(p_{F_{1}}, \ldots, p_{F_{d}}\bigr).
+  \end{equation}
+\end{definition}
+
+Writing $x_{i,a}$ for the $a$-th coordinate of $p_{i}$ and
+$x_{i} = (x_{i,1}, \ldots, x_{i,d})$, $D$ is a polynomial of degree $d$ in the
+$dn$ variables $x_{i,a}$ with integer coefficients \artref{signedvolume}.
+
+For $F \in \mathcal{F}$, $p \in (\mathbb{R}^{d})^{n}$ and
+$y \in \mathbb{R}^{d}$ put
+\[
+  a_{F}(y) = \det\bigl(p_{F_{1}} - y, \ldots, p_{F_{d}} - y\bigr),
+\]
+and write $p_{F}$ for the set $\{p_{F_{1}}, \ldots, p_{F_{d}}\}$.
+
+\begin{lemma}
+  \label{lem:volume}
+  Suppose the orientation of $\mathcal{C}$ is coherent and $p$ realises
+  $\mathcal{C}$, with $P = \conv\{p_{1}, \ldots, p_{n}\}$. Then
+  $D(p) = \sum_{F \in \mathcal{F}} a_{F}(y)$ for every $y \in \mathbb{R}^{d}$;
+  for $y \in \interior P$ the $a_{F}(y)$ are nonzero and all of the same
+  sign; and $d!\,\vol_{d}(P) = \lvert D(p)\rvert$.
+\end{lemma}
+
+\begin{proof}
+  \emph{Step 1: $D(p) = \sum_{F} a_{F}(y)$.} Expand $a_{F}(y)$ by
+  multilinearity. Terms with $-y$ in two columns vanish, and the term
+  without $y$ is $\det(p_{F_{1}}, \ldots, p_{F_{d}})$. Moving $y$ to the
+  first column, the term with $-y$ in column $a$ is
+  $(-1)^{a}\det(y, p_{F_{1}}, \ldots, \widehat{p_{F_{a}}}, \ldots,
+  p_{F_{d}})$. For an ordered $(d-1)$-tuple $R$,
+  $\phi_{y}(R) = \det(y, p_{R_{1}}, \ldots, p_{R_{d-1}})$ changes sign with
+  the orientation of $R$, so by Definition~\ref{def:signed-volume} this
+  term is $\phi_{y}$ of the ridge obtained from $F$ by deleting $F_{a}$, with
+  its induced orientation. By coherence these terms cancel in pairs.
+
+  \emph{Step 2: $y \in \interior P$.} Since $p$ realises $\mathcal{C}$,
+  $F \mapsto \conv p_{F}$ maps $\mathcal{F}$ onto the facets of $P$, and it
+  is injective: two tuples with the same vertex set would share all their
+  ridges, and a ridge of one of them would lie in at least three tuples,
+  against coherence. Put $S_{F} = \conv(\{y\} \cup p_{F})$, so that
+  $|a_{F}(y)| = d!\,\vol_{d}(S_{F})$. The $S_{F}$ cover $P$: for
+  $z \in P \setminus \{y\}$, the ray from $y$ through $z$ leaves $P$ at a
+  point $w$ of some facet $\conv p_{F}$, and $z \in S_{F}$. Their interiors
+  are disjoint: a point interior to $S_{F}$ is $(1 - t)y + tu$ with
+  $t \in (0, 1)$ and $u \in \relint \conv p_{F}$, and $u$ is the point where
+  the ray from $y$ through it leaves $P$; distinct facets have disjoint
+  relative interiors. Hence $\sum_{F} |a_{F}(y)| = d!\,\vol_{d}(P)$. No
+  $a_{F}(y)$ is zero, since $\aff p_{F}$ is a supporting hyperplane of $P$
+  and misses $\interior P$. The sign of $a_{F}(y)$ is $+$ exactly when the
+  ordering of $F$ agrees with the orientation that $P$ induces on its
+  boundary, which is coherent. Any two facets of $P$ are joined by a
+  sequence of facets in which consecutive ones share a ridge, and along such
+  a sequence a coherent orientation is determined by its value on the first
+  facet. So the orientation of $\mathcal{C}$ agrees with that of the
+  boundary on every facet or on none, and the $a_{F}(y)$ all have the same
+  sign. With Step~1,
+  $|D(p)| = \sum_{F} |a_{F}(y)| = d!\,\vol_{d}(P)$.
+\end{proof}
+
+\begin{remark}[{\cite{berman-hanes-1970}, \cite[Lemma~3.2]{hoehner-ledford-2026}}]
+  For $d = 3$, Berman and Hanes state this identity without proof, and Hoehner
+  and Ledford prove it with the divergence theorem.
+\end{remark}
+
+\subsection{Certificates}
+
+To prove $D \leq \beta$ on $(\mathbb{S}^{d-1})^{n}$, we write $\beta - D$ as a
+polynomial that is non-negative on $\mathbb{R}^{dn}$ plus a polynomial that
+vanishes on $(\mathbb{S}^{d-1})^{n}$.
+
+\emph{Sums of squares.} A \emph{monomial} is a product of the variables
+$x_{i,a}$, repetitions allowed; the empty product $1$ is the monomial of
+degree $0$. Let $v(x)$ be the column vector of all monomials of degree at
+most $2$, in a fixed order,
+\[
+  v(x) = \bigl(1,\; x_{1,1}, \ldots, x_{n,d},\; x_{1,1}^{2},\;
+  x_{1,1}x_{1,2}, \ldots, x_{n,d}^{2}\bigr)^{\mathsf{T}},
+\]
+which has $1 + dn + \binom{dn+1}{2}$ entries.
+
+Every polynomial $g$ of degree at most $2$ is $c^{\mathsf{T}} v(x)$ for a
+unique vector $c$, and then $g^{2} = v^{\mathsf{T}} (cc^{\mathsf{T}})\, v$.
+Hence the sums of squares of such polynomials are exactly the polynomials
+\[
+  v^{\mathsf{T}} Q\, v = \lvert L^{\mathsf{T}} v\rvert^{2},
+  \qquad Q = LL^{\mathsf{T}} \text{ symmetric positive semidefinite}.
+\]
+Products of two entries of $v$ have degree at most $4$, the degree of $D$.
+
+\emph{Multiples of the sphere equations.} A sum of squares alone cannot
+equal $\beta - D$. Since $D(tx) = t^{d} D(x)$, the polynomial $\beta - D$
+takes negative values on $\mathbb{R}^{dn}$. The bound holds only because
+\[
+  \lvert x_{i}\rvert^{2} = x_{i,1}^{2} + \cdots + x_{i,d}^{2} = 1,
+  \qquad i = 1, \ldots, n,
+\]
+so the identity has to use these equations.
+
+For any polynomials $h_{1}, \ldots, h_{n}$, the polynomial
+\[
+  \sum_{i=1}^{n} h_{i}(x)\bigl(\lvert x_{i}\rvert^{2} - 1\bigr)
+\]
+vanishes on $(\mathbb{S}^{d-1})^{n}$.
+
+\begin{definition}
+  \label{def:certificate}
+  A \emph{certificate} for $\mathcal{C}$ and $\beta \in \mathbb{Q}$ is a
+  symmetric positive definite matrix $Q$ with rational entries together with
+  polynomials $h_{1}, \ldots, h_{n}$ with rational coefficients such that
+  \begin{equation}
+    \label{eq:certificate}
+    \beta - D(x) \;=\; v(x)^{\mathsf{T}} Q\, v(x)
+    \;+\; \sum_{i=1}^{n} h_{i}(x)\bigl(\lvert x_{i}\rvert^{2} - 1\bigr)
+  \end{equation}
+  holds identically as polynomials in the $x_{i,a}$ \artref{certificate}.
+\end{definition}
+
+Because \eqref{eq:certificate} is an identity of polynomials with rational
+data, it can be verified in exact arithmetic by comparing coefficients
+(Section~\ref{sec:verification}).
+
+\begin{proposition}
+  \label{prop:certificate}
+  Suppose the orientation of $\mathcal{C}$ is coherent and a certificate for
+  $\mathcal{C}$ and $\beta$ exists. Then $\lvert D(p)\rvert \leq \beta$ for
+  every $p \in (\mathbb{S}^{d-1})^{n}$, and every polytope inscribed in
+  $\mathbb{S}^{d-1}$ that realises $\mathcal{C}$ has volume at most
+  $\beta/d!$.
+\end{proposition}
+
+\begin{proof}
+  Let $p \in (\mathbb{S}^{d-1})^{n}$. In \eqref{eq:certificate} the second sum
+  vanishes at $p$ and the first is non-negative, so $D(p) \leq \beta$. Let
+  $\rho$ be a reflection of $\mathbb{R}^{d}$. Then
+  $\rho p = (\rho p_{1}, \ldots, \rho p_{n})$ also lies in
+  $(\mathbb{S}^{d-1})^{n}$, and $D(\rho p) = \det(\rho)\,D(p) = -D(p)$, so
+  $-D(p) \leq \beta$ as well. Hence $\lvert D(p)\rvert \leq \beta$, and
+  Lemma~\ref{lem:volume} gives the volume bound.
+\end{proof}
+
+\begin{remark}[{\cite{parrilo-2003}, \cite[Lemma~4.1]{putinar-1993}}]
+  Identities of the form \eqref{eq:certificate} are the sum-of-squares
+  certificates of Parrilo. Their existence is not automatic. If $\beta$ is
+  below the maximum of $D$ on $(\mathbb{S}^{d-1})^{n}$ there is none, by
+  Proposition~\ref{prop:certificate}. If $\beta$ is above it, Putinar's
+  theorem gives an identity of this form with $Q$ positive semidefinite, but
+  with monomials of some degree that it does not bound. We use monomials of
+  degree at most $2$, the smallest degree for which $v^{\mathsf{T}} Q\, v$
+  reaches the degree $4$ of $D$, and nothing guarantees a certificate of this
+  degree in advance: the ones used here exist because they were found and
+  checked. Positive semidefiniteness of $Q$ would suffice, but we require
+  positive definiteness because, by Sylvester's criterion, it can be checked
+  from the leading principal minors alone, whereas positive semidefiniteness
+  needs all principal minors.
+\end{remark}
+
+\subsection{Verification}
+\label{sec:verification}
+
+A certificate is finite data: the ordered facets of $\mathcal{C}$, $\beta$,
+the entries of $Q$ and the coefficients of the $h_{i}$, all rational. The
+verifier checks the hypotheses of Proposition~\ref{prop:certificate} for this
+data in exact rational arithmetic \artref{verifier}:
+\begin{enumerate}
+  \item \emph{Identity.} $D$ is rebuilt from the stored facets by
+    \eqref{eq:signed-volume}, both sides of \eqref{eq:certificate} are
+    expanded, and every coefficient must agree.
+  \item \emph{Positive definiteness.} By Sylvester's criterion, $Q$ is
+    positive definite if and only if every leading principal minor is
+    positive. The minors are computed exactly by the fraction-free
+    elimination of Bareiss \cite{bareiss-1968}.
+  \item \emph{Orientation and type.} Every ridge must lie in exactly two facets with
+    opposite induced orientations, so the orientation is coherent. The facet
+    vertex sets must also be exactly those of the type: for $C_{4}(7)$ the
+    fourteen facets listed in Remark~\ref{rem:cyclic}, which the verifier
+    rebuilds from Gale's condition, and for eight vertices those of the
+    polytope of Remark~\ref{rem:eighttypes} \artref{verifier}. Without these
+    checks the bound would still hold for $D$, but need not bound the volume
+    of a polytope of the type.
+\end{enumerate}
+The stored certificate for $C_{4}(7)$ passes all three checks and has
+$\beta = 48/5$ \artref{certificates}, \artref{testresults}; so do the $36$
+certificates for eight vertices, with $\beta = 78/5$
+\artref{certificateseight}, \artref{testeight}.

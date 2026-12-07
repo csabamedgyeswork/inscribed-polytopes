@@ -1,0 +1,310 @@
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Inscribed polytopes}
+
+We follow the notation of \cite[Section~1]{horvath-langi-2016}. Polytopes
+are convex, $V(P)$ is the vertex set of a polytope $P$, $\mathcal{P}_{d}(n)$
+is the family of $d$-polytopes with $n$ vertices inscribed in the unit sphere
+$\mathbb{S}^{d-1}$, and
+$v_{d}(n) = \max\{\vol_{d}(P) : P \in \mathcal{P}_{d}(n)\}$.
+
+\begin{remark}
+  \label{rem:attained}
+  The maximum exists for $n \geq d+1$: the volume of $\conv\{p_{1}, \ldots, p_{n}\}$
+  is continuous on the compact set $(\mathbb{S}^{d-1})^{n}$, so it attains its
+  maximum at some $p$, and this maximum is positive. Every point of
+  $\mathbb{S}^{d-1}$ other than the $p_{i}$ lies outside their convex hull,
+  so if two $p_{i}$ coincided, replacing one of them by such a point would
+  strictly increase the volume. Hence the $p_{i}$ are distinct, they are the
+  vertices of $\conv\{p_{1}, \ldots, p_{n}\} \in \mathcal{P}_{d}(n)$, and its
+  volume is $v_{d}(n)$.
+\end{remark}
+
+\begin{definition}[{\cite[Definition~2.1, Section~2.2 and Proposition~2.16]{ziegler-1995}}]
+  A \emph{facet} of a $d$-polytope is a face of dimension $d-1$, and a
+  \emph{ridge} is a face of dimension $d-2$. A polytope is \emph{simplicial} if
+  every facet is a simplex. Two polytopes are \emph{combinatorially
+  equivalent} if their face lattices are isomorphic; an equivalence class is a
+  \emph{combinatorial type}.
+\end{definition}
+
+Equivalently, two polytopes are combinatorially equivalent if their
+facet--vertex incidence matrices differ only by permutations of rows and
+columns \cite[Section~15.1.1]{henk-richter-gebert-ziegler-2017}. For
+simplicial polytopes, which is the form in which we use the definition, this
+means that a bijection between the vertex sets carries the vertex sets of the
+facets of one onto those of the other.
+
+\begin{definition}[{\cite[Definition~1]{horvath-langi-2016}}]
+  \label{def:propertyz}
+  Let $P \in \mathcal{P}_{d}(n)$ be a $d$-polytope with
+  $V(P) = \{p_{1}, p_{2}, \ldots, p_{n}\}$. If for each $i$, there is an open
+  set $U_{i} \subset \mathbb{S}^{d-1}$ such that $p_{i} \in U_{i}$, and for any
+  $q \in U_{i}$, we have
+  \begin{equation*}
+    \vol_{d}\bigl(\conv((V(P) \setminus \{p_{i}\}) \cup \{q\})\bigr)
+      \leq \vol_{d}(P),
+  \end{equation*}
+  then we say that $P$ satisfies Property Z.
+\end{definition}
+
+\begin{remark}
+  \label{rem:propertyz}
+  Property Z is a local form of maximality: moving a single vertex slightly on
+  the sphere does not increase the volume. Berman and Hanes
+  \cite{berman-hanes-1970} introduced it for $d = 3$ and used, as we do,
+  that every $P \in \mathcal{P}_{d}(n)$ with $\vol_{d}(P) = v_{d}(n)$
+  satisfies Property Z: for $q$ outside $V(P) \setminus \{p_{i}\}$ the new hull has $n$
+  points of $\mathbb{S}^{d-1}$ as vertices, so it lies in $\mathcal{P}_{d}(n)$
+  or has dimension less than $d$.
+\end{remark}
+
+\begin{lemma}[{\cite[Lemma~1]{horvath-langi-2016}}]
+  \label{lem:simplicial}
+  Every $P \in \mathcal{P}_{d}(n)$ satisfying Property Z is simplicial.
+\end{lemma}
+
+\subsection{Polytopes with \texorpdfstring{$d+3$}{d+3} vertices}
+
+We use the case $d = 4$ of the following theorem; for even $d$ it concerns
+non-cyclic polytopes.
+
+\begin{theorem}[{the case $d = 4$ of \cite[Theorem~3]{horvath-langi-2016}}]
+  \label{thm:hl}
+  Let $P \in \mathcal{P}_{4}(7)$ satisfy Property Z and not be cyclic. If $P$
+  has maximal volume over the non-cyclic elements of $\mathcal{P}_{4}(7)$
+  satisfying Property Z, then $P$ is the convex hull of three regular
+  simplices of dimensions $k_{1}, k_{2}, k_{3} \in \{1, 2\}$ with
+  $k_{1} + k_{2} + k_{3} = 4$, inscribed in $\mathbb{S}^{3}$ in mutually
+  orthogonal linear subspaces, and
+  \[
+    \vol_{4}(P) = \frac{1}{4!} \prod_{i=1}^{3}
+      (k_{i}+1)^{\frac{k_{i}+1}{2}} k_{i}^{-\frac{k_{i}}{2}}.
+  \]
+\end{theorem}
+
+\begin{remark}[{\cite[Remark~8]{horvath-langi-2016}}]
+  \label{rem:dim4}
+  The dimensions are $1$, $1$ and $2$, and the formula gives the volume
+  ${\frac{1}{24} \cdot 2 \cdot 2 \cdot \frac{3\sqrt{3}}{2} = \frac{\sqrt{3}}{4}}$. It is attained by the convex hull of a regular triangle
+  and two diameters of $\mathbb{S}^{3}$ in mutually orthogonal linear
+  subspaces.
+\end{remark}
+
+\subsection{Cyclic polytopes}
+
+As in \cite[Section~4]{horvath-langi-2016}, a $d$-polytope with $n$ vertices
+is \emph{cyclic} if it is combinatorially equivalent to the convex hull of
+$n$ points on the moment curve $\gamma(t) = (t, t^{2}, \ldots, t^{d})$.
+
+\begin{theorem}[{Gale's evenness condition \cite[Theorem~3]{gale-1963},
+    \cite[Theorem~0.7]{ziegler-1995}}]
+  \label{thm:gale}
+  Let $n > d \geq 2$ and $t_{1} < \cdots < t_{n}$. Then
+  $\conv\{\gamma(t_{1}), \ldots, \gamma(t_{n})\}$ is a simplicial $d$-polytope,
+  and a $d$-subset $S \subseteq \{1, \ldots, n\}$ indexes the vertices of a facet
+  if and only if, for all $i < j$ not in $S$, the number of $k \in S$ with
+  $i < k < j$ is even.
+\end{theorem}
+
+\begin{remark}
+  \label{rem:cyclic}
+  By Theorem~\ref{thm:gale} the facets depend only on the order of the points
+  along the curve, so all cyclic $4$-polytopes with $7$ vertices have one
+  combinatorial type \cite[Example~0.6]{ziegler-1995}, which we denote
+  $C_{4}(7)$ (in \cite{horvath-langi-2016} $C_{4}(7)$ denotes a particular
+  polytope of this type).
+  Labelling the vertices $1, \ldots, 7$ along the curve, its $14$ facets
+  are
+  \[
+    1234,\; 1237,\; 1245,\; 1256,\; 1267,\; 1347,\; 1457,\;
+    1567,\; 2345,\; 2356,\; 2367,\; 3456,\; 3467,\; 4567.
+  \]
+  Of the five combinatorial types of simplicial $4$-polytopes with $7$
+  vertices in Firsching's enumeration \cite{firsching-2017}, $C_{4}(7)$ is the
+  first, labelled \texttt{firsching-7-0} in our code; the other four are not
+  cyclic~\artref{testresults}.
+\end{remark}
+
+For even $d$, Theorem~\ref{thm:hl} leaves the cyclic polytopes open:
+
+\begin{cited}{Problem 2}{{\cite[Section~5]{horvath-langi-2016}}}
+  Is it true that if $P \in \mathcal{P}_{d}(d+3)$, where $d$ is even, has
+  volume $v_{d}(d+3)$, then $P$ is not cyclic?
+\end{cited}
+
+We answer Problem~2 for $d = 4$. By Remark~\ref{rem:cyclic}, every cyclic
+$P \in \mathcal{P}_{4}(7)$ has type $C_{4}(7)$, so it suffices to show that
+every such polytope has volume less than the $\sqrt{3}/4$ of
+Remark~\ref{rem:dim4}. Section~\ref{sec:method} describes how we prove this
+bound, and Section~\ref{sec:results} states it.
+
+\subsection{Cross-polytopes}
+
+\begin{definition}
+  \label{def:cross}
+  A $d$-polytope is a \emph{cross-polytope} if it is combinatorially
+  equivalent to $\conv\{\pm e_{1}, \ldots, \pm e_{d}\}$, whose $2^{d}$ facets
+  are the convex hulls of the sets containing exactly one of $e_{i}$ and
+  $-e_{i}$ for each $i$. A
+  cross-polytope $\conv\{\pm u_{1}, \ldots, \pm u_{d}\}$ with $u_{1}, \ldots,
+  u_{d}$ an orthonormal basis is \emph{regular}; it lies in
+  $\mathcal{P}_{d}(2d)$ and has volume $2^{d}/d!$, which is $2/3$ for
+  $d = 4$.
+\end{definition}
+
+\begin{theorem}[{\cite[Corollary~3]{horvath-langi-2016}}]
+  \label{thm:cross}
+  If $P \in \mathcal{P}_{d}(2d)$ has maximal volume in the combinatorial class
+  of cross-polytopes inscribed in $\mathbb{S}^{d-1}$, then it is a regular
+  cross-polytope.
+\end{theorem}
+
+\subsection{Simplicial \texorpdfstring{$4$}{4}-polytopes with eight to ten vertices}
+
+\begin{theorem}[{\cite[Theorem~1]{grunbaum-sreedharan-1967}}]
+  \label{thm:gs}
+  There are exactly $37$ combinatorial types of simplicial $4$-polytopes with
+  $8$ vertices.
+\end{theorem}
+
+\begin{remark}
+  \label{rem:eighttypes}
+  Firsching \cite{firsching-2017} gives a polytope of each type with rational
+  vertices on $\mathbb{S}^{3}$; we label them \texttt{firsching-8-0} to
+  \texttt{firsching-8-36}. We check in exact arithmetic that these $37$
+  polytopes are simplicial and pairwise not combinatorially equivalent, so by
+  Theorem~\ref{thm:gs} they represent every type, and that
+  \texttt{firsching-8-23} is a cross-polytope~\artref{testeight}.
+\end{remark}
+
+\begin{theorem}[{\cite{altshuler-bokowski-steinberg-1980},
+    \cite[Table~3]{firsching-2017}}]
+  \label{thm:count-nine}
+  There are exactly $1142$ combinatorial types of simplicial $4$-polytopes with
+  $9$ vertices.
+\end{theorem}
+
+The count is due to Altshuler, Bokowski and Steinberg. Theorem, table and
+section numbers of \cite{firsching-2017} refer to its arXiv version
+1508.02531v2.
+We use the realisations of all $1142$ types given there (Lemma~\ref{lem:data-nine}).
+
+\begin{theorem}[{\cite[Theorem~25(i) and Table~3]{firsching-2017}}]
+  \label{thm:count-ten}
+  There are exactly $162004$ combinatorial types of simplicial $4$-polytopes
+  with $10$ vertices.
+\end{theorem}
+
+This count is computer-assisted: Lutz enumerated the $247882$ triangulations
+of $\mathbb{S}^{3}$ with ten vertices, and Firsching realises $162004$ of them
+as polytopes and proves the other $85878$ non-polytopal
+\cite[Section~3.2 and the proof of Theorem~25(i)]{firsching-2017}. We check
+the realisations exactly (Lemma~\ref{lem:data-ten}); that no type is missing
+rests on these results.
+
+\subsection{Direct sums}
+
+For a $d$-polytope $P$ with $n$ vertices and $m$ facets and a $d'$-polytope
+$P'$ with $n'$ vertices and $m'$ facets, both with the origin in their
+interiors, the \emph{direct sum}
+$P \oplus P' = \conv(\{(p, 0) : p \in P\} \cup \{(0, p') : p' \in P'\})$ is
+$(d + d')$-dimensional, with $n + n'$ vertices and $m m'$ facets
+\cite[Section~15.1.3]{henk-richter-gebert-ziegler-2017}. We use this for two
+regular polygons in orthogonal $2$-planes through the origin
+(Lemma~\ref{lem:freesum}); with $m$ and $l$ vertices, and as many edges, the
+direct sum has $m + l$ vertices and $ml$ facets. For $m \geq 3$, $R_{m}$ denotes a regular
+$m$-gon inscribed in a unit circle; $\area(R_{m}) = \frac{m}{2}\sin\frac{2\pi}{m}$.
+
+\subsection{Bivectors}
+
+Let $e_{1}, \ldots, e_{N}$ be the standard basis of $\mathbb{R}^{N}$ and
+$v \cdot w$ the standard inner product. We identify the space
+$\Lambda^{2}\mathbb{R}^{N}$ of \emph{bivectors} with the real skew-symmetric
+$N \times N$ matrices, and set $v \wedge w = vw^{\mathsf{T}} - wv^{\mathsf{T}}$.
+The wedge product is bilinear and antisymmetric, its entries
+$(v \wedge w)_{kl} = v_{k} w_{l} - v_{l} w_{k}$ are the signed areas of the
+projections of the parallelogram spanned by $v, w$ onto the coordinate
+planes, and the $e_{kl} = e_{k} \wedge e_{l}$, $k < l$, form a basis, in
+which we write $X = \sum_{k<l} X_{kl}\, e_{kl}$. We use the inner product
+$\langle X, Y\rangle = \sum_{k<l} X_{kl}Y_{kl}$ and
+$|X| = \langle X, X\rangle^{1/2}$. The entries $(a \wedge b)_{kl}$ and
+$(c \wedge d)_{kl}$ are the $2 \times 2$ minors in columns $k, l$ of the
+$2 \times N$ matrix with rows $a, b$ and in rows $k, l$ of the $N \times 2$
+matrix with columns $c, d$, so the Cauchy--Binet formula
+\cite[Section~0.8.7]{horn-johnson-2013} for the product of these matrices
+gives
+\[
+  \langle a \wedge b, c \wedge d\rangle = (a \cdot c)(b \cdot d) - (a \cdot d)(b \cdot c).
+\]
+Hence $u_{k} \wedge u_{l}$, $k < l$, are orthonormal for every orthonormal
+basis $u_{1}, \ldots, u_{N}$, and $c = a$, $d = b$ gives the following.
+
+\begin{lemma}[Lagrange's identity]
+  \label{lem:lagrange}
+  For $a, b \in \mathbb{R}^{N}$,
+  $|a \wedge b|^{2} = |a|^{2}|b|^{2} - (a \cdot b)^{2}$.
+\end{lemma}
+
+We use Lemma~\ref{lem:lagrange} in the form $|a \wedge b| \leq |a|\,|b| \leq
+\frac12(|a|^{2} + |b|^{2})$, where both inequalities are equalities if and only
+if $a \cdot b = 0$ and $|a| = |b|$.
+
+Let $\Pi \subseteq \mathbb{R}^{N}$ be a $2$-plane through the origin and
+$\Pi^{\perp}$ its orthogonal complement. For an orthonormal basis $u_{1},
+u_{2}$ of $\Pi$, the \emph{unit area element} of $\Pi$ is
+$\omega_{\Pi} = u_{1} \wedge u_{2}$. It is determined up to sign, the
+determinant of the change of basis, and statements about $\omega_{\Pi}$
+below hold for either sign; $|\omega_{\Pi}| = 1$ by
+Lemma~\ref{lem:lagrange}.
+
+\subsection{The Hodge star on \texorpdfstring{$\Lambda^{2}\mathbb{R}^{4}$}{Lambda2R4}}
+
+We use the Hodge star only for $N = 4$. For $k < l$ in $\{1, 2, 3, 4\}$ let
+$\{k', l'\}$, $k' < l'$, be the complement of $\{k, l\}$, so that the plane
+spanned by $e_{k'}, e_{l'}$ is the orthogonal complement of the plane spanned
+by $e_{k}, e_{l}$. Let $\varepsilon_{kl} = \pm 1$ be the sign of the
+permutation $(k, l, k', l')$ of $(1, 2, 3, 4)$. The \emph{Hodge star} is the
+linear map $\star$ of $\Lambda^{2}\mathbb{R}^{4}$ with
+\[
+  \star e_{kl} = \varepsilon_{kl}\, e_{k'l'},
+\]
+that is, it sends the unit area element of each coordinate plane to that of its
+orthogonal complement, up to sign:
+\[
+  \star e_{12} = e_{34}, \quad \star e_{34} = e_{12}, \quad
+  \star e_{14} = e_{23}, \quad \star e_{23} = e_{14}, \quad
+  \star e_{13} = -e_{24}, \quad \star e_{24} = -e_{13}.
+\]
+It permutes the orthonormal basis $e_{kl}$ up to signs, so it is an isometry.
+One checks $\varepsilon_{kl} = (-1)^{k+l+1}$; as $k + l + k' + l' = 10$,
+$\varepsilon_{k'l'} = \varepsilon_{kl}$, and so
+$(\star Y)_{kl} = \varepsilon_{kl} Y_{k'l'}$ for every
+$Y \in \Lambda^{2}\mathbb{R}^{4}$.
+
+Expand the determinant of the $4 \times 4$ matrix with columns
+$v, v', w, w'$ along its first two columns by the Laplace expansion theorem
+\cite[Section~0.8.9]{horn-johnson-2013}. The term of the rows $\{k, l\}$,
+$k < l$, is $(-1)^{k+l+1+2} = \varepsilon_{kl}$ times the minor
+$(v \wedge v')_{kl}$ times the complementary minor $(w \wedge w')_{k'l'}$, so
+\begin{equation}
+  \label{eq:detstar}
+  \det(v, v', w, w')
+  = \sum_{k<l} \varepsilon_{kl}\,(v \wedge v')_{kl}\,(w \wedge w')_{k'l'}
+  = \langle v \wedge v', \star(w \wedge w')\rangle.
+\end{equation}
+So, up to the areas $|v \wedge v'|$ and $|w \wedge w'|$, the determinant
+compares the plane of $v, v'$ with the orthogonal complement of that of
+$w, w'$. For every $2$-plane $\Pi \subseteq \mathbb{R}^{4}$ through the
+origin,
+\begin{equation}
+  \label{eq:starplane}
+  \star\,\omega_{\Pi} = \pm\,\omega_{\Pi^{\perp}}:
+\end{equation}
+for orthonormal bases $u_{1}, u_{2}$ of $\Pi$ and $u_{3}, u_{4}$ of
+$\Pi^{\perp}$, the coordinates
+$\langle u_{i} \wedge u_{j}, \star(u_{1} \wedge u_{2})\rangle
+= \det(u_{i}, u_{j}, u_{1}, u_{2})$ of $\star\omega_{\Pi}$ in the orthonormal
+basis $u_{i} \wedge u_{j}$, $i < j$, vanish unless $\{i, j\} = \{3, 4\}$,
+and are $\pm 1$ then.

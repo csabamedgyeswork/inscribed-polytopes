@@ -1,0 +1,278 @@
+\section{An inequality for closed polygons}
+\label{sec:polygon}
+
+By Lemma~\ref{lem:factor}, $|D(p)| \leq |A|\,|B|$. So it suffices to bound
+$|\mathcal{A}(x)|$, defined in \eqref{eq:areavector}, for a closed polygon
+with unit vertices $x_{1}, \ldots, x_{m} \in \mathbb{R}^{N}$, and to determine
+when the bound is attained. Such a polygon need be neither planar nor convex.
+The map $\mathcal{A}$ is quadratic in $x$ and unchanged by a cyclic shift of
+the indices, so we expand $x$ in the real discrete Fourier basis, as
+Schoenberg did for plane polygons \cite{schoenberg-1950}.
+
+\begin{notation}
+  Let $m \geq 3$ and $\theta = 2\pi/m$, and take indices modulo $m$. Let
+  $\mathcal{B} \subset \mathbb{R}^{m}$ consist of the vectors $f_{k}$,
+  $g_{k}$ for $1 \leq k < m/2$, with entries
+  \[
+    f_{k,j} = \sqrt{2/m}\,\cos(jk\theta), \qquad
+    g_{k,j} = \sqrt{2/m}\,\sin(jk\theta),
+  \]
+  of $f_{0}$, with all entries $1/\sqrt{m}$, and, if $m$ is even, of
+  $f_{m/2}$, with entries $(-1)^{j}/\sqrt{m}$. For $x = (x_{1}, \ldots,
+  x_{m}) \in (\mathbb{R}^{N})^{m}$ let
+  \[
+    y_{k} = \sum_{j=1}^{m} f_{k,j}\, x_{j}, \qquad
+    z_{k} = \sum_{j=1}^{m} g_{k,j}\, x_{j} \qquad \in \mathbb{R}^{N}
+  \]
+  for every $f_{k}$, respectively $g_{k}$, in $\mathcal{B}$.
+\end{notation}
+
+So $f_{k}$ and $g_{k}$ are the cosine and sine of frequency $k$ sampled at
+the $m$ vertices, and $f_{0}$ and $f_{m/2}$ are the cosines of frequency $0$
+and $m/2$, where the sine vanishes; thus $\mathcal{B}$ has $m$ elements. The
+vectors $y_{k}$, $z_{k}$ are the real discrete Fourier coefficients of $x$.
+The following lemma is the real form, applied to each coordinate of $x$, of
+the finite Fourier inversion and Parseval formulas
+\cite[Chapter~7, Theorem~1.2]{stein-shakarchi-2003},
+\cite[Section~1, (1) and (13)]{schoenberg-1950}.
+
+\begin{lemma}
+  \label{lem:dftbasis}
+  The set $\mathcal{B}$ is an orthonormal basis of $\mathbb{R}^{m}$. Hence,
+  for every $x \in (\mathbb{R}^{N})^{m}$ and $j = 1, \ldots, m$,
+  \begin{equation}
+    \label{eq:expansion}
+    x_{j} = \tfrac{1}{\sqrt{m}}\, y_{0}
+      + \sum_{1 \leq k < m/2} x^{(k)}_{j}
+      \;\Bigl[ + \tfrac{(-1)^{j}}{\sqrt{m}}\, y_{m/2} \Bigr],
+    \qquad
+    x^{(k)}_{j} = \sqrt{2/m}\,\bigl(\cos(jk\theta)\, y_{k}
+      + \sin(jk\theta)\, z_{k}\bigr),
+  \end{equation}
+  and
+  \begin{equation}
+    \label{eq:parseval}
+    \sum_{j=1}^{m} |x_{j}|^{2} = |y_{0}|^{2}
+      + \sum_{1 \leq k < m/2} \bigl(|y_{k}|^{2} + |z_{k}|^{2}\bigr)
+      \;\bigl[ + |y_{m/2}|^{2} \bigr],
+  \end{equation}
+  where the bracketed terms appear only if $m$ is even.
+\end{lemma}
+
+\begin{proof}
+  For every integer $n$, $\zeta = e^{in\theta}$ is an $m$-th root of unity,
+  and $\sum_{j=1}^{m} \zeta^{j}$ is $m$ if $m \mid n$ and $0$ otherwise
+  \cite[Chapter~7, Lemma~1.1]{stein-shakarchi-2003},
+  \cite[Section~1, (4)]{schoenberg-1950}. Taking real and imaginary parts,
+  \begin{equation}
+    \label{eq:rootsum}
+    \sum_{j=1}^{m} \cos(jn\theta) =
+      \begin{cases} m, & m \mid n,\\ 0, & m \nmid n, \end{cases}
+    \qquad
+    \sum_{j=1}^{m} \sin(jn\theta) = 0.
+  \end{equation}
+  Every vector of $\mathcal{B}$ is a positive multiple of the cosine
+  $j \mapsto \cos(jk\theta)$ or the sine $j \mapsto \sin(jk\theta)$ of some
+  frequency $0 \leq k \leq m/2$, and $\mathcal{B}$ contains at most one of
+  each. By the product-to-sum formulas, the inner product of a cosine and a
+  sine is a sum of sines, hence $0$ by \eqref{eq:rootsum}; that of two
+  cosines, or of two sines, of frequencies $k$ and $l$ is
+  $\frac12 \sum_{j} \cos(j(k-l)\theta) \pm \frac12 \sum_{j}
+  \cos(j(k+l)\theta)$. If the two vectors are distinct, then $k \neq l$, so
+  $0 < |k - l| < m$, and $0 < k + l < m$, since $k$ and $l$ are neither both
+  $0$ nor both $m/2$; both sums vanish. For $1 \leq k < m/2$ and $l = k$, the
+  first sum is $m$ and the second vanishes, as $0 < 2k < m$, so $f_{k}$ and
+  $g_{k}$ have squared length $\frac{2}{m} \cdot \frac{m}{2} = 1$; and
+  $f_{0}$ and $f_{m/2}$ have $m$ entries $\pm 1/\sqrt{m}$. So $\mathcal{B}$ is
+  orthonormal, and a basis since it has $m$ elements.
+
+  For $c = 1, \ldots, N$, the coefficients of the vector
+  $((x_{1})_{c}, \ldots, (x_{m})_{c})$ in this basis are the $c$-th
+  coordinates of the $y_{k}$ and $z_{k}$. Its expansion in the basis gives
+  the $c$-th coordinate of \eqref{eq:expansion}, and summing the identity
+  $|\xi|^{2} = \sum_{v \in \mathcal{B}} (\xi \cdot v)^{2}$ for these vectors
+  over $c$ gives \eqref{eq:parseval}.
+\end{proof}
+
+The next lemma splits $\mathcal{A}(x)$ over the frequencies; for $N = 2$ it
+is Schoenberg's formula for the area of a plane polygon, in complex form
+\cite[Section~2, (38)]{schoenberg-1950}.
+
+\begin{lemma}
+  \label{lem:fourier}
+  For every $x \in (\mathbb{R}^{N})^{m}$,
+  \begin{equation}
+    \label{eq:fourier}
+    \mathcal{A}(x) = \sum_{1 \leq k < m/2} 2\sin(k\theta)\; y_{k} \wedge z_{k}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Reindexing gives $\sum_{j} x_{j} \wedge x_{j-1} = \sum_{j} x_{j+1} \wedge
+  x_{j} = -\mathcal{A}(x)$, so
+  \[
+    \mathcal{A}(x) = \frac12 \sum_{j=1}^{m} x_{j} \wedge (x_{j+1} - x_{j-1}).
+  \]
+  In \eqref{eq:expansion} the terms with $y_{0}$ and $y_{m/2}$ take the same
+  value at $j + 1$ and $j - 1$, and the addition formulas for $\cos$ and
+  $\sin$ give
+  \[
+    x^{(k)}_{j+1} - x^{(k)}_{j-1} = 2\sin(k\theta)\, \sqrt{2/m}\,
+      \bigl(\cos(jk\theta)\, z_{k} - \sin(jk\theta)\, y_{k}\bigr).
+  \]
+  Substitute this, carry out the sum over $j$ first, and use the definitions
+  $y_{k} = \sqrt{2/m}\sum_{j} \cos(jk\theta)\, x_{j}$ and
+  $z_{k} = \sqrt{2/m}\sum_{j} \sin(jk\theta)\, x_{j}$:
+  \[
+    \mathcal{A}(x)
+      = \sum_{1 \leq k < m/2} \sin(k\theta)\,
+        \bigl(y_{k} \wedge z_{k} - z_{k} \wedge y_{k}\bigr)
+      = \sum_{1 \leq k < m/2} 2\sin(k\theta)\; y_{k} \wedge z_{k}.
+    \qedhere
+  \]
+\end{proof}
+
+\begin{proposition}
+  \label{prop:polygon}
+  Let $m \in \{3, 4, 5\}$ and $x \in (\mathbb{R}^{N})^{m}$ with $|x_{j}| = 1$
+  for all $j$. Then $|\mathcal{A}(x)| \leq m\sin\frac{2\pi}{m}$, with equality
+  if and only if
+  \begin{equation}
+    \label{eq:regular}
+    x_{j} = \cos\frac{2\pi j}{m}\,u + \sin\frac{2\pi j}{m}\,w
+      \qquad (j = 1, \ldots, m)
+  \end{equation}
+  for orthonormal $u, w$, that is, if the $x_{j}$ are the consecutive vertices
+  of a regular $m$-gon inscribed in the unit circle of $\spn(u, w)$. In this
+  case $\mathcal{A}(x) = m\sin\frac{2\pi}{m}\; u \wedge w$.
+\end{proposition}
+
+\begin{proof}
+  Recall $\theta = 2\pi/m$, so the claimed bound is $m\sin\theta$. Sums
+  over $k$ run over $1 \leq k < m/2$, that is, over $k = 1$ for $m = 3, 4$
+  and over $k = 1, 2$ for $m = 5$. Steps~1--4 each prove one inequality,
+  starting from Lemma~\ref{lem:fourier}, and record when it is an
+  equality; chained together they give the bound. Step~5 shows that
+  equality forces a regular polygon, and Step~6 that the regular polygon
+  attains the bound.
+
+  \emph{Step 1: triangle inequality.} For $1 \leq k < m/2$ we have
+  $0 < k\theta < \pi$, so the weights $\sin(k\theta)$ in \eqref{eq:fourier}
+  are positive, and the triangle inequality gives
+  \[
+    |\mathcal{A}(x)| \leq \sum_{k} 2\sin(k\theta)\, |y_{k} \wedge z_{k}|.
+  \]
+
+  \emph{Step 2: Lagrange's identity.} By Lemma~\ref{lem:lagrange} in the
+  form stated after it, $2|y_{k} \wedge z_{k}| \leq |y_{k}|^{2} +
+  |z_{k}|^{2}$, so
+  \[
+    \sum_{k} 2\sin(k\theta)\, |y_{k} \wedge z_{k}|
+      \leq \sum_{k} \sin(k\theta)\,\bigl(|y_{k}|^{2} + |z_{k}|^{2}\bigr).
+  \]
+  Since the weights are positive, this is an equality if and only if
+  $y_{k} \cdot z_{k} = 0$ and $|y_{k}| = |z_{k}|$ for every $k$.
+
+  \emph{Step 3: the largest weight.} We replace each weight by the largest
+  one. For $m = 3, 4$ there is only $k = 1$. For $m = 5$,
+  $\sin 2\theta = \sin\frac{4\pi}{5} = \sin\frac{\pi}{5} <
+  \sin\frac{2\pi}{5} = \sin\theta$. So $\sin(k\theta) \leq \sin\theta$ for
+  every $k$, and
+  \[
+    \sum_{k} \sin(k\theta)\,\bigl(|y_{k}|^{2} + |z_{k}|^{2}\bigr)
+      \leq \sin\theta \sum_{k} \bigl(|y_{k}|^{2} + |z_{k}|^{2}\bigr).
+  \]
+  The two sides differ by $(\sin\theta - \sin 2\theta)(|y_{2}|^{2} +
+  |z_{2}|^{2})$ for $m = 5$, and not at all for $m = 3, 4$. So this is an
+  equality if and only if $y_{2} = z_{2} = 0$ when $m = 5$.
+
+  \emph{Step 4: Parseval.} Since the vertices are unit vectors,
+  $\sum_{j} |x_{j}|^{2} = m$. By \eqref{eq:parseval}, $m$ is the sum on the
+  right of Step~3 plus $|y_{0}|^{2}$, and, for $m = 4$, plus
+  $|y_{2}|^{2}$, as then $m/2 = 2$. So
+  \[
+    \sin\theta \sum_{k} \bigl(|y_{k}|^{2} + |z_{k}|^{2}\bigr)
+      \leq m\sin\theta,
+  \]
+  with equality if and only if $y_{0} = 0$ and, for $m = 4$, $y_{2} = 0$.
+
+  Chaining Steps~1--4 gives the bound:
+  \[
+    \begin{aligned}
+      |\mathcal{A}(x)|
+        &\stackrel{\text{Step 1}}{\leq}
+          \sum_{k} 2\sin(k\theta)\, |y_{k} \wedge z_{k}|
+        \stackrel{\text{Step 2}}{\leq}
+          \sum_{k} \sin(k\theta)\,\bigl(|y_{k}|^{2} + |z_{k}|^{2}\bigr) \\
+        &\stackrel{\text{Step 3}}{\leq}
+          \sin\theta \sum_{k} \bigl(|y_{k}|^{2} + |z_{k}|^{2}\bigr)
+        \stackrel{\text{Step 4}}{\leq} m\sin\theta.
+    \end{aligned}
+  \]
+
+  \emph{Step 5: equality forces a regular polygon.} Suppose
+  $|\mathcal{A}(x)| = m\sin\theta$. Then every inequality in the chain is
+  an equality. By the equality cases of Steps~3 and~4, every Fourier
+  coefficient except $y_{1}$ and $z_{1}$ vanishes: $y_{0}$ in all cases,
+  $y_{2}$ for $m = 4$, and $y_{2}, z_{2}$ for $m = 5$. So
+  \eqref{eq:expansion} reduces to
+  \[
+    x_{j} = \sqrt{2/m}\,\bigl(\cos(j\theta)\, y_{1} + \sin(j\theta)\,
+      z_{1}\bigr),
+  \]
+  and \eqref{eq:parseval} to $|y_{1}|^{2} + |z_{1}|^{2} = m$. By the
+  equality case of Step~2 for $k = 1$, $y_{1} \cdot z_{1} = 0$ and
+  $|y_{1}| = |z_{1}|$, hence $|y_{1}| = |z_{1}| = \sqrt{m/2}$. So
+  $u = \sqrt{2/m}\, y_{1}$ and $w = \sqrt{2/m}\, z_{1}$ are orthonormal, and
+  the last display is \eqref{eq:regular}.
+
+  \emph{Step 6: the regular polygon attains the bound.} Suppose
+  \eqref{eq:regular} holds. Expand $x_{j} \wedge x_{j+1}$ by bilinearity;
+  since $u \wedge u = w \wedge w = 0$ and $w \wedge u = -u \wedge w$, only
+  two terms survive, and by the subtraction formula for the sine,
+  \[
+    x_{j} \wedge x_{j+1}
+      = \bigl(\cos(j\theta)\sin((j+1)\theta)
+        - \sin(j\theta)\cos((j+1)\theta)\bigr)\, u \wedge w
+      = \sin\theta\; u \wedge w
+  \]
+  for every $j$. Summing over the $m$ values of $j$ gives
+  $\mathcal{A}(x) = m\sin\theta\; u \wedge w$. Finally, $|u \wedge w| = 1$
+  by Lemma~\ref{lem:lagrange}, since $|u| = |w| = 1$ and $u \cdot w = 0$, so
+  $|\mathcal{A}(x)| = m\sin\theta$.
+\end{proof}
+
+\begin{remark}
+  \label{rem:planar}
+  For $N = 2$, Proposition~\ref{prop:polygon} is the case $m \leq 5$ of
+  \cite[Theorem~5]{schoenberg-1950}, applied to $x$ and to its reverse
+  (see also \cite[Section~2.3, Theorem~12]{kazarinoff-1961}), and the proof
+  above follows Schoenberg's, with one further step,
+  Lemma~\ref{lem:lagrange}.
+\end{remark}
+
+\begin{remark}
+  \label{rem:projection}
+  For $m = 3, 4$ the planar case already gives every $N$: by
+  Lemma~\ref{lem:fourier}, $\mathcal{A}(x) = 2\sin\theta\; y_{1} \wedge
+  z_{1}$ lies in the plane of $y_{1}, z_{1}$, and projecting $x$ onto that
+  plane keeps $\mathcal{A}(x)$ and does not increase $\sum_{j}
+  |x_{j}|^{2}$. For $m = 5$ this fails, which is why the case needed by the
+  join $\mathcal{J}_{4,5}$ requires the argument above: the unit vectors
+  $x_{j} = \frac{1}{\sqrt{2}}(\cos(j\theta)\, e_{1} + \sin(j\theta)\, e_{2}
+  + \cos(2j\theta)\, e_{3} + \sin(2j\theta)\, e_{4})$ have
+  $\mathcal{A}(x) = \frac52(\sin\theta\; e_{12} + \sin 2\theta\; e_{34})$,
+  which is not a multiple of $\omega_{\Pi}$ for any plane $\Pi$, so no
+  projection onto a plane keeps it.
+\end{remark}
+
+\begin{remark}
+  The restriction $m \leq 5$ is needed. For $m = 6$ the bound still holds,
+  as $\sin 2\theta = \sin\theta$, but equality no longer forces a regular
+  hexagon: the equilateral triangle traversed twice, $x_{j+3} = x_{j}$,
+  also attains it. For $m \geq 7$, the polygon
+  $x = x^{(2)}$ with $y_{2}, z_{2}$ orthogonal of length $\sqrt{m/2}$ has
+  unit vertices and $|\mathcal{A}(x)| = m\sin 2\theta > m\sin\theta$. For
+  $N = 2$, Schoenberg determines the extremal polygons for every $m$
+  \cite[Theorem~5]{schoenberg-1950}.
+\end{remark}
