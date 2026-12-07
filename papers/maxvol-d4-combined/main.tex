@@ -55,23 +55,45 @@
   {\renewcommand{\citedname}{#1}\begin{citedstatement}[#2]}
   {\end{citedstatement}}
 
-\title[The inscribed $4$-polytope of maximal volume with ten vertices]
-      {The inscribed $4$-polytope of maximal volume\\ with ten vertices}
+\title[Inscribed $4$-polytopes of maximal volume with seven to ten vertices]
+      {Inscribed $4$-polytopes of maximal volume\\ with seven to ten vertices}
 \author{Csaba Medgyes}
 \email{csaba.medgyes.work@gmail.com}
 
 \begin{document}
 
 \begin{abstract}
-  TODO
+  We determine the largest volume of a $4$-polytope with $n$ vertices
+  inscribed in the unit sphere $\mathbb{S}^{3}$ for $n = 7$, $8$, $9$ and
+  $10$. In each case it is attained by the convex hull of a regular $m$-gon
+  and a regular $l$-gon inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes
+  through the origin, with $(m, l) = (3, 4)$, $(4, 4)$, $(4, 5)$ and $(5, 5)$,
+  and for $n \geq 8$ only by it, up to orthogonal transformations. For seven
+  vertices this shows that no optimal polytope is cyclic, answering a
+  question of Horv\'ath and L\'angi for $d = 4$. Since an optimal polytope is
+  simplicial, by a result of Horv\'ath and L\'angi, we compare the
+  combinatorial types of simplicial polytopes. On the type of the pair, whose
+  boundary complex is the join of two cycles, we write the signed volume as
+  the pairing, through the Hodge star, of the area vectors of the two cycles,
+  and bound each area vector by finite Fourier analysis. The other types, up
+  to $162003$ of them, we exclude by sum-of-squares certificates checked in
+  exact arithmetic and extended by nonnegative multiples of facet
+  polynomials, so that they bound only the volume of the polytopes of the
+  type.
 \end{abstract}
 
 \maketitle
 
 \input{sections/introduction}
 \input{sections/preliminaries}
+\input{sections/join}
+\input{sections/polygon}
+\input{sections/pair}
 \input{sections/convexity}
-\input{sections/reduction}
+\input{sections/seven}
+\input{sections/eight}
+\input{sections/nine}
+\input{sections/ten}
 \input{sections/computation}
 
 \section*{AI assistance}
@@ -95,15 +117,15 @@ from the bibliography.
 
 \begin{artifactlist}
   % Not in the repository: setup_data.py downloads it into data/.
-  \item\label{art:data}\nolinkurl{data/polytopalsimplicialspheres10_4.txt},
-    Firsching's realisations of the $162004$ simplicial types with ten
-    vertices, fetched by \artpath{scripts/setup\_data.py}
+  \item\label{art:data}\nolinkurl{data/polytopalsimplicialspheresN_4.txt}
+    for $N = 7, \ldots, 10$, Firsching's realisations of the simplicial types
+    with $N$ vertices, fetched by \artpath{scripts/setup\_data.py}
   \artifact{cases}{src/inscribed/elimination/cases.py}{the bound, the
     SHA-256 of Firsching's list and the rational optimum for each $n$, with
     \artpath{src/inscribed/elimination/maximisers.py}}
-  \artifact{catalogue}{results/certificates/d4-n10/types}{the exact oriented
-    facets of the $162004$ polytopes, with
-    \artpath{results/certificates/d4-n10/audit.json}, built by
+  \artifact{catalogue}{results/certificates}{the exact oriented facets of
+    Firsching's polytopes, in \nolinkurl{d4-nNN/types} with
+    \nolinkurl{d4-nNN/audit.json} for $NN = 07, \ldots, 10$, built by
     \artpath{src/inscribed/elimination/catalogue.py}}
   \artifact{pipeline}{scripts/eliminate\_convex.py}{the steps of
     Section~\ref{sec:pipeline}, with the search in
@@ -116,6 +138,21 @@ from the bibliography.
     Section~\ref{sec:verification}, with
     \artpath{src/inscribed/certify/verify.py} and
     \artpath{src/inscribed/combinatorics/complex.py} checking coherence}
+  \artifact{testseven}{tests/papers/maxvol\_d4/test\_preliminaries.py}{tests
+    of the facets of $C_{4}(7)$, of its label in Firsching's data, and of the
+    volume $\sqrt{3}/4$ of Remark~\ref{rem:dim4}}
+  \artifact{ascent}{src/inscribed/search/ascent.py}{block-coordinate ascent on
+    $D$, with the result for $C_{4}(7)$ in
+    \artpath{results/certificates/d4-n07/cyclic-4-7.relaxation.json}; tests in
+    \artpath{tests/papers/maxvol\_d4/test\_seven.py}}
+  \artifact{testeight}{tests/papers/maxvol\_d4/test\_eight.py}{tests backing
+    Lemma~\ref{lem:dataeight}, Definition~\ref{def:cross} and
+    Section~\ref{sec:eight}, including the exact facet and equivalence checks}
+  \artifact{sweepeight}{results/d4-n08.json}{the numerical maxima of $D/4!$
+    for the $37$ types with eight vertices}
+  \artifact{testnine}{tests/papers/maxvol\_d4\_n9/test\_nine.py}{tests of the
+    claims about Firsching's data with nine vertices; the checks over all
+    $1142$ types run with \texttt{poetry run pytest -m slow}}
   \artifact{testten}{tests/papers/maxvol\_d4\_n10/test\_ten.py}{tests of the
     claims about Firsching's data and the certificates; the checks over all
     $162004$ types run with \texttt{poetry run pytest -m slow}}

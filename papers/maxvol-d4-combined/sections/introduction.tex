@@ -1,6 +1,79 @@
 \section{Introduction}
 \label{sec:intro}
 
-TODO
+Which convex polytope with $n$ vertices, inscribed in the unit sphere
+$\mathbb{S}^{d-1}$ of $\mathbb{R}^{d}$, has the largest volume? Fejes T\'{o}th
+raised this question in three dimensions \cite{fejes-toth-1964}, and it is
+listed among the open problems of discrete geometry
+\cite{brass-moser-pach-2005}. There, besides the classical cases $n = 4, 6,
+12$ (see \cite[Section~1.1]{hoehner-ledford-2026}), Berman and Hanes
+determined the optimal polyhedra with at most eight vertices
+\cite{berman-hanes-1970}, and Hoehner and Ledford recently completed the case
+of nine \cite{hoehner-ledford-2026}, building on a reduction in Wimmer's
+thesis \cite{wimmer-1998}. For more vertices only numerical results are
+known \cite{mutoh-2003}, \cite{hardin-sloane-smith}.
 
-\clearpage
+In higher dimensions even less is known. Horv\'{a}th and L\'{a}ngi extended
+the necessary condition for optimality of Berman and Hanes to every dimension,
+and with it showed that optimal polytopes are simplicial
+\cite[Lemma~1]{horvath-langi-2016}. They determined the optimal polytopes with
+$n = d + 1$ vertices, the regular simplices
+\cite[Corollary~1]{horvath-langi-2016}; with $n = d + 2$, the convex
+hulls of two regular simplices of dimensions $\lfloor d/2\rfloor$ and
+$\lceil d/2\rceil$ in orthogonal subspaces
+\cite[Theorem~2]{horvath-langi-2016}; and, for odd $d$, with $n = d + 3$
+\cite[Theorem~3]{horvath-langi-2016}. For even $d$ their argument for
+$n = d + 3$ excludes cyclic polytopes, and they asked whether an optimal
+polytope can be cyclic \cite[Problem~2]{horvath-langi-2016}.
+
+In dimension four these results settle $n = 5$ and $n = 6$, and the first
+open case is $n = 7$, where the question of Horv\'{a}th and L\'{a}ngi
+applies. For $n = 8$ the natural candidate is the regular cross-polytope,
+the four-dimensional analogue of the regular octahedron, which is optimal
+among polyhedra with six vertices \cite{berman-hanes-1970}. Horv\'{a}th and
+L\'{a}ngi showed that in every dimension it is optimal among polytopes with
+the combinatorics of a cross-polytope \cite[Corollary~3]{horvath-langi-2016},
+but this leaves open whether a polytope of another combinatorial type does
+better. The known and conjectured optima for $n = 6$, $7$ and $8$ share a
+structure: each is the convex hull of two regular polygons with $m$ and $l$
+vertices, inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the
+origin, with $(m, l) = (3, 3)$, $(3, 4)$ and $(4, 4)$. The pattern suggests a
+square and a regular pentagon for $n = 9$, and two regular pentagons for
+$n = 10$.
+
+Since an optimal polytope is simplicial, it suffices to compare the
+combinatorial types of simplicial polytopes, which Firsching realised with
+rational vertices on the sphere \cite{firsching-2017}. Two things make this
+harder as $n$ grows. The number of types grows from $5$ to $37$
+\cite{grunbaum-sreedharan-1967}, $1142$
+\cite{altshuler-bokowski-steinberg-1980} and $162004$
+\cite[Theorem~25(i) and Table~3]{firsching-2017}. And on the type of the
+pair a bound checked by a computer is rational, while the volume of the pair
+is irrational for $n = 7$, $9$ and $10$, so the type of the pair needs a
+proof of a different kind.
+
+We prove that for $n = 7$ to $10$ the maximal volume is that of the pair of
+polygons above, and that for $n \geq 8$ the pair is, up to orthogonal
+transformations, the only optimum; for $n = 7$ this answers the question of
+Horv\'{a}th and L\'{a}ngi for $d = 4$ (Corollaries~\ref{cor:problem2},
+\ref{cor:seven} and~\ref{cor:eight}, Theorems~\ref{thm:nine}
+and~\ref{thm:ten}).
+
+On the type of the pair, whose boundary complex is the join of an $m$-cycle
+and an $l$-cycle, we prove a sharp inequality. The signed volume factors,
+through the Hodge star, into the area vectors of the two cycles, and the area
+vector of a closed polygon with unit vertices is bounded by expanding the
+vertex coordinates in the real discrete Fourier basis, as Schoenberg did for
+plane polygons \cite{schoenberg-1950}. On every other type we write the
+volume as a polynomial in the coordinates of the vertices and bound it by a
+sum-of-squares certificate \cite{parrilo-2003}, an algebraic identity that a
+computer checks in exact rational arithmetic. Nonnegative multiples of facet
+polynomials, which are positive on every realisation of the type, let the
+certificate bound only the volume of the polytopes of the type, rather than
+the signed volume of every configuration of points on the sphere.
+
+Section~\ref{sec:prelim} collects the background, Sections~\ref{sec:lemmas}
+to~\ref{sec:pair} prove the sharp bound on the join type,
+Section~\ref{sec:convexity} introduces the certificates,
+Sections~\ref{sec:seven} to~\ref{sec:ten} treat seven to ten vertices, and
+Section~\ref{sec:computation} describes the computation.
