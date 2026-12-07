@@ -1,0 +1,63 @@
+\section{Introduction}
+\label{sec:intro}
+
+Which convex polytope with $n$ vertices, inscribed in the unit sphere
+$\mathbb{S}^{d-1}$ of $\mathbb{R}^{d}$, has the largest volume? Fejes T\'{o}th
+studied this question in three dimensions \cite{fejes-toth-1964}, and it is
+listed among the open problems of discrete geometry
+\cite{brass-moser-pach-2005}. In three dimensions, besides the classical cases $n = 4, 6,
+12$ (see \cite[Section~1.1]{hoehner-ledford-2026}), Berman and Hanes found a
+local necessary condition for optimality and used it to determine the optimal
+polyhedra with at most eight vertices \cite{berman-hanes-1970}, and Hoehner
+and Ledford recently completed the case of nine vertices
+\cite{hoehner-ledford-2026}. Beyond nine vertices only numerical results are
+known: Mutoh reported a computer search for up to $30$ vertices
+\cite{mutoh-2003}, and Hardin, Sloane and Smith tabulate putatively optimal
+configurations for up to $130$ \cite{hardin-sloane-smith}.
+
+In higher dimensions even less is known. Horv\'{a}th and L\'{a}ngi extended
+the necessary condition of Berman and Hanes to every dimension, and with it
+showed that optimal polytopes are simplicial
+\cite[Lemma~1]{horvath-langi-2016}. They determined the optimal polytopes with
+$n = d + 1$ vertices, the regular simplices
+\cite[Corollary~1]{horvath-langi-2016}; with $n = d + 2$, the convex hulls of
+two regular simplices of dimensions $\lfloor d/2\rfloor$ and $\lceil
+d/2\rceil$ in orthogonal subspaces \cite[Theorem~2]{horvath-langi-2016}; and,
+for odd $d$, with $n = d + 3$ \cite[Theorem~3]{horvath-langi-2016}. For even
+$d$ their argument for $n = d + 3$ excludes cyclic polytopes, and they asked
+whether an optimal polytope can be cyclic
+\cite[Problem~2]{horvath-langi-2016}; Horv\'{a}th restates the question in
+\cite[Problem~2.5]{horvath-2016-survey}. In dimension four these results
+settle $n = 5$ and $n = 6$.
+
+In this paper we determine the maximal volume of a $4$-polytope with $n$
+vertices inscribed in $\mathbb{S}^{3}$ for $n = 7, \ldots, 10$. For seven
+vertices this answers the question of Horv\'{a}th and L\'{a}ngi for $d = 4$:
+no optimal polytope is cyclic (Corollary~\ref{cor:problem2}), and the
+maximal volume is $\sqrt{3}/4$ (Corollary~\ref{cor:seven}). For eight vertices the
+regular cross-polytope, which is optimal within its combinatorial type
+\cite[Corollary~3]{horvath-langi-2016}, is the optimum
+(Corollary~\ref{cor:eight}). For nine and ten vertices the optima are the
+convex hulls of a square and a regular pentagon, and of two regular
+pentagons, inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the
+origin (Theorems~\ref{thm:nine} and~\ref{thm:ten}). So for
+$6 \leq n \leq 10$ the optimum is the convex hull of two such regular
+polygons.
+
+Since optimal polytopes are simplicial, it suffices to bound the volume on
+each simplicial combinatorial type, as enumerated by Gr\"{u}nbaum and
+Sreedharan \cite{grunbaum-sreedharan-1967} and by Firsching
+\cite{firsching-2017}. We do this with sum-of-squares certificates
+\cite{parrilo-2003} checked in exact arithmetic. For one type with ten
+vertices we extend them by terms that are nonnegative at the vertices of
+every polytope of that type, suitably ordered (Section~\ref{sec:convexity}).
+For the combinatorial type of the optimum itself, a certificate cannot give
+the exact bound, and we prove it directly: we write the volume through the
+Hodge star in terms of the two polygons, and bound each of them by a Fourier
+argument in the spirit of Schoenberg \cite{schoenberg-1950}.
+
+Section~\ref{sec:prelim} collects the background,
+Sections~\ref{sec:method} and~\ref{sec:convexity} introduce the
+certificates, Sections~\ref{sec:results} to~\ref{sec:ten} prove the results,
+and the appendix describes how the certificates were found. The code and
+data are public (see \hyperref[sec:artifacts]{Code and data}).
