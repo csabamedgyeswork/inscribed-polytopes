@@ -35,29 +35,33 @@ dimension.
 
 The proofs for $n = 7$ to $10$ need, for every type other than that of the
 optimum, one convexity certificate of the simple form of
-Definition~\ref{def:convexity-certificate}: monomials of degree at most $2$
-and constant multipliers of the facet polynomials.
+Definition~\ref{def:convexity-certificate}: monomials of the least possible
+degree and constant multipliers of the facet polynomials. Nothing in
+Section~\ref{sec:convexity} depends on the dimension, and we expect the same
+in every dimension.
 
 \begin{conjecture}
   \label{conj:certificates}
-  Let $n \geq 7$. For every coherently oriented $\mathcal{C} = (n,
-  \mathcal{F})$ whose facets are those of a simplicial $4$-polytope that is
-  not combinatorially equivalent to any $P \in \mathcal{P}_{4}(n)$ with
-  $\vol_{4}(P) = v_{4}(n)$, there is a convexity certificate for
-  $\mathcal{C}$ and some $\beta < 24\, v_{4}(n)$.
+  Let $d \geq 3$ and $n \geq d + 2$. For every coherently oriented
+  $\mathcal{C} = (n, \mathcal{F})$ whose facets are those of a simplicial
+  $d$-polytope that is not combinatorially equivalent to any
+  $P \in \mathcal{P}_{d}(n)$ with $\vol_{d}(P) = v_{d}(n)$, there is a
+  convexity certificate for $\mathcal{C}$ and some $\beta < d!\, v_{d}(n)$.
 \end{conjecture}
 
 \begin{remark}
   Together with a sharp bound on the type of the optimum, as
-  Corollary~\ref{cor:pair} gives for joins of two cycles,
-  Conjecture~\ref{conj:certificates} reduces the computation of $v_{4}(n)$
-  to a finite search, as in Section~\ref{sec:computation}. For $n \leq 10$
-  it holds, with the $\beta$ of Table~\ref{tab:cases}. With sums of squares
+  Corollary~\ref{cor:pair} gives for joins of two cycles in dimension $4$,
+  Conjecture~\ref{conj:certificates} reduces the computation of $v_{d}(n)$
+  to a finite search over the combinatorial types, as in
+  Section~\ref{sec:computation}. For $d = 4$ and $7 \leq n \leq 10$ it
+  holds, with the $\beta$ of Table~\ref{tab:cases}; we have not tested other
+  dimensions. With sums of squares
   of polynomials in place of the constants $\lambda_{F,j}$, and blocks
   $v_{b}$ of unbounded degree, Putinar's Positivstellensatz
   \cite{putinar-1993} gives a certificate for every $\beta$ above the
   maximum of $D$ on the compact set $K_{\mathcal{C}}$ of
-  Remark~\ref{rem:what-it-bounds}. That maximum may exceed $24$ times the
+  Remark~\ref{rem:what-it-bounds}. That maximum may exceed $d!$ times the
   largest volume of a polytope of type $\mathcal{C}$, so even this weaker
   form does not follow from the volume bound alone.
 \end{remark}

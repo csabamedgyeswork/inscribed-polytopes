@@ -109,7 +109,8 @@ class TestCases(unittest.TestCase):
         for case in ALL:
             with self.subTest(n=case.n):
                 section = text(case.word)
-                self.assertIn(f"${case.types}$ combinatorial types", section)
+                count = section.split(rf"\label{{thm:count{case.word}}}")[1]
+                self.assertIn(f"${case.types}$", count.split(r"\end{theorem}")[0])
                 self.assertIn(rf"\texttt{{firsching-{case.n}-0}} to "
                               rf"\texttt{{firsching-{case.n}-{case.types - 1}}}", section)
                 self.assertEqual(len(catalogue(case.n)), case.types)

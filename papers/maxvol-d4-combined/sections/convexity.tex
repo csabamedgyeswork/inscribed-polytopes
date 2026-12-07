@@ -111,7 +111,7 @@ every $A_{F,j}$.
 \begin{definition}
   \label{def:convexity-certificate}
   Let $v_{1}(x), \ldots, v_{r}(x)$ be vectors of monomials of degree at most
-  $2$ in the $x_{i,a}$. A \emph{convexity certificate} for $\mathcal{C}$ and
+  $\lceil d/2 \rceil$ in the $x_{i,a}$. A \emph{convexity certificate} for $\mathcal{C}$ and
   $\beta \in \mathbb{Q}$ consists of symmetric positive definite matrices
   $Q_{1}, \ldots, Q_{r}$ with rational entries, polynomials
   $h_{1}, \ldots, h_{n}$ with rational coefficients, and rationals
@@ -126,7 +126,9 @@ every $A_{F,j}$.
   holds identically as polynomials in the $x_{i,a}$.
 \end{definition}
 
-Several blocks $v_{b}$ allow the block-diagonal Gram matrices used in the
+The degree $\lceil d/2 \rceil$ is the least for which the sums of squares can
+reach the degree $d$ of $D$; for $d = 4$ it is $2$. Several blocks $v_{b}$
+allow the block-diagonal Gram matrices used in the
 computations (Section~\ref{sec:search}); a block may omit monomials, and two
 blocks may share one.
 
