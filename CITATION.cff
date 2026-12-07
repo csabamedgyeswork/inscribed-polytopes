@@ -10,6 +10,10 @@ version: 0.1.0
 date-released: "2026-09-21"
 license: Apache-2.0
 repository-code: https://github.com/csabamedgyeswork/inscribed-polytopes
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24926435
+    description: Exact certificates for n = 7, 8, 9 and 10 (Zenodo deposit)
 keywords:
   - discrete geometry
   - polytopes
