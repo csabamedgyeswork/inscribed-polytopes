@@ -1,4 +1,4 @@
-\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\pdfoutput=1
 \documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
@@ -21,10 +21,7 @@
 %% confused with the bibliography. Set \repobase and \repocommit once; every
 %% link and every citation follows.
 \newcommand{\repobase}{https://github.com/csabamedgyeswork/inscribed-polytopes}
-\newcommand{\repocommit}{maxvol-d4-combined-v1}
-% Placeholder until the Zenodo record is created; Zenodo can reserve the DOI
-% of a draft record before it is published.
-\newcommand{\zenododoi}{10.5281/zenodo.0000000}
+\newcommand{\repocommit}{maxvol-d4-journal-v1}
 \newcommand{\repohref}{\href{\repobase}{\texttt{\repobase}}}
 % \nolinkurl rather than \texttt so a long path may break after a slash.
 \newcommand{\artpath}[1]{\href{\repobase/tree/\repocommit/#1}{\nolinkurl{#1}}}
@@ -50,6 +47,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem*{notation}{Notation}
+
 % A quoted statement kept under the name and number of its source.
 \newcommand{\citedname}{}
 \newtheorem*{citedstatement}{\citedname}
@@ -57,162 +55,76 @@
   {\renewcommand{\citedname}{#1}\begin{citedstatement}[#2]}
   {\end{citedstatement}}
 
-\title[Inscribed $4$-polytopes with seven to ten vertices]
-      {Inscribed $4$-polytopes of maximal volume\\
-       with seven to ten vertices}
+\title[The inscribed $4$-polytope of maximal volume with ten vertices]
+      {The inscribed $4$-polytope of maximal volume\\ with ten vertices}
 \author{Csaba Medgyes}
 \email{csaba.medgyes.work@gmail.com}
 
 \begin{document}
 
 \begin{abstract}
-  We determine the $4$-polytopes of maximal volume with $n = 7$, $8$, $9$ and
-  $10$ vertices inscribed in the unit sphere $\mathbb{S}^{3}$. For seven
-  vertices no optimal polytope is cyclic, which answers a question of
-  Horv\'ath and L\'angi for $d = 4$, and the maximal volume is
-  $\sqrt{3}/4$. For eight vertices the regular cross-polytope is the
-  optimum. For nine and ten vertices the optima are the convex hulls of a
-  square and a regular pentagon, and of two regular pentagons, inscribed in
-  orthogonal $2$-planes through the origin. As for six to eight vertices,
-  each optimum is the convex hull of two regular polygons in orthogonal
-  planes, unique up to orthogonal transformations. The other combinatorial
-  types are excluded by sum-of-squares certificates checked in exact
-  arithmetic, extended for ten vertices by facet polynomials. On the type of
-  the optimum we write the volume, through the Hodge star, as a pairing of
-  the area vectors of the two polygons and bound each by finite Fourier
-  analysis.
+  TODO
 \end{abstract}
 
 \maketitle
 
 \input{sections/introduction}
 \input{sections/preliminaries}
-\input{sections/method}
 \input{sections/convexity}
-\input{sections/seven}
-\input{sections/eight}
-\input{sections/join}
-\input{sections/polygon}
-\input{sections/pair}
-\input{sections/nine}
-\input{sections/ten}
-\appendix
-\input{sections/appendix}
+\input{sections/reduction}
+\input{sections/computation}
 
 \section*{AI assistance}
 
 An AI assistant was used during this work, including for mathematical
-discussion, implementation of the code, drafting and revising the text, and
-checking the cited statements against their sources. The approach is the
-author's, and the author checked the arguments and the references. The proofs
-do not depend on the assistant: they rest on the cited results, on the
-arguments given here, and on the certificates, which the exact verifier
-checks.
+discussion, drafting and revising the text, and checking the cited statements
+against their sources. The proofs do not depend on the assistant: they rest on
+the cited results, on the arguments given here, and on the certificates, which
+the exact verifier checks.
 
 \section*{Code and data}
 \label{sec:artifacts}
 
 {\footnotesize
 Everything reported here is available at \repohref, in the version tagged
-\href{\repobase/tree/\repocommit}{\texttt{\repocommit}}, except the
-certificates for ten vertices, which are deposited separately
-\artref{zenodo}. The entries below are
-cited as [R$k$]; they are artifacts rather than literature and are numbered
-separately from the bibliography. The tests run with
-\texttt{poetry run pytest}, which also re-verifies the certificates for seven
-vertices exactly. The option \texttt{-m slow} adds the checks over all types
-with nine and ten vertices, and setting \texttt{INSCRIBED\_FULL\_VERIFY=1} adds
-the exact re-verification of the certificates for eight and nine vertices.
-The certificates for ten vertices are checked by the command \texttt{check}
-of \artpath{scripts/eliminate\_convex.py} (Remark~\ref{rem:computations}).
+\href{\repobase/tree/\repocommit}{\texttt{\repocommit}}, and the certificates
+are deposited at \cite{medgyes-certificates-2026}; the repository's
+\texttt{README.md} explains how to check them. The entries below are cited
+as [R$k$]; they are artifacts rather than literature and are numbered separately
+from the bibliography.
 
 \begin{artifactlist}
-  \artifact{certificates}{results/certificates/d4-n07}{the exact certificates
-    for seven vertices; the one used here is \texttt{cyclic-4-7}, the others
-    are for three of the non-cyclic types;
-    \texttt{cyclic-4-7.relaxation.json} stores the numerical maximum of $D$
-    for $C_{4}(7)$}
-  \artifact{certificateseight}{results/certificates/d4-n08}{the exact
-    certificates for the $36$ types of Theorem~\ref{thm:eight}}
-  \artifact{certificates-nine}{results/certificates/d4-n09}{the exact
-    certificates with $\beta = 468/25$, produced by
-    \artpath{scripts/eliminate.py} and, for \texttt{firsching-9-323} and
-    \texttt{firsching-9-324}, by
-    \artpath{scripts/eliminate\_non\_inscribable.py}}
-  \artifact{ledger}{results/certificates/d4-n10/ledger}{one entry per type
-    with ten vertices, with
-    \artpath{results/certificates/d4-n10/manifest.json}, written and rebuilt
-    by \artpath{scripts/eliminate\_convex.py}}
-  \artifact{cyclic-ten}{results/certificates/d4-n10/firsching-10-157156.convexity.json.gz}{the
-    convexity certificate for $C_{4}(10)$ of Remark~\ref{rem:cyclic-ten}}
-  \item\label{art:zenodo}\href{https://doi.org/\zenododoi}{\texttt{doi:\zenododoi}},
-    the $162003$ certificates for ten vertices of
-    Remark~\ref{rem:computations}, one file per type in the format of
-    \artpath{src/inscribed/certify/archive.py}, bundled into one tar file
-    per $10000$ types, with \texttt{index.tsv} giving the kind, SHA-256 and
-    size of each; written and checked by the commands \texttt{archive} and
-    \texttt{check} of \artpath{scripts/eliminate\_convex.py}
-  \artifact{signedvolume}{src/inscribed/certify/polynomial.py}{the signed
-    volume as an exact polynomial; tests in
-    \artpath{tests/sos/test\_polynomial.py}}
-  \artifact{certificate}{src/inscribed/certify/certificate.py}{the stored
-    data of a certificate}
-  \artifact{verifier}{src/inscribed/certify/verify.py}{the exact verifier of
-    Section~\ref{sec:verification}, with
-    \artpath{src/inscribed/combinatorics/complex.py} checking coherence,
-    \artpath{src/inscribed/certify/cyclic.py} rebuilding the facets of
-    $C_{4}(7)$ from Gale's condition, and \artpath{src/inscribed/sos/types.py}
-    with \artpath{src/inscribed/enumeration/firsching.py} those of the
-    polytopes of Remark~\ref{rem:eighttypes}, from Firsching's files fetched
-    by \artpath{scripts/setup\_data.py}; tests in
-    \artpath{tests/sos/test\_verify.py}}
-  \artifact{verifier-convex}{src/inscribed/certify/convexity.py}{the exact
-    verifier of Section~\ref{sec:convex-verification}, extending
-    \artpath{src/inscribed/certify/verify.py}, with
-    \artpath{src/inscribed/combinatorics/complex.py} checking coherence;
-    tests in \artpath{tests/sos/test\_convexity.py}}
-  \artifact{certscript}{scripts/sos\_certificate.py}{searches, rounds,
-    verifies and stores a certificate, and re-verifies a stored one}
-  \artifact{basis}{src/inscribed/sos/basis.py}{the parity blocks}
-  \artifact{search}{src/inscribed/sos/search.py}{the semidefinite program of
-    Remark~\ref{rem:computation}}
-  \artifact{search-convex}{src/inscribed/sos/convexity.py}{the conic program
-    and rounding of Remark~\ref{rem:search-ten}, driven by
-    \artpath{src/inscribed/elimination/convex.py}}
-  \artifact{rounding}{src/inscribed/sos/rounding.py}{rounding and repair}
-  \artifact{ascent}{src/inscribed/search/ascent.py}{block-coordinate ascent
-    on $D$, run by \artpath{scripts/sos\_bound.py}}
-  \artifact{sweepeight}{results/d4-n08.json}{the numerical maxima of $D/4!$
-    for the $37$ types with eight vertices}
-  % Not in the repository: setup_data.py downloads them into data/.
-  \item\label{art:data-nine}\nolinkurl{data/polytopalsimplicialspheres9_4.txt},
-    Firsching's realisations of the $1142$ simplicial types with nine
-    vertices, from \url{https://firsching.ch/polytopes}, fetched by
-    \artpath{scripts/setup\_data.py}
-  \item\label{art:data-ten}\nolinkurl{data/polytopalsimplicialspheres10_4.txt},
+  % Not in the repository: setup_data.py downloads it into data/.
+  \item\label{art:data}\nolinkurl{data/polytopalsimplicialspheres10_4.txt},
     Firsching's realisations of the $162004$ simplicial types with ten
-    vertices, from the same source and fetched in the same way; its SHA-256
-    is recorded in \artpath{results/certificates/d4-n10/manifest.json}
-  \artifact{firsching}{src/inscribed/enumeration/firsching.py}{reads the data
-    files, keeps the inscribed realisations and builds their facets}
+    vertices, fetched by \artpath{scripts/setup\_data.py}
+  \artifact{cases}{src/inscribed/elimination/cases.py}{the bound, the
+    SHA-256 of Firsching's list and the rational optimum for each $n$, with
+    \artpath{src/inscribed/elimination/maximisers.py}}
   \artifact{catalogue}{results/certificates/d4-n10/types}{the exact oriented
-    facets of the $162004$ polytopes with ten vertices, with
+    facets of the $162004$ polytopes, with
     \artpath{results/certificates/d4-n10/audit.json}, built by
     \artpath{src/inscribed/elimination/catalogue.py}}
-  \artifact{testresults}{tests/sos/test\_results.py}{tests re-verifying the
-    committed certificates for seven vertices and identifying the certified
-    type with $C_{4}(7)$}
-  \artifact{testeight}{tests/papers/maxvol\_d4/test\_eight.py}{tests backing
-    Remark~\ref{rem:eighttypes} and Section~\ref{sec:eight}, including the exact facet and equivalence checks}
-  \artifact{testnine}{tests/papers/maxvol\_d4\_n9/test\_nine.py}{tests of the
-    claims of Section~\ref{sec:nine} about Firsching's data and the
-    certificates}
+  \artifact{pipeline}{scripts/eliminate\_convex.py}{the steps of
+    Section~\ref{sec:pipeline}, with the search in
+    \artpath{src/inscribed/sos/convexity.py}, the symmetry reduction in
+    \artpath{src/inscribed/sos/reduction.py} and the rounding in
+    \artpath{src/inscribed/sos/rounding.py}}
+  \artifact{archive}{src/inscribed/certify/archive.py}{the file format of
+    Section~\ref{sec:storage}}
+  \artifact{verifier}{src/inscribed/certify/convexity.py}{the exact verifier of
+    Section~\ref{sec:verification}, with
+    \artpath{src/inscribed/certify/verify.py} and
+    \artpath{src/inscribed/combinatorics/complex.py} checking coherence}
   \artifact{testten}{tests/papers/maxvol\_d4\_n10/test\_ten.py}{tests of the
-    claims of Section~\ref{sec:ten} about Firsching's data, the ledger and
-    $C_{4}(10)$}
+    claims about Firsching's data and the certificates; the checks over all
+    $162004$ types run with \texttt{poetry run pytest -m slow}}
 \end{artifactlist}
 }
 
+% amsplain replaces a repeated author by a dash; the only repeated author here
+% is the author of this paper, so print the name instead.
+\renewcommand{\bysame}{Csaba Medgyes}
 \bibliographystyle{amsplain}
 \bibliography{references}
 
