@@ -1,6 +1,16 @@
 \section{Eight vertices}
 \label{sec:eight}
 
+For $(m, l) = (4, 4)$ the bound of Corollary~\ref{cor:pair} is
+\begin{equation}
+  \label{eq:vstareight}
+  V^{*} = \frac{1}{24} \cdot 4\sin\frac{2\pi}{4} \cdot 4\sin\frac{2\pi}{4}
+    = \frac{2}{3} = 0.666666\ldots,
+\end{equation}
+the volume of the regular cross-polytope (Definition~\ref{def:cross}), which
+is the polytope of Lemma~\ref{lem:freesum} with $(m, l) = (4, 4)$
+(Lemma~\ref{lem:dataeight}).
+
 \begin{theorem}[{\cite[Theorem~1]{grunbaum-sreedharan-1967}}]
   \label{thm:counteight}
   There are exactly $37$ combinatorial types of simplicial $4$-polytopes with
@@ -27,7 +37,7 @@ them \texttt{firsching-8-0} to \texttt{firsching-8-36}.
   \artref{testeight}. By Theorem~\ref{thm:counteight} they represent every
   type. The facets of \texttt{firsching-8-23} are exactly those of
   $\mathcal{J}_{4,4}$ for the $4$-cycles $(0, 2, 1, 6)$ and $(3, 4, 5, 7)$ of
-  its zero-based vertex labels \artref{catalogue}. By
+  its zero-based vertex labels \artref{testcombined}. By
   Lemma~\ref{lem:freesum}, the facets of the polytope there are those of
   $\mathcal{J}_{4,4}$ too, so the two are combinatorially equivalent. With
   $m = l = 4$, the points of Lemma~\ref{lem:freesum} are
@@ -35,16 +45,16 @@ them \texttt{firsching-8-0} to \texttt{firsching-8-36}.
   regular cross-polytope $\conv\{\pm u_{1}, \ldots, \pm u_{4}\}$.
 \end{proof}
 
-\begin{theorem}
-  \label{thm:eight}
-  Every simplicial $P \in \mathcal{P}_{4}(8)$ that is not a cross-polytope has
-  $\vol_{4}(P) \leq 13/20$.
-\end{theorem}
+\begin{proposition}
+  \label{prop:rivalseight}
+  Every simplicial $P \in \mathcal{P}_{4}(8)$ that is not combinatorially
+  equivalent to \texttt{firsching-8-23} has $\vol_{4}(P) \leq 13/20$.
+\end{proposition}
 
 \begin{proof}
-  By Lemma~\ref{lem:dataeight}, $P$ has the type of one of the $36$
-  polytopes \texttt{firsching-8-$k$} with $k \neq 23$. For each of them the
-  catalogue \artref{catalogue} gives a coherently oriented
+  By Lemma~\ref{lem:dataeight}, $P$ is combinatorially equivalent to
+  \texttt{firsching-8-$k$} for some $k \neq 23$. For each of these $36$
+  values of $k$, the catalogue \artref{catalogue} gives a coherently oriented
   $\mathcal{C}_{k} = (8, \mathcal{F}_{k})$ whose facet vertex sets are those
   of \texttt{firsching-8-$k$}, and there is a convexity certificate for
   $\mathcal{C}_{k}$ and $\beta = 78/5$ that passes the checks of
@@ -65,25 +75,10 @@ them \texttt{firsching-8-0} to \texttt{firsching-8-36}.
   By Definition~\ref{def:cross}, $v_{4}(8) \geq 2/3 > 13/20$. Let
   $P \in \mathcal{P}_{4}(8)$ have volume $v_{4}(8)$; such $P$ exist by
   Remark~\ref{rem:attained}. By Remark~\ref{rem:propertyz} and
-  Lemma~\ref{lem:simplicial}, $P$ is simplicial, so by
-  Theorem~\ref{thm:eight} it is a cross-polytope. It has maximal volume among
+  Lemma~\ref{lem:simplicial}, $P$ is simplicial. Since $\vol_{4}(P) > 13/20$,
+  Proposition~\ref{prop:rivalseight} shows that $P$ is combinatorially
+  equivalent to \texttt{firsching-8-23}, which by Lemma~\ref{lem:dataeight}
+  is a cross-polytope. It has maximal volume among
   all of $\mathcal{P}_{4}(8)$, hence among the cross-polytopes in it, and
   Theorem~\ref{thm:cross} shows that it is regular, of volume $2/3$.
 \end{proof}
-
-\begin{remark}
-  \label{rem:joineight}
-  By Lemma~\ref{lem:dataeight}, the regular cross-polytope is the polytope
-  of Lemma~\ref{lem:freesum} with $(m, l) = (4, 4)$, the convex hull of two
-  squares in orthogonal $2$-planes. Corollary~\ref{cor:pair} gives the same
-  volume,
-  $\frac{1}{24} \cdot 4\sin\frac{2\pi}{4} \cdot 4\sin\frac{2\pi}{4} = 2/3$.
-\end{remark}
-
-\begin{remark}
-  As for Theorem~\ref{thm:seven}, the proof relies on the exact verifier
-  \artref{verifier} and the stored certificates
-  \cite{medgyes-certificates-2026}. We do not claim that $13/20$ is sharp;
-  among the $36$ types, the largest value of $D/4!$ found numerically is
-  about $0.601$, for \texttt{firsching-8-22} \artref{sweepeight}.
-\end{remark}

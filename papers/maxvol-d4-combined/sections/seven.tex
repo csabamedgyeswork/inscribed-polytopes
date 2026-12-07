@@ -1,6 +1,17 @@
 \section{Seven vertices}
 \label{sec:seven}
 
+For $(m, l) = (3, 4)$ the bound of Corollary~\ref{cor:pair} is
+\begin{equation}
+  \label{eq:vstarseven}
+  V^{*} = \frac{1}{24} \cdot 3\sin\frac{2\pi}{3} \cdot 4\sin\frac{2\pi}{4}
+    = \frac{\sqrt{3}}{4} = 0.433012\ldots,
+\end{equation}
+the volume of Remark~\ref{rem:dim4}. Indeed, the polytope there is the
+polytope of Lemma~\ref{lem:freesum} with $(m, l) = (3, 4)$: the two diameters
+span the orthogonal complement of the plane of the triangle, and their
+endpoints are the vertices of a square in it.
+
 \begin{theorem}[{\cite[Table~3]{firsching-2017}}]
   \label{thm:countseven}
   There are exactly $5$ combinatorial types of simplicial $4$-polytopes with
@@ -33,7 +44,7 @@ them \texttt{firsching-7-0} to \texttt{firsching-7-4}.
   its type is $C_{4}(7)$. The facets of \texttt{firsching-7-2} are exactly
   those of $\mathcal{J}_{3,4}$ for the $3$-cycle $(1, 5, 6)$ and the
   $4$-cycle $(0, 2, 4, 3)$ of its zero-based vertex labels
-  \artref{catalogue}. By Lemma~\ref{lem:freesum}, the facets of the polytope
+  \artref{testcombined}. By Lemma~\ref{lem:freesum}, the facets of the polytope
   there are those of $\mathcal{J}_{3,4}$ too, so the two are combinatorially
   equivalent.
 \end{proof}
@@ -72,7 +83,10 @@ them \texttt{firsching-7-0} to \texttt{firsching-7-4}.
 
 \begin{corollary}
   \label{cor:seven}
-  $v_{4}(7) = \sqrt{3}/4$.
+  $v_{4}(7) = \sqrt{3}/4$, and every $P \in \mathcal{P}_{4}(7)$ with volume
+  $v_{4}(7)$ is, up to an orthogonal transformation, the convex hull of a
+  regular triangle and a square inscribed in $\mathbb{S}^{3}$ in orthogonal
+  $2$-planes through the origin.
 \end{corollary}
 
 \begin{proof}
@@ -81,20 +95,13 @@ them \texttt{firsching-7-0} to \texttt{firsching-7-4}.
   Property~Z, and by Corollary~\ref{cor:problem2} it is not cyclic. Hence $P$
   has maximal volume over the non-cyclic elements of $\mathcal{P}_{4}(7)$
   satisfying Property~Z, and Theorem~\ref{thm:hl} with
-  Remark~\ref{rem:dim4} gives $\vol_{4}(P) = \sqrt{3}/4$.
+  Remark~\ref{rem:dim4} gives $\vol_{4}(P) = \sqrt{3}/4$. Moreover, by
+  Theorem~\ref{thm:hl}, $P$ is the convex hull of two diameters of
+  $\mathbb{S}^{3}$ and a regular triangle inscribed in $\mathbb{S}^{3}$, in
+  three mutually orthogonal linear subspaces. The two diameters span the
+  orthogonal complement of the plane of the triangle, and their four
+  endpoints are the vertices of a square in it.
 \end{proof}
-
-\begin{remark}
-  \label{rem:joinseven}
-  The polytope of Remark~\ref{rem:dim4} is the polytope of
-  Lemma~\ref{lem:freesum} with $(m, l) = (3, 4)$: the two diameters span the
-  orthogonal complement of the plane of the triangle, and their endpoints are
-  the vertices of a square in it. Corollary~\ref{cor:pair} gives the same
-  volume,
-  $\frac{1}{24} \cdot 3\sin\frac{2\pi}{3} \cdot 4\sin\frac{2\pi}{4}
-  = \sqrt{3}/4$, and by Lemma~\ref{lem:dataseven} its type is that of
-  \texttt{firsching-7-2}.
-\end{remark}
 
 \begin{remark}
   The proof of Theorem~\ref{thm:seven} is computer-assisted: it relies on the
@@ -103,8 +110,6 @@ them \texttt{firsching-7-0} to \texttt{firsching-7-4}.
   same $\beta$ for \texttt{firsching-7-1}, \texttt{firsching-7-3} and
   \texttt{firsching-7-4} (Table~\ref{tab:computation}); they are not needed
   here, since
-  Theorem~\ref{thm:hl} covers the non-cyclic polytopes. We do not claim that
-  $41/100$ is sharp; the largest volume of type $C_{4}(7)$ found numerically
-  is about $0.3891$ \artref{ascent}. Problem~2 remains open for even
-  $d \geq 6$.
+  Theorem~\ref{thm:hl} covers the non-cyclic polytopes. Problem~2 remains
+  open for even $d \geq 6$.
 \end{remark}

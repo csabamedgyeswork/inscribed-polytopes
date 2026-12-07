@@ -1,6 +1,14 @@
 \section{Nine vertices}
 \label{sec:nine}
 
+For $(m, l) = (4, 5)$ the bound of Corollary~\ref{cor:pair} is
+\begin{equation}
+  \label{eq:vstarnine}
+  V^{*} = \frac{1}{24} \cdot 4\sin\frac{2\pi}{4} \cdot 5\sin\frac{2\pi}{5}
+    = \frac{5}{24}\sqrt{10 + 2\sqrt{5}} = 0.792547\ldots,
+\end{equation}
+since $\sin\frac{2\pi}{5} = \frac14\sqrt{10 + 2\sqrt5}$.
+
 \begin{theorem}[{\cite{altshuler-bokowski-steinberg-1980},
     \cite[Table~3]{firsching-2017}}]
   \label{thm:countnine}
@@ -68,9 +76,7 @@ them \texttt{firsching-9-0} to \texttt{firsching-9-1141}.
 \end{theorem}
 
 \begin{proof}
-  Let $V^{*} = \frac{1}{24}\cdot 4\sin\frac{2\pi}{4}\cdot 5\sin\frac{2\pi}{5} =
-  \frac{5}{6}\sin\frac{2\pi}{5}$; since $\sin\frac{2\pi}{5} =
-  \frac14\sqrt{10 + 2\sqrt5}$, this is the stated value. By
+  Let $V^{*}$ be as in \eqref{eq:vstarnine}, the stated value. By
   Lemma~\ref{lem:freesum} and Corollary~\ref{cor:pair} with $(m, l) = (4, 5)$,
   the square--pentagon pair lies in $\mathcal{P}_{4}(9)$ and has volume
   $V^{*}$, so $v_{4}(9) \geq V^{*}$.

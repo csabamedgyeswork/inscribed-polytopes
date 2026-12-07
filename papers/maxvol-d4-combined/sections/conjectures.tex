@@ -1,0 +1,63 @@
+\section{Conjectures}
+\label{sec:conjectures}
+
+Among the polygons with $m$ vertices inscribed in $\mathbb{S}^{1}$ the
+regular $m$-gon has the largest area, and in every case treated here the
+optimum is the convex hull of two regular polygons, with three to five
+vertices, in orthogonal $2$-planes. We expect the same in every even
+dimension.
+
+\begin{conjecture}
+  \label{conj:joins}
+  Let $d = 2k \geq 4$ and $3k \leq n \leq 5k$, and let
+  $m_{1}, \ldots, m_{k} \in \{\lfloor n/k \rfloor, \lceil n/k \rceil\}$ with
+  $m_{1} + \cdots + m_{k} = n$. Then $v_{d}(n)$ is attained by the convex
+  hull of $k$ regular polygons with $m_{1}, \ldots, m_{k}$ vertices,
+  inscribed in the unit circles of $k$ mutually orthogonal $2$-planes, and
+  \[
+    v_{d}(n) = \frac{1}{d!} \prod_{i=1}^{k} m_{i} \sin\frac{2\pi}{m_{i}}.
+  \]
+\end{conjecture}
+
+\begin{remark}
+  For $d = 4$ the conjecture holds for $n = 6$, with two triangles, by
+  \cite[Theorem~2]{horvath-langi-2016}, and for $7 \leq n \leq 10$ by
+  Corollaries~\ref{cor:seven} and~\ref{cor:eight} and Theorems~\ref{thm:nine}
+  and~\ref{thm:ten}. For
+  $n = 3k = d + k$ every polygon is a triangle, a regular $2$-simplex; for
+  $d = 6$ and $n = 9$ this agrees with Theorem~\ref{thm:hl}, which leaves
+  only the cyclic polytopes open. Since $\log(m \sin\frac{2\pi}{m})$ is
+  concave in $m \in \{3, 4, 5\}$, the balanced choice of the $m_{i}$
+  maximises the product among polygons with $n$ vertices in total. The
+  polytope is the direct sum of the $k$ polygons, and its boundary complex is
+  the join of $k$ cycles.
+\end{remark}
+
+The proofs for $n = 7$ to $10$ need, for every type other than that of the
+optimum, one convexity certificate of the simple form of
+Definition~\ref{def:convexity-certificate}: monomials of degree at most $2$
+and constant multipliers of the facet polynomials.
+
+\begin{conjecture}
+  \label{conj:certificates}
+  Let $n \geq 7$. For every coherently oriented $\mathcal{C} = (n,
+  \mathcal{F})$ whose facets are those of a simplicial $4$-polytope that is
+  not combinatorially equivalent to any $P \in \mathcal{P}_{4}(n)$ with
+  $\vol_{4}(P) = v_{4}(n)$, there is a convexity certificate for
+  $\mathcal{C}$ and some $\beta < 24\, v_{4}(n)$.
+\end{conjecture}
+
+\begin{remark}
+  Together with a sharp bound on the type of the optimum, as
+  Corollary~\ref{cor:pair} gives for joins of two cycles,
+  Conjecture~\ref{conj:certificates} reduces the computation of $v_{4}(n)$
+  to a finite search, as in Section~\ref{sec:computation}. For $n \leq 10$
+  it holds, with the $\beta$ of Table~\ref{tab:cases}. With sums of squares
+  of polynomials in place of the constants $\lambda_{F,j}$, and blocks
+  $v_{b}$ of unbounded degree, Putinar's Positivstellensatz
+  \cite{putinar-1993} gives a certificate for every $\beta$ above the
+  maximum of $D$ on the compact set $K_{\mathcal{C}}$ of
+  Remark~\ref{rem:what-it-bounds}. That maximum may exceed $24$ times the
+  largest volume of a polytope of type $\mathcal{C}$, so even this weaker
+  form does not follow from the volume bound alone.
+\end{remark}

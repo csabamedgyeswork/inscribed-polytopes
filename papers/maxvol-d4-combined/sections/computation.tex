@@ -58,8 +58,7 @@ For each $n$ the computation has five steps.
     polytope, a consistency check that the proofs do not need.
   \item \emph{Run.} For each other type a certificate for $\beta$ is
     searched for (Section~\ref{sec:search}) and checked exactly. A ledger
-    records, for each type, the route that succeeded and the margin of the
-    floating-point solution.
+    records, for each type, the route that succeeded.
   \item \emph{Archive.} Every certificate is rebuilt and written to a file
     in exact form with its SHA-256 (Section~\ref{sec:storage}).
   \item \emph{Check.} Every archived certificate is decoded and checked as
@@ -86,8 +85,8 @@ A floating-point certificate is found by the semidefinite program
   coefficientwise}, \quad Q_{b} - tI \succeq 0, \quad t \leq 1, \quad
   \lambda_{F,j} \geq 0,
 \]
-solved by SCS \cite{odonoghue-2016}, single-threaded from a cold start. The
-optimal $t$ is the \emph{margin}. Four routes are tried in turn, and the first
+solved by SCS \cite{odonoghue-2016}, single-threaded from a cold start. Four
+routes are tried in turn, and the first
 whose rounded certificate passes the exact checks is kept:
 \begin{itemize}
   \item \texttt{sym} and \texttt{sym-fine}: every $\lambda_{F,j} = 0$, and
@@ -114,7 +113,8 @@ monomials in the same block, since the residual is invariant under the sign
 changes above, and adding its coefficient to the entries $(u, v)$ and
 $(v, u)$ of that block makes the identity exact (compare
 \cite{peyrl-parrilo-2008}). The changes are of order $10^{-9}$, far below the
-margins, so the matrices stay positive definite; the exact check confirms it.
+optimal $t$, so the matrices stay positive definite; the exact check confirms
+it.
 
 \subsection{Storage and results}
 \label{sec:storage}
@@ -131,28 +131,26 @@ SHA-256 and size, one folder per $n$, and are deposited at
 Table~\ref{tab:computation} summarises the computation. For $n \leq 9$ every
 type other than that of the optimum is eliminated by \texttt{sym}. For
 $n = 10$, \texttt{sym} eliminates all but one, and only the cyclic polytope
-$C_{4}(10)$ needs \texttt{convex} (Remark~\ref{rem:cyclicten}). The smallest
-margins are comparable for all $n$, although the gap of
-Table~\ref{tab:cases} shrinks a hundredfold from $n = 7$ to $n = 10$.
+$C_{4}(10)$ needs \texttt{convex} (Remark~\ref{rem:cyclicten}).
 
 \begin{table}[ht]
   \centering
   \caption{The computation on a $12$-core laptop with $12$ workers: the
     number of types, the routes that eliminated the other types, the
-    smallest margin, the largest Gram block without and with the symmetry
-    reduction, the size of the archive, and the wall-clock times of the
-    search, of rebuilding the archive, and of the exact check.}
+    largest Gram block without and with the symmetry reduction, the size of
+    the archive, and the wall-clock times of the search, of rebuilding the
+    archive, and of the exact check.}
   \label{tab:computation}
   \setlength{\tabcolsep}{4.5pt}
-  \begin{tabular}{rrlcclrrr}
+  \begin{tabular}{rrlclrrr}
     \toprule
-    $n$ & types & routes & margin & block & archive & search & rebuild & check \\
+    $n$ & types & routes & block & archive & search & rebuild & check \\
     \midrule
-     7 &      5 & \texttt{sym} 4    & $0.0054$ & $113 \to 29$ & 56\,KB  & 1\,s  & 1\,s  & 1\,s \\
-     8 &     37 & \texttt{sym} 36   & $0.0268$ & $145 \to 37$ & 744\,KB & 2\,s  & 2\,s  & 1\,s \\
-     9 &   1142 & \texttt{sym} 1141 & $0.0092$ & $181 \to 46$ & 42\,MB  & 40\,s & 65\,s & 44\,s \\
+     7 &      5 & \texttt{sym} 4    & $113 \to 29$ & 56\,KB  & 1\,s  & 1\,s  & 1\,s \\
+     8 &     37 & \texttt{sym} 36   & $145 \to 37$ & 744\,KB & 2\,s  & 2\,s  & 1\,s \\
+     9 &   1142 & \texttt{sym} 1141 & $181 \to 46$ & 42\,MB  & 40\,s & 65\,s & 44\,s \\
     10 & 162004 & \texttt{sym} 162002, \texttt{convex} 1
-       & $0.0060$ & $221 \to 56$ & 8.8\,GB & 3.3\,h & 4.9\,h & 2.9\,h \\
+       & $221 \to 56$ & 8.8\,GB & 3.3\,h & 4.9\,h & 2.9\,h \\
     \bottomrule
   \end{tabular}
 \end{table}
