@@ -124,7 +124,8 @@ from the bibliography.
     \artpath{src/inscribed/elimination/maximisers.py}}
   \artifact{catalogue}{results/certificates}{the exact oriented facets of
     Firsching's polytopes, in \nolinkurl{d4-nNN/types} with
-    \nolinkurl{d4-nNN/audit.json} for $NN = 07, \ldots, 10$, built by
+    \nolinkurl{d4-nNN/audit.json} and the ledgers in
+    \nolinkurl{d4-nNN/ledger} for $NN = 07, \ldots, 10$, built by
     \artpath{src/inscribed/elimination/catalogue.py}}
   \artifact{pipeline}{scripts/eliminate\_convex.py}{the steps of
     Section~\ref{sec:pipeline}, with the search in
@@ -137,22 +138,12 @@ from the bibliography.
     Section~\ref{sec:verification}, with
     \artpath{src/inscribed/certify/verify.py} and
     \artpath{src/inscribed/combinatorics/complex.py} checking coherence}
-  \artifact{testseven}{tests/papers/maxvol\_d4/test\_preliminaries.py}{tests
-    of the facets of $C_{4}(7)$, of its label in Firsching's data, and of the
-    volume $\sqrt{3}/4$ of Remark~\ref{rem:dim4}}
-  \artifact{testeight}{tests/papers/maxvol\_d4/test\_eight.py}{tests backing
-    Lemma~\ref{lem:dataeight}, Definition~\ref{def:cross} and
-    Section~\ref{sec:eight}, including the exact facet and equivalence checks}
-  \artifact{testnine}{tests/papers/maxvol\_d4\_n9/test\_nine.py}{tests of the
-    claims about Firsching's data with nine vertices; the checks over all
-    $1142$ types run with \texttt{poetry run pytest -m slow}}
-  \artifact{testten}{tests/papers/maxvol\_d4\_n10/test\_ten.py}{tests of the
-    claims about Firsching's data and the certificates; the checks over all
-    $162004$ types run with \texttt{poetry run pytest -m slow}}
   \artifact{testcombined}{tests/papers/maxvol\_d4\_combined/test\_combined.py}{tests
-    of this paper against the committed results for all four $n$: the
-    printed cycles, the type $C_{4}(7)$, the values of $V^{*}$ and $\beta$,
-    and Tables~\ref{tab:cases} and~\ref{tab:computation}}
+    of this paper for all four $n$: the lemmas on Firsching's data from his
+    rational vertices, including the exact facet and equivalence checks, the
+    printed cycles, the types $C_{4}(7)$ and $C_{4}(10)$, the values of $V^{*}$
+    and $\beta$, and Tables~\ref{tab:cases} and~\ref{tab:computation}; the
+    checks over all $162004$ types run with \texttt{poetry run pytest -m slow}}
 \end{artifactlist}
 }
 
