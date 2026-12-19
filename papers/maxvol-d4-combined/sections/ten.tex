@@ -31,14 +31,12 @@ them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
   We check in exact arithmetic, as for seven vertices in
   Lemma~\ref{lem:dataseven}, that these $162004$ polytopes are
   simplicial and pairwise not combinatorially equivalent \artref{catalogue},
-  \artref{testten}. By
+  \artref{testcombined}. By
   Theorem~\ref{thm:countten} they represent every type. The facets of
-  \texttt{firsching-10-11} are exactly the sets
-  $\{a_{i}, a_{i+1}, b_{j}, b_{j+1}\}$, indices modulo $5$, for the
-  $5$-cycles $(a_{0}, \ldots, a_{4}) = (0, 2, 7, 5, 6)$ and
-  $(b_{0}, \ldots, b_{4}) = (1, 4, 3, 8, 9)$ of its zero-based vertex labels
-  \artref{testten}. These are the facets of $\mathcal{J}_{5,5}$, and by
-  Lemma~\ref{lem:freesum} so are those of the polytope there, so the two are
+  \texttt{firsching-10-11} are exactly those of $\mathcal{J}_{5,5}$ for the
+  $5$-cycles $(0, 2, 7, 5, 6)$ and $(1, 4, 3, 8, 9)$ of its zero-based vertex
+  labels \artref{testcombined}. By Lemma~\ref{lem:freesum}, the facets of the
+  polytope there are those of $\mathcal{J}_{5,5}$ too, so the two are
   combinatorially equivalent.
 \end{proof}
 
@@ -80,8 +78,10 @@ them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
   this order, at the consecutive vertices of two regular pentagons inscribed
   in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the origin. The convex
   hull is the pair of pentagons, so this point does not realise $C_{4}(10)$,
-  and an exact computation gives $|D| = 24 V^{*} > \beta$ there; by
-  Remark~\ref{rem:what-it-bounds}, this excludes such a certificate.
+  and an exact computation gives $|D| = 24 V^{*} > \beta$ there
+  \artref{testcombined}. A certificate with every $\lambda_{F,j} = 0$,
+  evaluated at this point and at its mirror image, would give
+  $|D| \leq \beta$ there, so no such certificate exists.
 \end{remark}
 
 \begin{theorem}

@@ -2,9 +2,10 @@
 \label{sec:computation}
 
 This section explains how the certificates were found, stored and checked,
-for each $n \in \{7, 8, 9, 10\}$. None of it is part of the proofs, which use
-only the exact checks of Section~\ref{sec:verification}; it is here so that
-the computation can be repeated and reviewed. One script runs every step, with
+for each $n \in \{7, 8, 9, 10\}$. The proofs use only exact computations:
+the facet and equivalence checks of the lemmas on Firsching's data, and the
+checks of Section~\ref{sec:verification}. The rest is here so that the
+computation can be repeated and reviewed. One script runs every step, with
 the same code and the same search for every $n$ \artref{pipeline}; only the
 data of Table~\ref{tab:cases} change from case to case \artref{cases}.
 
@@ -53,8 +54,7 @@ For each $n$ the computation has five steps.
     $\tan(\pi j/l + 0.05)$ for $0 \leq j < l$. They lie exactly on
     $\mathbb{S}^{3}$ and near the vertices of the regular $m$-gon and
     $l$-gon. Its exact hull has the type of Table~\ref{tab:cases}, and its
-    exact volume, which agrees with $V^{*}$ to about $10^{-9}$, exceeds
-    $\beta/4!$. So in each case the bound is below the volume of an actual
+    exact volume exceeds $\beta/4!$. So in each case the bound is below the volume of an actual
     polytope, a consistency check that the proofs do not need.
   \item \emph{Run.} For each other type a certificate for $\beta$ is
     searched for (Section~\ref{sec:search}) and checked exactly. A ledger
@@ -76,7 +76,7 @@ them for $n = 10$, and each $h_{i}$ is a combination of the monomials of
 degree at most $2$ that are even in every coordinate direction $a$. Changing
 the sign of two coordinate directions leaves $D$ and every $|x_{i}|^{2}$
 unchanged, so the monomials split into $8$ blocks by the parities of their
-degrees in the directions $a$, with a monomial identified with its
+degrees in the directions $a$, with a parity pattern identified with its
 complement, and the Gram matrix may be taken block diagonal.
 
 A floating-point certificate is found by the semidefinite program
@@ -96,8 +96,8 @@ whose rounded certificate passes the exact checks is kept:
   \item \texttt{convex}: all $\lambda_{F,j}$, without the reduction.
 \end{itemize}
 The reduction uses the group $G$ of signed permutation matrices of
-determinant $1$, of order $192$, acting on all vertices alike. It leaves $D$,
-the sphere equations and the blocks invariant, so averaging over $G$ gives an
+determinant $1$, of order $192$, acting on all vertices alike. It leaves $D$
+and the sphere equations invariant and permutes the blocks, so averaging over $G$ gives an
 optimal solution with $G$-invariant Gram matrices
 \cite{gatermann-parrilo-2004}. These are block diagonal on the joint
 eigenspaces of commuting involutions in $G$, which shrinks the largest block
@@ -110,8 +110,9 @@ $\lambda_{F,j}$ are set to $0$. The identity
 \eqref{eq:convexity-certificate} then fails only by a small residual
 polynomial. Each monomial $m$ of the residual is a product $uv$ of two basis
 monomials in the same block, since the residual is invariant under the sign
-changes above, and adding its coefficient to the entries $(u, v)$ and
-$(v, u)$ of that block makes the identity exact (compare
+changes above, and adding half its coefficient to each of the entries
+$(u, v)$ and $(v, u)$ of that block, all of it if $u = v$, makes the identity
+exact (compare
 \cite{peyrl-parrilo-2008}). The changes are of order $10^{-9}$, far below the
 optimal $t$, so the matrices stay positive definite; the exact check confirms
 it.
