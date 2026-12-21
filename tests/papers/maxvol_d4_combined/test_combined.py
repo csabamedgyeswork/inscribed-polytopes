@@ -3,15 +3,19 @@ n = 7, 8, 9 and 10: the cycles printed in the lemmas on Firsching's data, the ty
 displays of V* and the values of beta, Tables 1 and 2, the remark on C4(10), and that every
 artifact the paper cites exists. The lemma on Firsching's data is checked in full from his
 rational vertices for every n; for n = 10 this is marked slow (poetry run pytest -m slow,
-several minutes in INSCRIBED_WORKERS processes, default 5).
+several minutes in INSCRIBED_WORKERS processes, default 5). Rebuilding certificates needs a
+semidefinite solve per type: the slow run rebuilds INSCRIBED_SAMPLE of the n = 10 ones
+(default 20), and all of them only if INSCRIBED_FULL_VERIFY is set, which takes hours.
 """
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
 import os
+import random
 import re
 import unittest
 from collections import Counter
@@ -24,17 +28,19 @@ from pathlib import Path
 
 import pytest
 from tests.artifact_checks import ArtifactChecks
-from tests.papers.maxvol_d4_n9.test_nine import join_facets
 
-from inscribed.elimination import CASES, Ledger, TypeCatalogue, winners
+from inscribed.certify import ConvexityCertificate, ConvexityVerifier
+from inscribed.elimination import CASES, ConvexCampaign, Ledger, TypeCatalogue, winners
 from inscribed.combinatorics import OrientedComplex
 from inscribed.elimination.catalogue import ExactHull, canonical_form, rational_points
+from inscribed.elimination.convex import below_two_pentagons
 from inscribed.enumeration import FirschingSource
 from inscribed.store import certificate_dir
 
 ROOT = Path(__file__).resolve().parents[3]
 PAPER = ROOT / "papers" / "maxvol-d4-combined"
 WORKERS = int(os.environ.get("INSCRIBED_WORKERS", "5"))
+SAMPLE = int(os.environ.get("INSCRIBED_SAMPLE", "20"))
 
 
 @dataclass(frozen=True)
@@ -72,6 +78,13 @@ def text(name: str = "*") -> str:
 
 def catalogue(n: int) -> TypeCatalogue:
     return TypeCatalogue(certificate_dir(4, n) / "types", f"firsching-{n}", 4, n)
+
+
+def join_facets(cycle_a: list[int], cycle_b: list[int]) -> set[frozenset[int]]:
+    """The facets of the join of two cycles."""
+    m, k = len(cycle_a), len(cycle_b)
+    return {frozenset({cycle_a[i], cycle_a[(i + 1) % m], cycle_b[j], cycle_b[(j + 1) % k]})
+            for i in range(m) for j in range(k)}
 
 
 def vstar(case: Case) -> float:
@@ -153,6 +166,39 @@ class TestCases(unittest.TestCase):
             with self.subTest(n=case.n):
                 self.assertEqual(sp.simplify(exact - closed[case.n]), 0)
                 self.assertTrue(sp.simplify(exact - case.bound) > 0)
+
+    def test_hashes_agree(self):
+        for case in ALL:
+            with self.subTest(n=case.n):
+                root = certificate_dir(4, case.n)
+                sha = catalogue(case.n).sha256()
+                manifest = json.loads((root / "manifest.json").read_text())
+                self.assertEqual(json.loads((root / "audit.json").read_text())
+                                 ["catalogue_sha256"], sha)
+                self.assertEqual(manifest["catalogue_sha256"], sha)
+                self.assertEqual(manifest["data_sha256"], CASES[case.n].data_sha256)
+                self.assertEqual(Fraction(manifest["bound"]), case.bound)
+
+    def test_canonical_form_is_invariant(self):
+        """The direction the proof needs: relabelled types keep their canonical form, so
+        distinct forms mean distinct types."""
+        rng = random.Random(0)
+        cat = catalogue(10)
+        for label in rng.sample(cat.labels(), 200):
+            facets = cat.facets(label)
+            relabel = list(range(10))
+            rng.shuffle(relabel)
+            moved = [tuple(relabel[v] for v in f) for f in facets]
+            with self.subTest(label=label):
+                self.assertEqual(canonical_form(moved, 10), canonical_form(facets, 10))
+
+    def test_ten_is_below_the_pair(self):
+        """'beta < 25/16 (10 + 2 sqrt 5)', decided exactly: with t = 16 beta / 25 - 10,
+        if and only if t < 0 or t^2 < 20."""
+        t = Fraction(16, 25) * factorial(4) * TEN.bound - 10
+        self.assertTrue(t < 0 or t * t < 20)
+        self.assertTrue(below_two_pentagons(TEN.bound))
+        self.assertFalse(below_two_pentagons(Fraction(943, 1000)))
 
     def test_no_sharpness_claims(self):
         paper = text()
@@ -303,11 +349,25 @@ class TestCyclicTen(unittest.TestCase):
         self.assertEqual(sp.simplify(sp.Abs(D) - pair), 0)
         self.assertGreater(pair, factorial(4) * TEN.bound)
 
+    def test_stored_certificate_verifies(self):
+        """The one certificate with facet multipliers is stored and passes every exact check
+        without a semidefinite solve."""
+        cat = catalogue(10)
+        root = certificate_dir(4, 10)
+        raw = gzip.decompress((root / f"{self.CYCLIC}.convexity.json.gz").read_bytes())
+        cc = ConvexityCertificate.from_json(json.loads(raw))
+        self.assertEqual(cc.label, self.CYCLIC)
+        self.assertEqual(cc.bound, TEN.bound)
+        self.assertEqual(tuple(cc.certificate.facets), cat.facets(self.CYCLIC))
+        self.assertTrue(cc.multipliers)
+        self.assertEqual(cc.digest(), Ledger(root / "ledger", cat).entries()[self.CYCLIC].sha256)
+        verifier = ConvexityVerifier(resolvers=(cat.resolver,), threshold=below_two_pentagons)
+        report = verifier.check(cc)
+        self.assertTrue(report.ok, report.failures())
+
 
 class TestTables(unittest.TestCase):
-    """Tables 1 and 2 of the computation section, against the case table and the ledgers. The
-    routes of Table 2 for n = 10 come from a later run than the committed ledger, which
-    records the original route bare, so only its counts are checked."""
+    """Tables 1 and 2 of the computation section, against the case table and the ledgers."""
 
     def test_cases_table(self):
         rows = row("tab:cases")
@@ -334,9 +394,36 @@ class TestTables(unittest.TestCase):
                 self.assertEqual(int(types), case.types)
                 self.assertEqual(len(proved), case.types - 1)
                 self.assertNotIn(case.winner, {e.label for e in proved})
-                if case.n == 10:
-                    continue
                 self.assertEqual(re.sub(r"\s+", " ", route_cell), printed)
+
+
+@pytest.mark.slow
+class TestCertificates(unittest.TestCase):
+    """The n = 10 certificates rebuilt from the catalogue and the recorded route pass every
+    exact check, including coherence and the facets of the type."""
+
+    @staticmethod
+    def campaign() -> ConvexCampaign:
+        cat = catalogue(10)
+        return ConvexCampaign(cat, Ledger(certificate_dir(4, 10) / "ledger", cat), TEN.bound,
+                              CASES[10].maximisers, workers=WORKERS, log=lambda _: None)
+
+    def test_sample_rebuilds_and_verifies(self):
+        c = self.campaign()
+        entries = c.ledger.entries()
+        proved = sorted(label for label in c.catalogue.labels()
+                        if label != TEN.winner and c.done(entries.get(label), label))
+        sample = random.Random(1).sample(proved, min(SAMPLE, len(proved)))
+        result = c.verify(sample)
+        self.assertEqual(result["failed"], [])
+        self.assertEqual(result["missing"], [])
+        self.assertEqual(len(result["match"]) + len(result["differ"]), len(sample))
+
+    @unittest.skipUnless(os.environ.get("INSCRIBED_FULL_VERIFY"),
+                         "set INSCRIBED_FULL_VERIFY=1 to rebuild every certificate (hours)")
+    def test_every_rival_rebuilds_and_verifies(self):
+        audit = json.loads((certificate_dir(4, 10) / "audit.json").read_text())
+        self.assertTrue(self.campaign().complete(audit))
 
 
 class TestArtifactReferences(ArtifactChecks, unittest.TestCase):

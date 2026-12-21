@@ -1,7 +1,4 @@
-"""First-order optimality conditions (Property Z).
-
-See papers/sweep/sections/preliminaries.tex.
-"""
+"""First-order optimality conditions (Property Z)."""
 
 from __future__ import annotations
 

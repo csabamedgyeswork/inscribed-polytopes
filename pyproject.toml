@@ -49,13 +49,6 @@ no_implicit_optional = true
 [[tool.mypy.overrides]]
 module = ["scipy.*", "scs"]
 ignore_missing_imports = true
-
-# The base declares **params; each family narrows to its own named parameters,
-# which is the intended call interface.
-[[tool.mypy.overrides]]
-module = "inscribed.catalog.families"
-disable_error_code = ["override"]
-
 [tool.poetry.group.dev.dependencies]
 flake8 = "^7.3.0"
 mypy = "^2.3.1"

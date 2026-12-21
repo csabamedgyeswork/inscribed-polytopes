@@ -16,12 +16,12 @@ from inscribed.certify import CertificateVerifier, ExactCertificate
 from inscribed.certify.convexity import congruence_positive_definite, positive_definite
 from inscribed.certify.integer import exact_matmul, integer_identity
 from inscribed.certify.verify import bareiss_positive_definite
-from inscribed.store import certificate_dir
+from tests import FIXTURES
 
 
 def stored(n: int) -> list[ExactCertificate]:
     return [ExactCertificate.from_json(json.loads(gzip.decompress(p.read_bytes())))
-            for p in sorted(certificate_dir(4, n).glob("*.certificate.json.gz"))[:4]]
+            for p in sorted((FIXTURES / f"d4-n{n:02d}").glob("*.certificate.json.gz"))[:4]]
 
 
 class TestExactMatmul(unittest.TestCase):

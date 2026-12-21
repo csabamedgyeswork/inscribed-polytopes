@@ -1,7 +1,4 @@
-"""Certifying that a configuration is what it claims to be.
-
-See papers/sweep/sections/trap.tex for why this is not optional.
-"""
+"""Certifying that a configuration is what it claims to be."""
 
 from __future__ import annotations
 

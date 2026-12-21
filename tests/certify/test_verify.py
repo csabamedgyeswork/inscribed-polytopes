@@ -14,11 +14,11 @@ from inscribed.certify import (
     bareiss_positive_definite,
 )
 from inscribed.sos import enumerated_types
-from inscribed.store import certificate_dir
+from tests import FIXTURES
 
 
 def stored(label: str = "firsching-7-1") -> ExactCertificate:
-    path = certificate_dir(4, 7) / f"{label}.certificate.json.gz"
+    path = FIXTURES / "d4-n07" / f"{label}.certificate.json.gz"
     return ExactCertificate.from_json(json.loads(gzip.decompress(path.read_bytes())))
 
 
