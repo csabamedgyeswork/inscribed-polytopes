@@ -1,7 +1,4 @@
-"""Signed volume of an oriented simplicial polytope.
-
-The functional D of papers/sweep/sections/preliminaries.tex.
-"""
+"""Signed volume of an oriented simplicial polytope."""
 
 from __future__ import annotations
 

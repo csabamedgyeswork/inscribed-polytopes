@@ -24,10 +24,10 @@ from inscribed.sos import (
     SymmetryReduction,
 )
 from inscribed.sos.convexity import route
-from inscribed.store import certificate_dir
+from tests import FIXTURES
 
 STORED = ExactCertificate.from_json(json.loads(gzip.decompress(
-    (certificate_dir(4, 7) / "cyclic-4-7.certificate.json.gz").read_bytes())))
+    (FIXTURES / "d4-n07" / "cyclic-4-7.certificate.json.gz").read_bytes())))
 CYCLIC = OrientedComplex(4, 7, tuple(tuple(f) for f in STORED.facets))
 BOUND = STORED.volume_bound
 

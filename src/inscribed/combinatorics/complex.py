@@ -1,7 +1,4 @@
-"""Oriented simplicial spheres in arbitrary dimension.
-
-See papers/sweep/sections/preliminaries.tex.
-"""
+"""Oriented simplicial spheres in arbitrary dimension."""
 
 from __future__ import annotations
 

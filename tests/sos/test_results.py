@@ -22,10 +22,10 @@ from inscribed.certify import (
 )
 from inscribed.enumeration import FirschingSource
 from inscribed.sos import enumerated_types
-from inscribed.store import certificate_dir
+from tests import FIXTURES
 
 VERIFIER = CertificateVerifier(resolvers=(cyclic_types, enumerated_types))
-DIRECTORY = certificate_dir(4, 7)
+DIRECTORY = FIXTURES / "d4-n07"
 BOUNDS = {
     "cyclic-4-7": Fraction(2, 5),
     "firsching-7-1": Fraction(41, 100),
