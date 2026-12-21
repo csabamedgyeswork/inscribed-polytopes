@@ -40,9 +40,9 @@ def catalogue_of(directory: Path, lines: list[str]) -> TypeCatalogue:
 @pytest.mark.slow
 class TestCommittedLedger(unittest.TestCase):
     """The faster rounding and checks rebuild a committed d = 4, n = 10 certificate of the
-    bare route with the SHA-256 in the ledger."""
+    sym route with the SHA-256 in the ledger."""
 
-    def test_bare_route_matches(self):
+    def test_sym_route_matches(self):
         from inscribed.elimination import convex
         from inscribed.store import certificate_dir
 
@@ -51,8 +51,8 @@ class TestCommittedLedger(unittest.TestCase):
         catalogue = convex._CONTEXT["catalogue"]
         label = "firsching-10-30511"
         entry = Ledger(root / "ledger", catalogue).entries()[label]
-        self.assertEqual(entry.route, "bare")
-        outcome = convex.certify(label, Fraction(entry.bound), ("bare",))
+        self.assertEqual(entry.route, "sym")
+        outcome = convex.certify(label, Fraction(entry.bound), ("sym",))
         self.assertEqual(outcome.entry.status, "proved")
         self.assertEqual(outcome.entry.sha256, entry.sha256)
 

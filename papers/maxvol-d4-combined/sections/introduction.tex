@@ -1,0 +1,86 @@
+\section{Introduction}
+\label{sec:intro}
+
+Which convex polytope with $n$ vertices, inscribed in the unit sphere
+$\mathbb{S}^{d-1}$ of $\mathbb{R}^{d}$, has the largest volume? In three
+dimensions the question goes back to Fejes T\'{o}th, whose volume inequality
+for polyhedra shows that the answer for $n = 4$, $6$ and $12$ is the regular
+tetrahedron, octahedron and icosahedron \cite[pp.~263--264]{fejes-toth-1964}. Berman
+and Hanes found a necessary condition for a maximiser and used it to settle
+every $n \leq 8$ \cite{berman-hanes-1970}; for $n = 8$ the maximiser is the
+polyhedron that Grace had numerically found \cite{grace-1963}.
+Wimmer reproved the case $n = 8$, showed that for $n = 9$ a maximiser has the
+combinatorial type of a triaugmented triangular prism, and solved the problem
+among the symmetric polyhedra of this type \cite{wimmer-1998}. Hoehner and
+Ledford removed the symmetry assumption and so completed the case $n = 9$
+\cite{hoehner-ledford-2026}. Building on further reductions of Wimmer,
+Hoehner determined the maximal volume for $n = 10$ and $n = 32$, and the
+combinatorial type of a maximiser for $n = 11$ \cite{hoehner-2026}. Otherwise
+only numerical results are known, by Mutoh \cite{mutoh-2003} and by Hardin, Sloane and Smith
+\cite{hardin-sloane-smith}.
+
+In higher dimensions, Horv\'{a}th and L\'{a}ngi extended the condition of
+Berman and Hanes to every dimension and deduced that maximisers are simplicial
+\cite[Lemma~1]{horvath-langi-2016}. For $n = d + 1$ the maximisers are the
+regular simplices \cite[Corollary~1]{horvath-langi-2016}, and for $n = d + 2$
+they are the convex hulls of two regular simplices of dimensions
+$\lfloor d/2\rfloor$ and $\lceil d/2\rceil$ in orthogonal subspaces
+\cite[Theorem~2]{horvath-langi-2016}. For $n = d + 3$ and odd $d$ they are
+the convex hulls of three regular simplices of dimensions $\lfloor d/3\rfloor$
+or $\lceil d/3\rceil$ in mutually orthogonal subspaces. For even $d$ the same
+conclusion holds if the polytope is not cyclic, and Horv\'{a}th and L\'{a}ngi
+asked whether a maximiser can be cyclic \cite[Theorem~3,
+Problem~2]{horvath-langi-2016}. They also proved that the regular
+cross-polytope has the largest volume among inscribed polytopes
+combinatorially equivalent to a cross-polytope
+\cite[Corollary~3]{horvath-langi-2016}.
+
+In dimension four these results settle $n = 5$ and $n = 6$. For $n = 7$ one
+question remains: if no maximiser is cyclic, then the maximiser is the convex
+hull of a regular triangle and two orthogonal diameters, that is, of a regular
+triangle and a square in orthogonal $2$-planes. For $n = 8$ the natural
+candidate is the regular cross-polytope, the convex hull of two squares in
+orthogonal $2$-planes, but it has been compared only with polytopes of its own
+combinatorial type. Thus for $n = 6$, $7$ and $8$ the known or expected
+maximiser is the convex hull of two regular polygons with $m$ and $l$
+vertices, inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the
+origin, with $(m, l) = (3, 3)$, $(3, 4)$ and $(4, 4)$. This pattern suggests a
+square and a regular pentagon for $n = 9$, and two regular pentagons for
+$n = 10$.
+
+Since maximisers are simplicial, it suffices to compare the combinatorial
+types of simplicial $4$-polytopes. With $7$ vertices there are $5$ types, by a
+formula of Perles \cite[Section~6.3]{grunbaum-2003}. Gr\"{u}nbaum and
+Sreedharan showed that there are $37$ with $8$ vertices
+\cite{grunbaum-sreedharan-1967}, Altshuler, Bokowski and Steinberg that there
+are $1142$ with $9$ vertices \cite{altshuler-bokowski-steinberg-1980}, and
+Firsching that there are $162004$ with $10$ vertices
+\cite[Theorem~5(i)]{firsching-2017}. Firsching also realised each of these
+types with rational coordinates \cite{firsching-2017}, and we use his
+realisations as representatives of the types.
+
+We prove that for $n = 7$, $8$, $9$ and $10$ these pairs of polygons are, up
+to orthogonal transformations, the only maximisers
+(Corollaries~\ref{cor:seven} and~\ref{cor:eight}, Theorems~\ref{thm:nine}
+and~\ref{thm:ten}). For $n = 7$ this shows that no maximiser is cyclic, which
+answers the question of Horv\'{a}th and L\'{a}ngi for $d = 4$
+(Corollary~\ref{cor:problem2}).
+
+The proof goes through the combinatorial types one by one. A type is
+excluded by an upper bound on its volume below the volume of the pair, given
+by a sum-of-squares certificate \cite{parrilo-2003}, a polynomial identity
+with rational coefficients that a computer checks in exact arithmetic. For
+$n = 7$ the results of Horv\'{a}th and L\'{a}ngi leave only the cyclic type to
+exclude in this way, and for $n = 8$ every type other than that of the
+cross-polytope. For $n = 9$ and $10$ we exclude every type other than that of
+the pair, and on the type of the pair we prove a sharp inequality by hand. A
+certificate cannot give this inequality, since its bound is rational and the
+volume of the pair is irrational. The signed volume of this type is a bilinear
+pairing of the area vectors of the two polygons, and we bound the area vector
+of a closed polygon with at most five vertices on the sphere using the real
+discrete Fourier basis, as Schoenberg did for plane polygons
+\cite{schoenberg-1950}. After the background in Section~\ref{sec:prelim},
+Sections~\ref{sec:lemmas} to~\ref{sec:pair} prove this inequality,
+Section~\ref{sec:convexity} introduces the certificates,
+Sections~\ref{sec:seven} to~\ref{sec:ten} treat seven to ten vertices, and
+Section~\ref{sec:computation} describes the computation.

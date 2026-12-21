@@ -1,0 +1,175 @@
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{booktabs}
+% sn-mathphys-num writes author-year \bibitem labels; natbib prints them as numbers.
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\interior}{int}
+
+%% Artifact references: a second reference group pointing into the repository
+%% rather than the literature, numbered [R1], [R2], ... so that it cannot be
+%% confused with the bibliography. Set \repobase and \repocommit once; every
+%% link and every citation follows.
+\newcommand{\repobase}{https://github.com/csabamedgyeswork/inscribed-polytopes}
+\newcommand{\repocommit}{maxvol-d4-journal-v1}
+\newcommand{\repohref}{\href{\repobase}{\texttt{\repobase}}}
+% \nolinkurl rather than \texttt so a long path may break after a slash.
+\newcommand{\artpath}[1]{\href{\repobase/tree/\repocommit/#1}{\nolinkurl{#1}}}
+
+\newcounter{artifact}
+\newenvironment{artifactlist}
+  {\sloppy % entries are mostly path, so prefer stretched spaces to overrun
+   \begin{list}{[R\arabic{artifact}]}
+     {\usecounter{artifact}%
+      \setlength{\labelwidth}{3.1em}\setlength{\leftmargin}{3.7em}%
+      \setlength{\labelsep}{0.6em}\setlength{\itemsep}{0.15ex}%
+      \setlength{\parsep}{0pt}}}
+  {\end{list}}
+\newcommand{\artifact}[3]{\item\label{art:#1}\artpath{#2}, #3}
+\newcommand{\artref}[1]{\hyperref[art:#1]{[R\ref*{art:#1}]}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{notation}{Notation}
+
+% A quoted statement kept under the name and number of its source.
+\newcommand{\citedname}{}
+\newtheorem*{citedstatement}{\citedname}
+\newenvironment{cited}[2]
+  {\renewcommand{\citedname}{#1}\begin{citedstatement}[#2]}
+  {\end{citedstatement}}
+
+\title[Inscribed $4$-polytopes of maximal volume with seven to ten vertices]
+      {Inscribed $4$-polytopes of maximal volume\\ with seven to ten vertices}
+\author{Csaba Medgyes}
+\address{Budapest, Hungary\newline
+  ORCID: \href{https://orcid.org/0000-0002-2401-2140}{0000-0002-2401-2140}}
+\email{csaba.medgyes.work@gmail.com}
+
+\subjclass[2020]{Primary 52B11; Secondary 52A38, 52A40, 52B05, 52B55, 90C23}
+\keywords{inscribed polytope, maximal volume, $4$-polytope, simplicial
+  polytope, combinatorial type, sum of squares}
+
+\begin{document}
+
+\begin{abstract}
+  We determine the largest volume of a $4$-polytope with $n$ vertices
+  inscribed in the unit sphere $\mathbb{S}^{3}$ for $n = 7$, $8$, $9$ and
+  $10$. In each case the maximum is attained only by the convex hull of a
+  regular $m$-gon and a regular $l$-gon inscribed in $\mathbb{S}^{3}$ in
+  orthogonal $2$-planes through the origin, with $(m, l) = (3, 4)$, $(4, 4)$,
+  $(4, 5)$ and $(5, 5)$, up to orthogonal transformations. For $n = 7$ this
+  shows that no polytope of maximal volume is cyclic, which answers a
+  question of Horv\'ath and L\'angi for $d = 4$. By another result of theirs,
+  a polytope of maximal volume is simplicial, so it suffices to bound the
+  volume of each combinatorial type of simplicial $4$-polytope with $n$
+  vertices. For the type of the optimum, whose boundary complex is the join
+  of two cycles, we obtain a sharp bound by writing the volume as a pairing
+  of the area vectors of the two cycles and bounding these by finite Fourier
+  analysis. Each remaining type, of which there are $162003$ for $n = 10$, is
+  excluded by a sum-of-squares certificate, verified in exact rational
+  arithmetic, which bounds the volume of every inscribed polytope of that
+  type below the optimum.
+\end{abstract}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/preliminaries}
+\input{sections/join}
+\input{sections/polygon}
+\input{sections/pair}
+\input{sections/convexity}
+\input{sections/seven}
+\input{sections/eight}
+\input{sections/nine}
+\input{sections/ten}
+\input{sections/computation}
+
+\section*{AI assistance}
+
+An AI assistant was used during this work, including for mathematical
+discussion, drafting and revising the text, and checking the cited statements
+against their sources. The proofs do not depend on the assistant: they rest on
+the cited results, on the arguments given here, and on the certificates, which
+the exact verifier checks.
+
+\section*{Code and data}
+\label{sec:artifacts}
+
+{\footnotesize
+Everything reported here is available at \repohref, in the version tagged
+\href{\repobase/tree/\repocommit}{\texttt{\repocommit}}, and the certificates
+are deposited at \cite{medgyes-certificates-2026}; the repository's
+\texttt{README.md} explains how to check them. The entries below are cited
+as [R$k$]; they are artifacts rather than literature and are numbered separately
+from the bibliography.
+
+\begin{artifactlist}
+  % Not in the repository: setup_data.py downloads it into data/.
+  \item\label{art:data}\nolinkurl{data/polytopalsimplicialspheresN_4.txt}
+    for $N = 7, \ldots, 10$, Firsching's realisations of the simplicial types
+    with $N$ vertices, fetched by \artpath{scripts/setup\_data.py}
+  \artifact{cases}{src/inscribed/elimination/cases.py}{the bound, the
+    SHA-256 of Firsching's list and the rational optimum for each $n$, with
+    \artpath{src/inscribed/elimination/maximisers.py}}
+  \artifact{catalogue}{results/certificates}{the exact oriented facets of
+    Firsching's polytopes, in \nolinkurl{d4-nNN/types} with
+    \nolinkurl{d4-nNN/audit.json} and the ledgers in
+    \nolinkurl{d4-nNN/ledger} for $NN = 07, \ldots, 10$, built by
+    \artpath{src/inscribed/elimination/catalogue.py}}
+  \artifact{pipeline}{scripts/eliminate\_convex.py}{the steps of
+    Section~\ref{sec:pipeline}, with the search in
+    \artpath{src/inscribed/sos/convexity.py}, the symmetry reduction in
+    \artpath{src/inscribed/sos/reduction.py} and the rounding in
+    \artpath{src/inscribed/sos/rounding.py}}
+  \artifact{archive}{src/inscribed/certify/archive.py}{the file format of
+    Section~\ref{sec:storage}}
+  \artifact{verifier}{src/inscribed/certify/convexity.py}{the exact verifier of
+    Section~\ref{sec:verification}, with
+    \artpath{src/inscribed/certify/verify.py} and
+    \artpath{src/inscribed/combinatorics/complex.py} checking coherence}
+  \artifact{testcombined}{tests/papers/maxvol\_d4\_combined/test\_combined.py}{tests
+    of this paper for all four $n$: the lemmas on Firsching's data from his
+    rational vertices, including the exact facet and equivalence checks, the
+    printed cycles, the types $C_{4}(7)$ and $C_{4}(10)$, the values of $V^{*}$
+    and $\beta$, and Tables~\ref{tab:cases} and~\ref{tab:computation}; the
+    checks over all $162004$ types run with \texttt{poetry run pytest -m slow}}
+\end{artifactlist}
+}
+
+\section*{Statements and Declarations}
+
+\textbf{Competing interests.} The author has no competing interests to declare.
+
+\textbf{Funding.} No funding was received for this work.
+
+\textbf{Data availability.} The certificates, the exact verifier and the code
+that generated them are deposited at \cite{medgyes-certificates-2026} and are
+available at \repohref; the section ``Code and data'' lists them.
+
+% Springer Nature Math and Physical Sciences style (template v3.1, December 2024),
+% used unmodified as its licence requires; the @settings entry sorts it by surname.
+\providecommand{\bibcommenthead}{}% written by the style, defined only in sn-jnl.cls
+\nocite{sn-settings}
+\bibliographystyle{sn-mathphys-num}
+\bibliography{references}
+
+\end{document}

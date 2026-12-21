@@ -94,8 +94,8 @@ class Maximiser:
     @classmethod
     def near(cls, name: str, points: Sequence[Sequence[float]],
              denominator: int = DENOMINATOR) -> Maximiser:
-        """The rational inscribed configuration nearest a numerical one, such as an optimum
-        found by scripts/optimize.py; no point may be the pole (0, ..., 0, 1)."""
+        """The rational inscribed configuration nearest a numerical one; no point may be the
+        pole (0, ..., 0, 1)."""
         return cls(name, tuple(sphere_point(p, denominator) for p in points))
 
     @classmethod
