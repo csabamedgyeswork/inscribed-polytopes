@@ -1,11 +1,15 @@
 {
  "catalogue_sha256": "f7bd3332d9d3746867ac62f90032a9b6545e6a1eb3c94d38bbcb2697c5e5aabf",
  "distinct_canonical_forms": 162004,
+ "maximisers": {
+  "join of a 5-cycle and a 5-cycle": [
+   "firsching-10-11"
+  ]
+ },
  "pairwise_distinct": true,
  "spheres": true,
  "types": 162004,
- "winner": "firsching-10-11",
- "winner_candidates": [
+ "winners": [
   "firsching-10-11"
  ]
 }
