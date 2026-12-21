@@ -1,12 +1,27 @@
 % Single source of truth for the literature this paper relies on.
 % Entries verified against publisher records; prefer the published version
 % over the preprint where both exist.
+%
+% Conventions (Discrete & Computational Geometry, Springer Nature
+% sn-mathphys-num style): journal names abbreviated by ISO 4 (ISSN LTWA); a DOI in
+% the doi field for every item that has one, never repeated as a URL; arXiv
+% identifiers only for unpublished preprints, entered as article entries
+% without a journal since only that type prints eprint (no at-signs in these
+% comments: BibTeX reads them as entries); web sources with url and urldate;
+% accents written as \"{u}; ranges with --.
+
+% Any options value without "unsort" or "alpha" sorts by author surname, as DCG
+% requires; "alpha" sorts by amsalpha-type labels instead.
+@settings{sn-settings,
+  key     = {sn-settings},
+  options = {nameyear},
+}
 
 @article{altshuler-bokowski-steinberg-1980,
   author  = {Altshuler, Amos and Bokowski, J\"{u}rgen and Steinberg, Leon},
   title   = {The classification of simplicial $3$-spheres with nine vertices
              into polytopes and nonpolytopes},
-  journal = {Discrete Mathematics},
+  journal = {Discrete Math.},
   volume  = {31},
   number  = {2},
   pages   = {115--124},
@@ -17,7 +32,7 @@
 @article{berman-hanes-1970,
   author  = {Berman, Joel D. and Hanes, Kit},
   title   = {Volumes of polyhedra inscribed in the unit sphere in {$E^3$}},
-  journal = {Mathematische Annalen},
+  journal = {Math. Ann.},
   volume  = {188},
   number  = {1},
   pages   = {78--84},
@@ -28,6 +43,9 @@
 @book{fejes-toth-1964,
   author    = {Fejes T\'{o}th, L\'{a}szl\'{o}},
   title     = {Regular Figures},
+  series    = {International Series of Monographs on Pure and Applied
+               Mathematics},
+  volume    = {48},
   publisher = {Pergamon Press},
   address   = {Oxford},
   year      = {1964},
@@ -37,9 +55,9 @@
   author  = {Firsching, Moritz},
   title   = {Realizability and inscribability for simplicial polytopes via
              nonlinear optimization},
-  journal = {Mathematical Programming},
+  journal = {Math. Program.},
   volume  = {166},
-  number  = {1-2},
+  number  = {1--2},
   pages   = {273--295},
   year    = {2017},
   doi     = {10.1007/s10107-017-1120-0},
@@ -48,7 +66,7 @@
 @article{grace-1963,
   author  = {Grace, Donald W.},
   title   = {Search for largest polyhedra},
-  journal = {Mathematics of Computation},
+  journal = {Math. Comput.},
   volume  = {17},
   number  = {82},
   pages   = {197--199},
@@ -57,10 +75,9 @@
 }
 
 @book{grunbaum-2003,
-  author    = {Gr{\"u}nbaum, Branko},
+  author    = {Gr\"{u}nbaum, Branko},
   title     = {Convex Polytopes},
   edition   = {Second},
-  note      = {Prepared by Volker Kaibel, Victor Klee and G\"{u}nter M. Ziegler},
   series    = {Graduate Texts in Mathematics},
   volume    = {221},
   publisher = {Springer},
@@ -70,9 +87,9 @@
 }
 
 @article{grunbaum-sreedharan-1967,
-  author  = {Gr{\"u}nbaum, Branko and Sreedharan, V. P.},
+  author  = {Gr\"{u}nbaum, Branko and Sreedharan, V. P.},
   title   = {An enumeration of simplicial $4$-polytopes with $8$ vertices},
-  journal = {J. Combinatorial Theory},
+  journal = {J. Comb. Theory},
   volume  = {2},
   number  = {4},
   pages   = {437--465},
@@ -81,12 +98,11 @@
 }
 
 @misc{hardin-sloane-smith,
-  author       = {Hardin, R. H. and Sloane, N. J. A. and Smith, W. D.},
-  title        = {Maximal volume spherical codes},
-  howpublished = {\url{https://neilsloane.com/maxvolumes/}},
-  url          = {https://neilsloane.com/maxvolumes/},
-  year         = {1994},
-  note         = {Accessed 12 December 2026},
+  author  = {Hardin, R. H. and Sloane, N. J. A. and Smith, W. D.},
+  title   = {Maximal volume spherical codes},
+  url     = {https://neilsloane.com/maxvolumes/},
+  year    = {1994},
+  urldate = {12 December 2026},
 }
 
 @incollection{henk-richter-gebert-ziegler-2017,
@@ -104,25 +120,25 @@
   doi       = {10.1201/9781315119601},
 }
 
-@misc{hoehner-2026,
-  author = {Hoehner, Steven},
-  title  = {On maximum volume polytopes inscribed in the sphere},
-  year   = {2026},
-  howpublished = {arXiv:2611.10777v1 [math.CO]},
-  eprint = {2611.10777},
+@article{hoehner-2026,
+  author        = {Hoehner, Steven},
+  title         = {On maximum volume polytopes inscribed in the sphere},
+  year          = {2026},
+  eprint        = {2611.10777v1},
   archivePrefix = {arXiv},
   primaryClass  = {math.CO},
+  doi           = {10.48550/arXiv.2611.10777},
 }
 
-@misc{hoehner-ledford-2026,
-  author = {Hoehner, Steven and Ledford, Jeff},
-  title  = {The maximum volume polytope with nine vertices inscribed in the
-            sphere},
-  year   = {2026},
-  howpublished = {arXiv:2608.04392v2 [math.MG]},
-  eprint = {2608.04392},
+@article{hoehner-ledford-2026,
+  author        = {Hoehner, Steven and Ledford, Jeff},
+  title         = {The maximum volume polytope with nine vertices inscribed in
+                   the sphere},
+  year          = {2026},
+  eprint        = {2608.04392v2},
   archivePrefix = {arXiv},
   primaryClass  = {math.MG},
+  doi           = {10.48550/arXiv.2608.04392},
 }
 
 @book{horn-johnson-2013,
@@ -138,14 +154,12 @@
 @article{horvath-langi-2016,
   author  = {Horv\'{a}th, \'{A}kos G. and L\'{a}ngi, Zsolt},
   title   = {Maximum volume polytopes inscribed in the unit sphere},
-  journal = {Monatshefte f\"{u}r Mathematik},
+  journal = {Monatsh. Math.},
   volume  = {181},
   number  = {2},
   pages   = {341--354},
   year    = {2016},
   doi     = {10.1007/s00605-016-0949-2},
-  eprint  = {1402.6496},
-  archivePrefix = {arXiv},
 }
 
 @book{kazarinoff-1961,
@@ -164,6 +178,7 @@
             der {E}inheitskugel},
   school = {Universit\"{a}t Salzburg},
   year   = {1998},
+  url    = {http://lienhard-wimmer.com/source/stud/diss.html},
 }
 
 @incollection{mutoh-2003,
@@ -184,7 +199,7 @@
 @article{schoenberg-1950,
   author  = {Schoenberg, I. J.},
   title   = {The finite {F}ourier series and elementary geometry},
-  journal = {The American Mathematical Monthly},
+  journal = {Am. Math. Mon.},
   volume  = {57},
   number  = {6},
   pages   = {390--404},
@@ -216,7 +231,7 @@
 @article{parrilo-2003,
   author  = {Parrilo, Pablo A.},
   title   = {Semidefinite programming relaxations for semialgebraic problems},
-  journal = {Mathematical Programming, Series B},
+  journal = {Math. Program.},
   volume  = {96},
   number  = {2},
   pages   = {293--320},
@@ -228,7 +243,7 @@
   author  = {Bareiss, Erwin H.},
   title   = {Sylvester's identity and multistep integer-preserving {G}aussian
              elimination},
-  journal = {Mathematics of Computation},
+  journal = {Math. Comput.},
   volume  = {22},
   number  = {103},
   pages   = {565--578},
@@ -240,7 +255,7 @@
   author  = {O'Donoghue, Brendan and Chu, Eric and Parikh, Neal and Boyd, Stephen},
   title   = {Conic optimization via operator splitting and homogeneous
              self-dual embedding},
-  journal = {Journal of Optimization Theory and Applications},
+  journal = {J. Optim. Theory Appl.},
   volume  = {169},
   number  = {3},
   pages   = {1042--1068},
@@ -251,7 +266,7 @@
 @article{gatermann-parrilo-2004,
   author  = {Gatermann, Karin and Parrilo, Pablo A.},
   title   = {Symmetry groups, semidefinite programs, and sums of squares},
-  journal = {Journal of Pure and Applied Algebra},
+  journal = {J. Pure Appl. Algebra},
   volume  = {192},
   number  = {1--3},
   pages   = {95--128},
@@ -262,7 +277,7 @@
 @article{peyrl-parrilo-2008,
   author  = {Peyrl, Helfried and Parrilo, Pablo A.},
   title   = {Computing sum of squares decompositions with rational coefficients},
-  journal = {Theoretical Computer Science},
+  journal = {Theor. Comput. Sci.},
   volume  = {409},
   number  = {2},
   pages   = {269--281},
@@ -271,13 +286,13 @@
 }
 
 @misc{medgyes-certificates-2026,
-  author       = {Medgyes, Csaba},
-  title        = {Exact certificates for the maximum-volume $4$-polytopes with
-                  $7$, $8$, $9$ and $10$ vertices inscribed in the sphere},
-  howpublished = {Zenodo, version 1.0,
-                  \url{https://doi.org/10.5281/zenodo.24926435}},
-  year         = {2026},
-  doi          = {10.5281/zenodo.24926435},
+  author    = {Medgyes, Csaba},
+  title     = {Exact certificates for the maximum-volume $4$-polytopes with
+               $7$, $8$, $9$ and $10$ vertices inscribed in the sphere},
+  version   = {1.0},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24926435},
 }
 
 @incollection{gale-1963,

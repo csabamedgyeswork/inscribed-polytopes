@@ -6,6 +6,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[letterpaper,margin=0.75in]{geometry}
 \usepackage{booktabs}
+% sn-mathphys-num writes author-year \bibitem labels; natbib prints them as numbers.
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
 \DeclareMathOperator{\vol}{vol}
@@ -57,7 +59,13 @@
 \title[Inscribed $4$-polytopes of maximal volume with seven to ten vertices]
       {Inscribed $4$-polytopes of maximal volume\\ with seven to ten vertices}
 \author{Csaba Medgyes}
+\address{Budapest, Hungary\newline
+  ORCID: \href{https://orcid.org/0000-0002-2401-2140}{0000-0002-2401-2140}}
 \email{csaba.medgyes.work@gmail.com}
+
+\subjclass[2020]{Primary 52B11; Secondary 52A38, 52A40, 52B05, 52B55, 90C23}
+\keywords{inscribed polytope, maximal volume, $4$-polytope, simplicial
+  polytope, combinatorial type, sum of squares}
 
 \begin{document}
 
@@ -147,7 +155,21 @@ from the bibliography.
 \end{artifactlist}
 }
 
-\bibliographystyle{amsplain}
+\section*{Statements and Declarations}
+
+\textbf{Competing interests.} The author has no competing interests to declare.
+
+\textbf{Funding.} No funding was received for this work.
+
+\textbf{Data availability.} The certificates, the exact verifier and the code
+that generated them are deposited at \cite{medgyes-certificates-2026} and are
+available at \repohref; the section ``Code and data'' lists them.
+
+% Springer Nature Math and Physical Sciences style (template v3.1, December 2024),
+% used unmodified as its licence requires; the @settings entry sorts it by surname.
+\providecommand{\bibcommenthead}{}% written by the style, defined only in sn-jnl.cls
+\nocite{sn-settings}
+\bibliographystyle{sn-mathphys-num}
 \bibliography{references}
 
 \end{document}
