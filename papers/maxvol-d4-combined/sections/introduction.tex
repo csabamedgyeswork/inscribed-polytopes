@@ -15,8 +15,11 @@ among the symmetric polyhedra of this type \cite{wimmer-1998}. Hoehner and
 Ledford removed the symmetry assumption and so completed the case $n = 9$
 \cite{hoehner-ledford-2026}. Building on further reductions of Wimmer,
 Hoehner determined the maximal volume for $n = 10$ and $n = 32$, and the
-combinatorial type of a maximiser for $n = 11$ \cite{hoehner-2026}. Otherwise
-only numerical results are known, by Mutoh \cite{mutoh-2003} and by Hardin, Sloane and Smith
+combinatorial type of a maximiser for $n = 11$ \cite{hoehner-2026}. Wimmer
+also determined the combinatorial type of a maximiser for $n = 14$
+\cite{wimmer-1998}, and Hoehner identified a unique possible type for
+$n = 13$ and $n = 15$ \cite{hoehner-2026}. Numerical results are given by
+Mutoh \cite{mutoh-2003} and by Hardin, Sloane and Smith
 \cite{hardin-sloane-smith}.
 
 In higher dimensions, Horv\'{a}th and L\'{a}ngi extended the condition of
@@ -59,10 +62,26 @@ Firsching that there are $162004$ with $10$ vertices
 types with rational coordinates \cite{firsching-2017}, and we use his
 realisations as representatives of the types.
 
-We prove that for $n = 7$, $8$, $9$ and $10$ these pairs of polygons are, up
-to orthogonal transformations, the only maximisers
-(Corollaries~\ref{cor:seven} and~\ref{cor:eight}, Theorems~\ref{thm:nine}
-and~\ref{thm:ten}). For $n = 7$ this shows that no maximiser is cyclic, which
+We prove that these pairs of polygons are the only maximisers.
+
+\begin{theorem}
+  \label{thm:main}
+  Let $(m, l) = (3, 4)$, $(4, 4)$, $(4, 5)$ or $(5, 5)$, and $n = m + l$.
+  The largest volume of a $4$-polytope with $n$ vertices inscribed in
+  $\mathbb{S}^{3}$ is
+  \[
+    \frac{ml}{24}\sin\frac{2\pi}{m}\sin\frac{2\pi}{l},
+  \]
+  that is, $\sqrt{3}/4$, $2/3$, $\frac{5}{24}\sqrt{10 + 2\sqrt{5}}$ and
+  $\frac{25}{384}(10 + 2\sqrt{5})$ for $n = 7$, $8$, $9$ and $10$. It is
+  attained only by the convex hull of a regular $m$-gon and a regular
+  $l$-gon inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the
+  origin, up to orthogonal transformations.
+\end{theorem}
+
+This combines Corollaries~\ref{cor:seven} and~\ref{cor:eight} and
+Theorems~\ref{thm:nine} and~\ref{thm:ten}. For $n = 7$ it shows that no
+maximiser is cyclic, which
 answers the question of Horv\'{a}th and L\'{a}ngi for $d = 4$
 (Corollary~\ref{cor:problem2}).
 
