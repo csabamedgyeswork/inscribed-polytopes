@@ -1,0 +1,113 @@
+\section{Ten vertices}
+\label{sec:ten}
+
+For $(m, l) = (5, 5)$ the bound of Corollary~\ref{cor:pair} is
+\begin{equation}
+  \label{eq:vstarten}
+  V^{*} = \frac{1}{24} \cdot 5\sin\frac{2\pi}{5} \cdot 5\sin\frac{2\pi}{5}
+    = \frac{25}{384}\bigl(10 + 2\sqrt{5}\bigr) = 0.942196\ldots,
+\end{equation}
+since $\sin^{2}\frac{2\pi}{5} = \frac{1}{16}(10 + 2\sqrt{5})$.
+
+\begin{theorem}[{\cite[Theorem~5(i)]{firsching-2017}}]
+  \label{thm:countten}
+  There are precisely $162004$ distinct combinatorial types of simplicial
+  $4$-polytopes with $10$ vertices.
+\end{theorem}
+
+Firsching's data \cite{firsching-2017} give a polytope with rational
+vertices for each line of a file with $162004$ lines \artref{data}; we label
+them \texttt{firsching-10-0} to \texttt{firsching-10-162003}.
+
+\begin{lemma}
+  \label{lem:dataten}
+  The polytopes \texttt{firsching-10-0} to \texttt{firsching-10-162003}
+  represent every combinatorial type of simplicial $4$-polytope with ten
+  vertices, each exactly once, and the type of \texttt{firsching-10-11} is
+  that of the polytope of Lemma~\ref{lem:freesum} with $(m, l) = (5, 5)$.
+\end{lemma}
+
+\begin{proof}
+  We check in exact arithmetic, as for seven vertices in
+  Lemma~\ref{lem:dataseven}, that these $162004$ polytopes are
+  simplicial and pairwise not combinatorially equivalent \artref{catalogue},
+  \artref{testcombined}. By
+  Theorem~\ref{thm:countten} they represent every type. The facets of
+  \texttt{firsching-10-11} are exactly those of $\mathcal{J}_{5,5}$ for the
+  $5$-cycles $(0, 2, 7, 5, 6)$ and $(1, 4, 3, 8, 9)$ of its zero-based vertex
+  labels \artref{testcombined}. By Lemma~\ref{lem:freesum}, the facets of the
+  polytope there are those of $\mathcal{J}_{5,5}$ too, so the two are
+  combinatorially equivalent.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:rivalsten}
+  Every simplicial $P \in \mathcal{P}_{4}(10)$ that is not combinatorially
+  equivalent to \texttt{firsching-10-11} has $\vol_{4}(P) \leq 471/500$.
+\end{proposition}
+
+\begin{proof}
+  By Lemma~\ref{lem:dataten}, $P$ is combinatorially equivalent to
+  \texttt{firsching-10-$k$} for some $k \neq 11$. For each of these $162003$
+  values of $k$, the catalogue \artref{catalogue} gives a coherently oriented
+  $\mathcal{C}_{k} = (10, \mathcal{F}_{k})$ whose facet vertex sets are those
+  of \texttt{firsching-10-$k$}, and there is a convexity certificate for
+  $\mathcal{C}_{k}$ and $\beta = 2826/125$ that passes the exact checks of
+  Section~\ref{sec:verification} \artref{verifier}, \cite{medgyes-certificates-2026}
+  (Section~\ref{sec:computation}).
+
+  Since $P$ is simplicial, the combinatorial equivalence is a bijection
+  between the vertex sets that maps the facet vertex sets of
+  \texttt{firsching-10-$k$} onto those of $P$. Numbering the vertices of $P$
+  through it as $p = (p_{1}, \ldots, p_{10})$, $p$ realises
+  $\mathcal{C}_{k}$. Proposition~\ref{prop:convexity-certificate} gives
+  $\vol_{4}(P) \leq \beta/4! = 471/500$.
+\end{proof}
+
+\begin{remark}
+  \label{rem:cyclicten}
+  Only one type needs the facet polynomials. For $162002$ of the $162003$
+  values of $k$, the certificate found has every $\lambda_{F,j} = 0$
+  (Table~\ref{tab:computation}). The exception is
+  \texttt{firsching-10-157156}, the cyclic polytope $C_{4}(10)$: its $35$
+  facet vertex sets are, after relabelling, the $4$-subsets of
+  $\{1, \ldots, 10\}$ that satisfy Gale's evenness condition
+  (Theorem~\ref{thm:gale}). For this type no convexity certificate
+  with $\beta = 2826/125$ and every $\lambda_{F,j} = 0$ exists. Place
+  the vertices with zero-based labels $0, 6, 2, 4, 7$ and $1, 9, 3, 5, 8$, in
+  this order, at the consecutive vertices of two regular pentagons inscribed
+  in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the origin. The convex
+  hull is the pair of pentagons, so this point does not realise $C_{4}(10)$,
+  and an exact computation gives $|D| = 24 V^{*} > \beta$ there
+  \artref{testcombined}. A certificate with every $\lambda_{F,j} = 0$,
+  evaluated at this point and at its mirror image, would give
+  $|D| \leq \beta$ there, so no such certificate exists.
+\end{remark}
+
+\begin{theorem}
+  \label{thm:ten}
+  \[
+    v_{4}(10) = \frac{25}{24}\sin^{2}\frac{2\pi}{5}
+      = \frac{25}{384}\bigl(10 + 2\sqrt{5}\bigr) = 0.942196\ldots,
+  \]
+  and every $P \in \mathcal{P}_{4}(10)$ with $\vol_{4}(P) = v_{4}(10)$ is, up to
+  an orthogonal transformation, the convex hull of two regular pentagons
+  inscribed in $\mathbb{S}^{3}$ in orthogonal $2$-planes through the origin.
+\end{theorem}
+
+\begin{proof}
+  Let $V^{*}$ be as in \eqref{eq:vstarten}, the stated value. By
+  Lemma~\ref{lem:freesum} and Corollary~\ref{cor:pair} with
+  $(m, l) = (5, 5)$, the pair of pentagons lies in $\mathcal{P}_{4}(10)$ and
+  has volume $V^{*}$, so $v_{4}(10) \geq V^{*}$.
+
+  Let $P \in \mathcal{P}_{4}(10)$ with $\vol_{4}(P) = v_{4}(10)$, which exists
+  by Remark~\ref{rem:attained}. By Remark~\ref{rem:propertyz} and
+  Lemma~\ref{lem:simplicial}, $P$ is simplicial. Since $471/500 < V^{*}$,
+  Proposition~\ref{prop:rivalsten} shows that $P$ has the combinatorial type
+  of \texttt{firsching-10-11}, which by Lemma~\ref{lem:dataten} is that of
+  the polytope of Lemma~\ref{lem:freesum} with $(m, l) = (5, 5)$.
+  Corollary~\ref{cor:pair} gives
+  $v_{4}(10) = \vol_{4}(P) \leq V^{*}$, so $v_{4}(10) = V^{*}$, and its
+  equality case identifies $P$.
+\end{proof}

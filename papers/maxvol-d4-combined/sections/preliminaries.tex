@@ -1,0 +1,458 @@
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Inscribed polytopes}
+
+\begin{cited}{Notation}{{\cite[Section~1]{horvath-langi-2016}}}
+  Throughout the paper, by a polytope we mean a convex polytope. The vertex set
+  of a polytope $P$ is denoted by $V(P)$. We denote the family of
+  $d$-dimensional polytopes, with $n$ vertices and inscribed in the unit sphere
+  $\mathbb{S}^{d-1}$, by $\mathcal{P}_{d}(n)$. We denote $d$-dimensional
+  volume by $\vol_{d}$, and set
+  $v_{d}(n) = \max\{\vol_{d}(P) : P \in \mathcal{P}_{d}(n)\}$.
+\end{cited}
+
+\begin{remark}
+  \label{rem:attained}
+  For $n \geq d + 1$, $v_{d}(n)$ is attained by some
+  $P \in \mathcal{P}_{d}(n)$. Indeed, the volume of
+  $\conv\{p_{1}, \ldots, p_{n}\}$ is continuous on the compact set
+  $(\mathbb{S}^{d-1})^{n}$, so it attains its maximum at some $p$, and this
+  maximum is positive. Every point of $\mathbb{S}^{d-1}$ other than the
+  $p_{i}$ lies outside their convex hull, so if two $p_{i}$ coincided,
+  replacing one of them by such a point would strictly increase the volume.
+  Hence the $p_{i}$ are distinct, they are the vertices of
+  $\conv\{p_{1}, \ldots, p_{n}\} \in \mathcal{P}_{d}(n)$, and its volume is
+  $v_{d}(n)$.
+\end{remark}
+
+\begin{definition}
+  A \emph{facet} of a $d$-polytope is a face of dimension $d-1$, and a
+  \emph{ridge} is a face of dimension $d-2$. A polytope is \emph{simplicial} if
+  every facet is a simplex. Two polytopes are \emph{combinatorially
+  equivalent} if their face lattices are isomorphic \cite[Definition~2.1,
+  Proposition~2.16 and Section~2.2]{ziegler-1995}; we call an equivalence
+  class a \emph{combinatorial type}.
+\end{definition}
+
+Equivalently, two polytopes are combinatorially equivalent if their
+facet--vertex incidence matrices differ only by permutations of rows and
+columns \cite[Section~15.1.1]{henk-richter-gebert-ziegler-2017}. For
+simplicial polytopes, which is the form in which we use the definition, this
+means that a bijection between the vertex sets carries the vertex sets of the
+facets of one onto those of the other.
+
+\begin{definition}[{\cite[Definition~1]{horvath-langi-2016}}]
+  \label{def:propertyz}
+  Let $P \in \mathcal{P}_{d}(n)$ be a $d$-polytope with
+  $V(P) = \{p_{1}, p_{2}, \ldots, p_{n}\}$. If for each $i$, there is an open
+  set $U_{i} \subset \mathbb{S}^{d-1}$ such that $p_{i} \in U_{i}$, and for any
+  $q \in U_{i}$, we have
+  \begin{equation*}
+    \vol_{d}\bigl(\conv((V(P) \setminus \{p_{i}\}) \cup \{q\})\bigr)
+      \leq \vol_{d}(P),
+  \end{equation*}
+  then we say that $P$ satisfies Property Z.
+\end{definition}
+
+\begin{remark}
+  \label{rem:propertyz}
+  Every $P \in \mathcal{P}_{d}(n)$ with $\vol_{d}(P) = v_{d}(n)$ satisfies
+  Property Z. Property Z is a local form of maximality: moving a single
+  vertex slightly on the sphere does not increase the volume. Berman and
+  Hanes \cite[Section~2]{berman-hanes-1970} introduced it for $d = 3$ and used, as we
+  do, that every maximiser satisfies it: for $q$ outside
+  $V(P) \setminus \{p_{i}\}$ the new hull has $n$ points of
+  $\mathbb{S}^{d-1}$ as vertices, so it lies in $\mathcal{P}_{d}(n)$ or has
+  dimension less than $d$.
+\end{remark}
+
+\begin{lemma}[{\cite[Lemma~1, part (1.2)]{horvath-langi-2016}}]
+  \label{lem:simplicial}
+  Every $P \in \mathcal{P}_{d}(n)$ satisfying Property Z is simplicial.
+\end{lemma}
+
+\subsection{Signed volume}
+
+For $v_{1}, \ldots, v_{d} \in \mathbb{R}^{d}$, $\det(v_{1}, \ldots, v_{d})$
+denotes the determinant of the matrix with columns $v_{1}, \ldots, v_{d}$.
+
+\begin{definition}
+  \label{def:oriented-complex}
+  An \emph{orientation} of a finite set is an ordering of its elements up to
+  even permutations. Let $\mathcal{C} = (n, \mathcal{F})$, where
+  $\mathcal{F}$ is a finite set of ordered $d$-tuples
+  $F = (F_{1}, \ldots, F_{d})$ of distinct elements of $\{1, \ldots, n\}$,
+  called facets. Deleting $F_{a}$ gives a ridge, with the orientation of
+  $(F_{1}, \ldots, \widehat{F_{a}}, \ldots, F_{d})$ if $a$ is even and the
+  opposite one if $a$ is odd. The orientation of $\mathcal{C}$ is
+  \emph{coherent} if every ridge lies in exactly two facets and these induce
+  opposite orientations on it.
+\end{definition}
+
+We write $j \in F$ if $j$ is one of the entries of $F$, and $p_{F}$ for the
+set $\{p_{F_{1}}, \ldots, p_{F_{d}}\}$.
+
+\begin{definition}
+  \label{def:signed-volume}
+  A point $p = (p_{1}, \ldots, p_{n}) \in (\mathbb{R}^{d})^{n}$
+  \emph{realises} $\mathcal{C}$ if $P = \conv\{p_{1}, \ldots, p_{n}\}$ has
+  $n$ distinct vertices $p_{1}, \ldots, p_{n}$ and its facets are exactly the
+  simplices
+  $\conv p_{F}$, $F \in \mathcal{F}$. The \emph{signed volume} of $p$ is
+  \begin{equation}
+    \label{eq:signed-volume}
+    D(p) = \sum_{F \in \mathcal{F}} \det(p_{F_{1}}, \ldots, p_{F_{d}}).
+  \end{equation}
+\end{definition}
+
+\begin{lemma}
+  \label{lem:volume}
+  If the orientation of $\mathcal{C}$ is coherent and $p$ realises
+  $\mathcal{C}$, then
+  \[
+    d!\,\vol_{d}(\conv\{p_{1}, \ldots, p_{n}\}) = |D(p)|.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $P = \conv\{p_{1}, \ldots, p_{n}\}$ and fix $y$ in the interior of $P$.
+  Since the facets of $P$ are the simplices $\conv p_{F}$, the simplices
+  $\conv(\{y\} \cup p_{F})$ tile $P$, one for each
+  $F = (F_{1}, \ldots, F_{d}) \in \mathcal{F}$, and
+  \[
+    \det(p_{F_{1}} - y, \ldots, p_{F_{d}} - y)
+      = \pm\, d!\,\vol_{d}\bigl(\conv(\{y\} \cup p_{F})\bigr).
+  \]
+  So it suffices to show that these determinants sum to $D(p)$, and that
+  they all have the same sign.
+
+  \emph{The sum is $D(p)$.} Since the determinant is linear in each column,
+  we can split every column $p_{F_{a}} - y$ into $p_{F_{a}}$ and $-y$. This
+  writes each determinant as a sum of terms of three kinds. The term without
+  $y$ is $\det(p_{F_{1}}, \ldots, p_{F_{d}})$; summed over $F$, these give
+  $D(p)$. Terms with $y$ in two columns vanish, since two of their columns
+  are equal. The term with $y$ in column $a$ depends only on $y$ and the
+  ridge obtained by deleting $F_{a}$, with the orientation that $F$ induces
+  on it, and it changes sign if that orientation is reversed.
+  By coherence the ridge lies in exactly one other facet, which induces the
+  opposite orientation, so the two terms cancel.
+
+  \emph{The signs agree.} Call an ordering of a facet $F$ \emph{positive} if
+  $\det(p_{F_{1}} - y, \ldots, p_{F_{d}} - y) > 0$. This determinant is
+  nonzero, as $y$ is not on the hyperplane of $F$, and swapping two entries
+  changes its sign, so each facet has exactly one positive orientation. If
+  two facets share a ridge, their remaining vertices lie on opposite sides of
+  the hyperplane through $y$ and that ridge, so their positive orientations
+  induce opposite orientations on it, just as the orientation of
+  $\mathcal{C}$ does by coherence. Hence if the orientation of $\mathcal{C}$
+  is positive on one facet, it is positive on its neighbours, and since any
+  two facets of $P$ are joined by a chain of neighbours, it is positive on
+  every facet or on none.
+
+  Therefore $D(p) = \pm\, d!\,\vol_{d}(P)$.
+\end{proof}
+
+\subsection{Polytopes with \texorpdfstring{$d+3$}{d+3} vertices}
+
+\begin{theorem}[{\cite[Theorem~3]{horvath-langi-2016}}]
+  \label{thm:hl}
+  Let $P \in \mathcal{P}_{d}(d+3)$ satisfy Property Z. If $d$ is even, assume
+  that $P$ is not cyclic. Then $P = \conv\{P_{1} \cup P_{2} \cup P_{3}\}$,
+  where $P_{1}$, $P_{2}$ and $P_{3}$ are regular simplices inscribed in
+  $\mathbb{S}^{d-1}$ and contained in three mutually orthogonal linear
+  subspaces of $\mathbb{R}^{d}$. Furthermore:
+  \begin{itemize}
+    \item If $d$ is odd and $P$ has maximal volume over
+      $\mathcal{P}_{d}(d+3)$, then the dimensions of $P_{1}$, $P_{2}$ and
+      $P_{3}$ are $\lfloor d/3 \rfloor$ or $\lceil d/3 \rceil$. In particular,
+      in this case we have
+      \begin{equation*}
+        (v_{d}(d+3) =) \vol_{d}(P) = \frac{1}{d!} \cdot \prod_{i=1}^{3}
+          (k_{i}+1)^{\frac{k_{i}+1}{2}} k_{i}^{-\frac{k_{i}}{2}},
+      \end{equation*}
+      where $k_{1} + k_{2} + k_{3} = d$ and for every $i$, we have
+      $k_{i} \in \{\lfloor \frac{d}{3} \rfloor, \lceil \frac{d}{3} \rceil\}$.
+    \item If $d$ is even, and $P$ has maximal volume over the family of not
+      cyclic elements of $\mathcal{P}_{d}(d+3)$, satisfying Property Z, then
+      the same holds for the dimensions of $P_{1}$, $P_{2}$ and $P_{3}$.
+  \end{itemize}
+\end{theorem}
+\begin{remark}
+  \label{rem:dim4}
+  For $d = 4$ the dimensions are $1$, $1$ and $2$. The resulting polytope,
+  the convex hull of a regular triangle and two diameters of
+  $\mathbb{S}^{3}$ in mutually orthogonal linear subspaces, has volume
+  $\sqrt{3}/4$ \cite[Remark~8]{horvath-langi-2016}.
+\end{remark}
+
+\subsection{Cyclic polytopes}
+
+\begin{definition}[{\cite[Section~4]{horvath-langi-2016}}]
+  A $d$-polytope with $n$ vertices is cyclic, if it is combinatorially
+  equivalent to the convex hull of $n$ points on the moment curve
+  $\gamma(t) = (t, t^{2}, \ldots, t^{d})$, $t \in \mathbb{R}$.
+\end{definition}
+
+\begin{theorem}[{Gale's evenness condition \cite[Theorem~3]{gale-1963},
+    \cite[Theorem~0.7]{ziegler-1995}}]
+  \label{thm:gale}
+  Let $n > d \geq 2$. We will use $[n]$ to denote the set
+  $\{1, \ldots, n\}$, and choose real parameters $t_{1} < t_{2} < \ldots < t_{n}$.
+  The cyclic polytope
+  $C_{d}(n) = \conv\{\gamma(t_{1}), \ldots, \gamma(t_{n})\}$
+  is a simplicial $d$-polytope. A $d$-subset $S \subseteq [n]$ forms a facet
+  of $C_{d}(n)$ if and only if the following ``evenness condition'' is
+  satisfied: If $i < j$ are not in $S$, then the number of $k \in S$ between
+  $i$ and $j$ is even: $2 \mid \#\{k : k \in S,\ i < k < j\}$ for
+  $i, j \notin S$.
+\end{theorem}
+
+Ziegler writes $x(t)$ for the moment curve; we write $\gamma(t)$, since $x$
+denotes coordinates below.
+
+\begin{remark}
+  \label{rem:cyclictype}
+  By Theorem~\ref{thm:gale} the facets depend only on the order of the points
+  along the curve, so all cyclic $d$-polytopes with $n$ vertices have one
+  combinatorial type \cite[Example~0.6]{ziegler-1995}, which we denote
+  $C_{d}(n)$ (in \cite{horvath-langi-2016} $C_{4}(7)$ denotes a particular
+  polytope of this type).
+\end{remark}
+
+For even $d$, Theorem~\ref{thm:hl} leaves the cyclic polytopes open:
+
+\begin{cited}{Problem 2}{{\cite[Section~5]{horvath-langi-2016}}}
+  Is it true that if $P \in \mathcal{P}_{d}(d+3)$, where $d$ is even, has
+  volume $v_{d}(d+3)$, then $P$ is not cyclic?
+\end{cited}
+
+We answer Problem~2 for $d = 4$. By Remark~\ref{rem:cyclictype}, every cyclic
+$P \in \mathcal{P}_{4}(7)$ has type $C_{4}(7)$, so it suffices to show that
+every such polytope has volume less than the $\sqrt{3}/4$ of
+Remark~\ref{rem:dim4}. Section~\ref{sec:seven} proves this bound.
+
+\subsection{Cross-polytopes}
+
+\begin{definition}
+  \label{def:cross}
+  A $d$-polytope is a \emph{cross-polytope} if it is combinatorially
+  equivalent to $\conv\{\pm e_{1}, \ldots, \pm e_{d}\}$, whose $2^{d}$ facets
+  are the convex hulls of the sets containing exactly one of $e_{i}$ and
+  $-e_{i}$ for each $i$. A
+  cross-polytope $\conv\{\pm u_{1}, \ldots, \pm u_{d}\}$ with $u_{1}, \ldots,
+  u_{d}$ an orthonormal basis is \emph{regular}; it lies in
+  $\mathcal{P}_{d}(2d)$, and since the coordinate orthants cut it into $2^{d}$
+  simplices of volume $1/d!$, it has volume $2^{d}/d!$, which is $2/3$ for
+  $d = 4$.
+\end{definition}
+
+\begin{theorem}[{\cite[Corollary~3]{horvath-langi-2016}}]
+  \label{thm:cross}
+  If $P \in \mathcal{P}_{d}(2d)$ has maximal volume in the combinatorial class
+  of cross-polytopes inscribed in $\mathbb{S}^{d-1}$, then it is a regular
+  cross-polytope.
+\end{theorem}
+
+\subsection{Direct sums}
+
+\begin{definition}
+  Let $P \subseteq \mathbb{R}^{d}$ be a $d$-polytope with $n$ vertices and $m$
+  facets, and $P' \subseteq \mathbb{R}^{d'}$ a $d'$-polytope with $n'$
+  vertices and $m'$ facets, both with the origin in their interiors. Their
+  \emph{direct sum} is
+  $P \oplus P' = \conv(\{(p, 0) : p \in P\} \cup \{(0, p') : p' \in P'\})$.
+\end{definition}
+
+By \cite[Section~15.1.3]{henk-richter-gebert-ziegler-2017}, $P \oplus P'$ is
+$(d + d')$-dimensional, and has $n + n'$ vertices and $m \cdot m'$ facets.
+
+We use this for two regular polygons in orthogonal $2$-planes through the
+origin, in Lemma~\ref{lem:freesum}. A polygon has as many edges (its facets)
+as vertices, so for polygons with $m$ and $l$ vertices the direct sum has
+$m + l$ vertices and $ml$ facets. For $m \geq 3$, $R_{m}$ denotes a regular
+$m$-gon inscribed in a unit circle; $\area(R_{m}) = \frac{m}{2}\sin\frac{2\pi}{m}$.
+
+\subsection{Bivectors}
+
+Let $e_{1}, \ldots, e_{N}$ be the standard basis of $\mathbb{R}^{N}$ and
+$v \cdot w$ the standard inner product.
+
+\begin{definition}
+  The space $\Lambda^{2}\mathbb{R}^{N}$ of \emph{bivectors} is the space of
+  real skew-symmetric $N \times N$ matrices. The \emph{wedge product} of
+  $v, w \in \mathbb{R}^{N}$ is the bivector
+  $v \wedge w = vw^{\mathsf{T}} - wv^{\mathsf{T}}$.
+\end{definition}
+
+The wedge product is bilinear and $w \wedge v = -\,v \wedge w$, so
+$v \wedge v = 0$. A bivector $X$ is determined by its entries $X_{kl}$ with
+$k < l$, so the $e_{kl} = e_{k} \wedge e_{l}$, $k < l$, form a basis and
+$X = \sum_{k<l} X_{kl}\, e_{kl}$. In this basis
+\[
+  (v \wedge w)_{kl} = v_{k} w_{l} - v_{l} w_{k},
+\]
+the signed area of the projection of the parallelogram spanned by $v$ and $w$
+onto the plane of $e_{k}$ and $e_{l}$. For $N \geq 4$ not every bivector is a
+single wedge product: $v \wedge w$ has rank at most $2$, while
+$e_{12} + e_{34}$ has rank $4$.
+
+On $\Lambda^{2}\mathbb{R}^{N}$ we use the inner product and norm
+\[
+  \langle X, Y\rangle = \tfrac12\operatorname{tr}(X^{\mathsf{T}}Y)
+    = \sum_{k<l} X_{kl}Y_{kl}, \qquad |X| = \langle X, X\rangle^{1/2},
+\]
+where the factor $\frac12$ is there because each pair $k < l$ appears twice
+in $\operatorname{tr}(X^{\mathsf{T}}Y) = \sum_{i,j} X_{ij}Y_{ij}$.
+
+\begin{lemma}
+  \label{lem:wedge-inner}
+  For $a, b, c, d \in \mathbb{R}^{N}$,
+  $\langle a \wedge b, c \wedge d\rangle
+    = (a \cdot c)(b \cdot d) - (a \cdot d)(b \cdot c)$.
+\end{lemma}
+
+\begin{proof}
+  Expand $\frac12\operatorname{tr}\bigl((ab^{\mathsf{T}} - ba^{\mathsf{T}})^{\mathsf{T}}
+  (cd^{\mathsf{T}} - dc^{\mathsf{T}})\bigr)$ into four terms using
+  $\operatorname{tr}\bigl((pq^{\mathsf{T}})^{\mathsf{T}} rs^{\mathsf{T}}\bigr)
+  = (p \cdot r)(q \cdot s)$; they agree in pairs.
+\end{proof}
+
+In particular, $u_{k} \wedge u_{l}$, $k < l$, are orthonormal for every
+orthonormal basis $u_{1}, \ldots, u_{N}$ of $\mathbb{R}^{N}$, and taking
+$c = a$, $d = b$ gives the following.
+
+\begin{lemma}[Lagrange's identity]
+  \label{lem:lagrange}
+  For $a, b \in \mathbb{R}^{N}$,
+  $|a \wedge b|^{2} = |a|^{2}|b|^{2} - (a \cdot b)^{2}$.
+\end{lemma}
+
+We use Lemma~\ref{lem:lagrange} in the form $|a \wedge b| \leq |a|\,|b| \leq
+\frac12(|a|^{2} + |b|^{2})$, where both inequalities are equalities if and only
+if $a \cdot b = 0$ and $|a| = |b|$.
+
+\begin{definition}
+  Let $\Pi \subseteq \mathbb{R}^{N}$ be a $2$-plane through the origin, and
+  $\Pi^{\perp}$ its orthogonal complement. The \emph{unit area element} of
+  $\Pi$ is $\omega_{\Pi} = u_{1} \wedge u_{2}$ for an orthonormal basis
+  $u_{1}, u_{2}$ of $\Pi$.
+\end{definition}
+
+Another orthonormal basis multiplies $u_{1} \wedge u_{2}$ by the determinant
+of the change of basis, which is $\pm 1$, so $\omega_{\Pi}$ is determined up
+to sign; the statements below hold for either sign. By
+Lemma~\ref{lem:lagrange}, $|\omega_{\Pi}| = 1$, and $e_{kl}$ is the unit area
+element of the plane spanned by $e_{k}$ and $e_{l}$.
+
+\subsection{The Hodge star on \texorpdfstring{$\Lambda^{2}\mathbb{R}^{4}$}{Lambda2R4}}
+
+We use the Hodge star only for $N = 4$. For $k < l$ in $\{1, 2, 3, 4\}$ let
+$\{k', l'\}$, $k' < l'$, be the complement of $\{k, l\}$, so that the plane
+spanned by $e_{k'}, e_{l'}$ is the orthogonal complement of the plane spanned
+by $e_{k}, e_{l}$. Let $\varepsilon_{kl} = \pm 1$ be the sign of the
+permutation $(k, l, k', l')$ of $(1, 2, 3, 4)$. The \emph{Hodge star} is the
+linear map $\star$ of $\Lambda^{2}\mathbb{R}^{4}$ with
+\[
+  \star e_{kl} = \varepsilon_{kl}\, e_{k'l'},
+\]
+that is, it sends the unit area element of each coordinate plane to that of its
+orthogonal complement, up to sign:
+\[
+  \star e_{12} = e_{34}, \quad \star e_{34} = e_{12}, \quad
+  \star e_{14} = e_{23}, \quad \star e_{23} = e_{14}, \quad
+  \star e_{13} = -e_{24}, \quad \star e_{24} = -e_{13}.
+\]
+It permutes the orthonormal basis $e_{kl}$ up to signs, so it is an isometry.
+Its use here is that, by Laplace expansion, it turns a $4 \times 4$
+determinant into an inner product of bivectors.
+
+\subsection{The Laplace expansion}
+
+\begin{theorem}[{The Laplace expansion theorem, \cite[Section~0.8.9]{horn-johnson-2013}}]
+  \label{thm:laplace}
+  Let $A \in M_{n}(F)$, let $k \in \{1, \ldots, n\}$ be given, and let
+  $\beta \subseteq \{1, \ldots, n\}$ be any given index set of cardinality $k$.
+  Then
+  \[
+    \det A = \sum_{\alpha} (-1)^{p(\alpha,\beta)} \det A[\alpha, \beta]
+      \det A[\alpha^{c}, \beta^{c}]
+    = \sum_{\alpha} (-1)^{p(\alpha,\beta)} \det A[\beta, \alpha]
+      \det A[\beta^{c}, \alpha^{c}]
+  \]
+  in which the sums are over all index sets $\alpha \subseteq \{1, \ldots, n\}$
+  of cardinality $k$, and
+  $p(\alpha, \beta) = \sum_{i \in \alpha} i + \sum_{j \in \beta} j$.
+\end{theorem}
+
+Here $M_{n}(F)$ denotes the $n \times n$ matrices over a field $F$,
+$A[\alpha, \beta]$ is the submatrix of $A$ with rows indexed by $\alpha$ and
+columns indexed by $\beta$, and $\alpha^{c}$, $\beta^{c}$ are the complements
+of $\alpha$, $\beta$ \cite[Section~0.7.1]{horn-johnson-2013}.
+
+We apply the first expansion to the $4 \times 4$ matrix $A$ with columns
+$v, v', w, w'$ and $\beta = \{1, 2\}$, the columns of $v, v'$. For
+$\alpha = \{k, l\}$, $k < l$, the two minors are
+\[
+  \det A[\alpha, \beta] = v_{k}v'_{l} - v_{l}v'_{k} = (v \wedge v')_{kl},
+  \qquad
+  \det A[\alpha^{c}, \beta^{c}] = (w \wedge w')_{k'l'},
+\]
+and the sign $(-1)^{k + l + 1 + 2}$ is $\varepsilon_{kl}$, since moving $k$
+and $l$ to the front of $(1, 2, 3, 4)$ takes $k - 1$ and $l - 2$
+transpositions. Hence
+\[
+  \det(v, v', w, w')
+  = \sum_{k<l} \varepsilon_{kl}\,(v \wedge v')_{kl}\,(w \wedge w')_{k'l'}.
+\]
+This sum is an inner product, as the following remark shows.
+
+\begin{remark}
+  \label{rem:starcoord}
+  For $Y \in \Lambda^{2}\mathbb{R}^{4}$, write $Y = \sum_{k<l} Y_{kl}\, e_{kl}$.
+  Linearity of $\star$ gives
+  \[
+    \star Y = \sum_{k<l} Y_{kl}\, \star e_{kl}
+    = \sum_{k<l} \varepsilon_{kl}\, Y_{kl}\, e_{k'l'}.
+  \]
+  The pair $\{k, l\}$ is the complement of its complement, so the only term of
+  this sum that contributes to $e_{kl}$ is the one indexed by $\{k', l'\}$, and
+  $(\star Y)_{kl} = \varepsilon_{k'l'} Y_{k'l'}$. Moreover $\varepsilon_{k'l'} =
+  \varepsilon_{kl}$, since $(k', l', k, l)$ arises from $(k, l, k', l')$ by
+  moving each of $k', l'$ past both $k$ and $l$, that is, by four
+  transpositions. Hence $(\star Y)_{kl} = \varepsilon_{kl} Y_{k'l'}$, and with
+  $\langle X, Y\rangle = \sum_{k<l} X_{kl} Y_{kl}$,
+  \[
+    \langle v \wedge v', \star(w \wedge w')\rangle
+    = \sum_{k<l} (v \wedge v')_{kl}\, \bigl(\star(w \wedge w')\bigr)_{kl}
+    = \sum_{k<l} \varepsilon_{kl}\,(v \wedge v')_{kl}\,(w \wedge w')_{k'l'}.
+  \]
+\end{remark}
+
+By Remark~\ref{rem:starcoord}, the expansion above becomes
+\begin{equation}
+  \label{eq:detstar}
+  \det(v, v', w, w') = \langle v \wedge v', \star(w \wedge w')\rangle.
+\end{equation}
+For example, $\det(e_{1}, e_{2}, e_{3}, e_{4}) = \langle e_{12}, \star
+e_{34}\rangle = \langle e_{12}, e_{12}\rangle = 1$. So, up to the areas
+$|v \wedge v'|$ and $|w \wedge w'|$, the determinant compares the plane of
+$v, v'$ with the orthogonal complement of that of $w, w'$.
+
+\begin{remark}
+  The description of $\star$ on coordinate planes holds for every plane: for
+  a $2$-plane $\Pi \subseteq \mathbb{R}^{4}$ through the origin,
+  \begin{equation}
+    \label{eq:starplane}
+    \star\,\omega_{\Pi} = \pm\,\omega_{\Pi^{\perp}}.
+  \end{equation}
+  Indeed, extend an orthonormal basis $u_{1}, u_{2}$ of $\Pi$ by one $u_{3},
+  u_{4}$ of $\Pi^{\perp}$. By \eqref{eq:detstar}, $\langle u_{i} \wedge u_{j},
+  \star(u_{1} \wedge u_{2})\rangle = \det(u_{i}, u_{j}, u_{1}, u_{2})$, which
+  vanishes unless $\{i, j\} = \{3, 4\}$ and is $\pm 1$ then. The six
+  $u_{i} \wedge u_{j}$, $i < j$, are orthonormal, hence a basis of
+  $\Lambda^{2}\mathbb{R}^{4}$, and these inner products are the coordinates
+  of $\star\omega_{\Pi}$ in it; so $\star\omega_{\Pi} = \pm\, u_{3} \wedge
+  u_{4} = \pm\,\omega_{\Pi^{\perp}}$.
+\end{remark}

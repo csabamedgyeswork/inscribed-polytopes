@@ -3,7 +3,7 @@ Firsching's list, audit, campaign, archive of every certificate, and the solver-
 that every rival has an archived certificate passing every exact check.
 
 n = 7 runs by default (seconds); n = 8 and 9 are marked slow (minutes for n = 9 in
-INSCRIBED_WORKERS processes, default 5). n = 10 is covered by tests/papers/maxvol_d4_n10.
+INSCRIBED_WORKERS processes, default 5). n = 10 is covered by tests/papers/maxvol_d4_combined.
 """
 
 from __future__ import annotations
