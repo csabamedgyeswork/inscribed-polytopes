@@ -149,9 +149,13 @@ from the bibliography.
   \artifact{testcombined}{tests/papers/maxvol\_d4\_combined/test\_combined.py}{tests
     of this paper for all four $n$: the lemmas on Firsching's data from his
     rational vertices, including the exact facet and equivalence checks, the
-    printed cycles, the types $C_{4}(7)$ and $C_{4}(10)$, the values of $V^{*}$
-    and $\beta$, and Tables~\ref{tab:cases} and~\ref{tab:computation}; the
-    checks over all $162004$ types run with \texttt{poetry run pytest -m slow}}
+    printed cycles, the types $C_{4}(7)$ and $C_{4}(10)$,
+    Remark~\ref{rem:cyclicten} with its stored certificate, the values of
+    $V^{*}$ and $\beta$, and Tables~\ref{tab:cases} and~\ref{tab:computation}.
+    \texttt{poetry run pytest -m slow} adds the checks of the lemma for all
+    $162004$ types with ten vertices, and rebuilds and checks a fixed random
+    sample of $20$ of their certificates. Every certificate is checked by the
+    \texttt{check} step of \artref{pipeline}}
 \end{artifactlist}
 }
 
