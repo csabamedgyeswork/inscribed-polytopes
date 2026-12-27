@@ -14,6 +14,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24926435
     description: Exact certificates for n = 7, 8, 9 and 10 (Zenodo deposit)
+  - type: doi
+    value: 10.5281/zenodo.25680697
+    description: Exact certificates for dimension 5 and n = 9 (Zenodo deposit)
 keywords:
   - discrete geometry
   - polytopes

@@ -30,9 +30,27 @@ the exact correction are those described there.
 
 \emph{Storage.} The certificates are stored in the format of
 \cite[Section~11.3]{medgyes-maxvol-d4-combined} \artref{archive} and deposited
-at \cite{medgyes-certificates-d5-2026}.
+at \cite{medgyes-certificates-d5-2026}. Each certificate is written as soon as
+it is found, so the archive needs no separate rebuild.
 
-% TODO: when the run is complete, add the table of
-% \cite[Table~2]{medgyes-maxvol-d4-combined} for n = 9: routes, largest Gram
-% block without and with the reduction, archive size, search, rebuild and
-% check times (16-core machine, 8 workers).
+Table~\ref{tab:computation} summarises the computation. Every type other
+than that of the optimum is eliminated by \texttt{sym}, so every
+$\lambda_{F,j} = 0$, and the optimal $t$ lies between $0.0061$ and $0.0424$.
+
+\begin{table}[ht]
+  \centering
+  \caption{The computation on a $16$-core laptop with $8$ workers: the
+    number of types, the routes that eliminated the other types, the
+    largest Gram block without and with the symmetry reduction, the size of
+    the archive, and the wall-clock time of the search.}
+  \label{tab:computation}
+  \begin{tabular}{rrlclr}
+    \toprule
+    $n$ & types & routes & block & archive & search \\
+    \midrule
+     9 & 322 & \texttt{sym} 321 & $1794 \to 579$ & 813\,MB & 4.1\,h \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TODO: add the wall-clock time of the exact check once it has finished.
