@@ -155,6 +155,14 @@ $v \wedge v = 0$.
   $|a \wedge b|^{2} = |a|^{2}|b|^{2} - (a \cdot b)^{2}$.
 \end{lemma}
 
+\begin{proof}
+  With $X = a \wedge b$, we have $X^{\mathsf{T}}X = (ba^{\mathsf{T}} -
+  ab^{\mathsf{T}})(ab^{\mathsf{T}} - ba^{\mathsf{T}})$, and since
+  $\operatorname{tr}(uv^{\mathsf{T}}wz^{\mathsf{T}}) = (v \cdot w)(u \cdot z)$,
+  its trace is $2|a|^{2}|b|^{2} - 2(a \cdot b)^{2}$, which is
+  $2|X|^{2}$.
+\end{proof}
+
 We use it in the form $|a \wedge b| \leq |a|\,|b| \leq
 \frac12(|a|^{2} + |b|^{2})$, where both inequalities are equalities if and
 only if $a \cdot b = 0$ and $|a| = |b|$.

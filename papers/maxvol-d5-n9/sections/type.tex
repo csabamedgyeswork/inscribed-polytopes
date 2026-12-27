@@ -96,7 +96,10 @@ opposite one if $\varepsilon(s) = -1$.
 \begin{proof}
   $P$ is the direct sum of an equilateral triangle inscribed in the unit
   circle of $\spn(e_{1}, e_{2})$ and three segments $[-e_{k+2}, e_{k+2}]$,
-  all with the origin in their relative interiors. By the facts on direct
+  all with the origin in their relative interiors. If two polytopes contain
+  the balls of radius $r$ about the origin, their direct sum contains the
+  ball of radius $r/\sqrt{2}$, so each partial sum again has the origin in
+  its interior. By the facts on direct
   sums in Section~\ref{sec:prelim}, applied three times, $P$ is
   $5$-dimensional and has $9$ vertices and $3 \cdot 2^{3} = 24$ facets. All
   nine points are unit vectors, so $P \in \mathcal{P}_{5}(9)$.
@@ -138,10 +141,12 @@ opposite one if $\varepsilon(s) = -1$.
 \end{lemma}
 
 \begin{proof}
-  The polytope of Lemma~\ref{lem:realise} is simplicial, and so is $P$, since
-  combinatorial equivalence preserves the face lattice. Hence the combinatorial
-  equivalence is a bijection between the vertex sets that carries the vertex
-  sets of the facets of that polytope onto those of the facets of $P$. Label each vertex of
+  Since the facet--vertex incidence matrices of the two polytopes differ only
+  by permutations of rows and columns, there is a bijection between their
+  vertex sets that carries the vertex sets of the facets of the polytope of
+  Lemma~\ref{lem:realise} onto those of the facets of $P$. These have five
+  elements, so every facet of $P$ is a $4$-polytope with five vertices, a
+  $4$-simplex, and $P$ is simplicial. Label each vertex of
   $P$ by the label of its preimage. By Lemma~\ref{lem:realise} the vertex
   sets of the facets of that polytope are the sets $p_{F}$,
   $F \in \mathcal{F}$, so the facets of $P$ are exactly the simplices
