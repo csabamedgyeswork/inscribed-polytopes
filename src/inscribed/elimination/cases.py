@@ -1,8 +1,9 @@
-"""The cases of the campaign: d = 4 with n = 7, 8, 9, 10 vertices.
+"""The cases of the campaigns: d = 4 with n = 7, 8, 9, 10 vertices, and d = 5 with n = 9.
 
-Each case pins the SHA-256 of Firsching's list, the volume bound every rival is certified
+Each case pins the SHA-256 of its list of types, the volume bound every rival is certified
 below, and the maximisers, the types that are not eliminated. The bound must lie below the
-exact volume of a maximiser.
+exact volume of a maximiser. The d = 4 lists are Firsching's; the d = 5 list is the
+simplicial lines of the list of Fukuda, Miyata and Moriyama (scripts/setup_data.py).
 """
 
 from __future__ import annotations
@@ -22,10 +23,11 @@ class Case:
     maximisers: tuple[Maximiser, ...]
     data_sha256: str
     d: int = 4
+    source: str = "firsching"
 
     @property
     def prefix(self) -> str:
-        return f"firsching-{self.n}"
+        return f"{self.source}-{self.n}"
 
     @property
     def results(self) -> Path:
@@ -46,3 +48,9 @@ CASES = {case.n: case for case in (
     Case(10, Fraction(471, 500), (Maximiser.cycle_join(5, 5),),
          "9a770e1534d987931cef533e3728d79e41d235ab42ad0e8d5e01254607c7442a"),
 )}
+
+# The bound 173/1000 lies below sqrt(3)/10 = 0.173205..., the volume of the direct sum of
+# a regular triangle and three diameters; the SHA-256 is that of polytope_n9d5.txt.
+D5N9 = Case(9, Fraction(173, 1000), (Maximiser.triangle_diameters(),),
+            "01f3422341b04c43d9a68f1bb6f300ccbbab8c60608fff318e8b8e334844c682",
+            d=5, source="fmm")

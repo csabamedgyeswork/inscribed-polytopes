@@ -1,0 +1,38 @@
+\section{Computation}
+\label{sec:computation}
+
+The proofs use only exact computations: the checks of
+Lemma~\ref{lem:data} and those of the exact verifier. The certificates were
+found, stored and checked by the pipeline of
+\cite[Section~11]{medgyes-maxvol-d4-combined}, with the same code
+\artref{pipeline}; this section lists what changes for $d = 5$.
+
+\emph{Catalogue.} The file of Fukuda, Miyata and Moriyama is rejected unless
+its SHA-256 equals the one pinned in the case table \artref{cases}. It gives
+facets but no coordinates, so each simplicial line is oriented coherently by
+propagating an orientation from one facet across ridges \artref{catalogue}.
+
+\emph{Audit.} As a consistency check that the proofs do not need, the type of
+the optimum is identified by an inscribed polytope with rational vertices near
+that of Lemma~\ref{lem:realise}: the points $\pm e_{3}, \pm e_{4}, \pm e_{5}$
+and three points
+$\bigl(\frac{1 - s^{2}}{1 + s^{2}}, \frac{2s}{1 + s^{2}}, 0, 0, 0\bigr)$, with
+$s$ a rational approximation, of denominator at most $10^{6}$, of
+$\tan(\pi j/3 + 0.05)$ for $j = 0, 1, 2$. Its exact hull has the type of
+\texttt{fmm-9-1} \artref{catalogue}.
+
+\emph{Search.} The vector $v$ of Definition~\ref{def:convexity-certificate} consists of the monomials of
+degree at most $3$ in the $45$ coordinates $x_{i,a}$, and the program is
+reduced by the group of signed permutation matrices of determinant $1$ of
+$\mathbb{R}^{5}$, of order $1920$, as in
+\cite[Section~11.2]{medgyes-maxvol-d4-combined}. The routes, the rounding and
+the exact correction are those described there.
+
+\emph{Storage.} The certificates are stored in the format of
+\cite[Section~11.3]{medgyes-maxvol-d4-combined} \artref{archive} and deposited
+at \cite{medgyes-certificates-d5-2026}.
+
+% TODO: when the run is complete, add the table of
+% \cite[Table~2]{medgyes-maxvol-d4-combined} for n = 9: routes, largest Gram
+% block without and with the reduction, archive size, search, rebuild and
+% check times (16-core machine, 8 workers).

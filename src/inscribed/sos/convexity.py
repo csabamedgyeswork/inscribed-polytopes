@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+from math import ceil
 
 import numpy as np
 import scipy.sparse as sp
@@ -74,7 +75,7 @@ class ConvexitySearch:
     def __init__(self, cx: OrientedComplex, bound: Fraction, label: str,
                  *, eps: float = 1e-5, max_iters: int = 50_000, denominator: int = 10**9):
         self.cx, self.bound, self.label = cx, bound, label
-        self.search = CertificateSearch.for_volume_bound(cx, bound)
+        self.search = CertificateSearch.for_volume_bound(cx, bound, level=ceil(cx.d / 2))
         self.eps, self.max_iters, self.denominator = eps, max_iters, denominator
 
     def convexity_terms(self, name: str) -> list[tuple[tuple[tuple[int, ...], int], Polynomial]]:
