@@ -1,0 +1,59 @@
+\section{Introduction}
+\label{sec:intro}
+
+Which convex polytope with $n$ vertices, inscribed in the unit sphere
+$\mathbb{S}^{d-1}$ of $\mathbb{R}^{d}$, has the largest volume? In three
+dimensions the answer is known for $n \leq 10$ and for $n = 12$ and $32$, by
+the work of Fejes T\'{o}th \cite[pp.~263--264]{fejes-toth-1964}, Berman and
+Hanes \cite{berman-hanes-1970}, Wimmer \cite{wimmer-1998}, Hoehner and Ledford
+\cite{hoehner-ledford-2026} and Hoehner \cite{hoehner-2026}. In higher
+dimensions, Horv\'{a}th and L\'{a}ngi showed that maximisers are simplicial
+\cite[Lemma~1]{horvath-langi-2016}. For $n = d + 1$ the maximisers are the
+regular simplices \cite[Corollary~1]{horvath-langi-2016}, and for $n = d + 2$
+they are the convex hulls of two regular simplices of dimensions
+$\lfloor d/2\rfloor$ and $\lceil d/2\rceil$ in orthogonal subspaces
+\cite[Theorem~2]{horvath-langi-2016}. For $n = d + 3$ and odd $d$ they are
+the convex hulls of three regular simplices of dimensions $\lfloor d/3\rfloor$
+or $\lceil d/3\rceil$ in mutually orthogonal subspaces
+\cite[Theorem~3]{horvath-langi-2016}. In dimension four the cases $n = 7$ to
+$10$ were settled in \cite{medgyes-maxvol-d4-combined}.
+
+In dimension five these results settle $n \leq 8$, and $n = 9$ is the
+smallest open case. In each settled case the maximiser is the convex hull of
+$n - d$ regular simplices, with dimensions as equal as possible, in mutually
+orthogonal subspaces. For $n = 9$ this suggests a regular triangle and three
+segments, that is, a regular triangle and three diameters of
+$\mathbb{S}^{4}$ in mutually orthogonal linear subspaces. Since maximisers are
+simplicial, it suffices to compare the combinatorial types of simplicial
+$5$-polytopes with nine vertices. There are $322$ of them, as Fukuda, Miyata
+and Moriyama showed \cite[Theorem~1.2, part (b)]{fukuda-miyata-moriyama-2013},
+and we use their list of the facets of each type.
+
+We prove that the triangle and the three diameters are the only maximiser.
+
+\begin{theorem}
+  \label{thm:intro}
+  The largest volume of a $5$-polytope with nine vertices inscribed in
+  $\mathbb{S}^{4}$ is
+  \[
+    \frac{\sqrt{3}}{10} = 0.173205\ldots.
+  \]
+  It is attained only by the convex hull of a regular triangle inscribed in $\mathbb{S}^{4}$ and three
+  diameters of $\mathbb{S}^{4}$, in four mutually orthogonal linear subspaces,
+  up to orthogonal transformations.
+\end{theorem}
+
+This is Theorem~\ref{thm:v59}. The proof goes through the combinatorial types
+one by one, as in \cite{medgyes-maxvol-d4-combined}. On the type of the
+optimum, whose boundary complex is the join of the boundary of a triangle and
+three $0$-spheres, the signed volume is a single $5 \times 5$ determinant, and
+we bound it sharply by Fischer's inequality and a bound on the area vector of
+a triangle with vertices on the sphere. Each of the other $321$ types is
+excluded by a sum-of-squares certificate \cite{parrilo-2003}, a polynomial
+identity with rational coefficients, checked in exact arithmetic, that bounds
+the volume of every inscribed polytope of that type by $173/1000$. A
+certificate cannot give the sharp bound, since its bound is rational and
+$\sqrt{3}/10$ is not. After the background in Section~\ref{sec:prelim},
+Sections~\ref{sec:type} and~\ref{sec:bound} treat the type of the optimum,
+Section~\ref{sec:other} the other types, and Section~\ref{sec:computation}
+describes the computation.

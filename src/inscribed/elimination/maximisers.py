@@ -110,6 +110,20 @@ class Maximiser:
         points += [(zero, zero, x, y) for x, y in polygon(k)]
         return cls(f"join of a {m}-cycle and a {k}-cycle", tuple(points))
 
+    @classmethod
+    def triangle_diameters(cls, denominator: int = DENOMINATOR) -> Maximiser:
+        """A near-regular triangle in the plane of e_1, e_2 and the diameters [-e_k, e_k],
+        k = 3, 4, 5, vertices 0..2 and 3..8: the direct sum of a triangle and three segments,
+        of volume near sqrt(3)/10."""
+        zero, one = Fraction(0), Fraction(1)
+        points: list[tuple[Fraction, ...]] = [
+            (x, y, zero, zero, zero)
+            for x, y in (circle_point(2 * pi * j / 3 + 0.1, denominator) for j in range(3))]
+        for k in range(2, 5):
+            for sign in (one, -one):
+                points.append(tuple(sign if i == k else zero for i in range(5)))
+        return cls("direct sum of a triangle and three segments", tuple(points))
+
 
 @dataclass(frozen=True)
 class BelowMaximiser:

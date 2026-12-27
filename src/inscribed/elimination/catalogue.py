@@ -1,11 +1,14 @@
-"""The exact type catalogue of a case: oriented facets of every line of Firsching's list.
+"""The exact type catalogue of a case: oriented facets of every line of its list.
 
 Each type is stored as one line of its shard, ``results/certificates/d<d>-n<n>/types/``, with
 the facets as strings of vertex digits in the order and orientation used by the certificates.
-The facets are proved in exact arithmetic from Firsching's rational vertices: every stored
-4-set has all other vertices strictly on one side of its hyperplane, so it is a simplex facet,
-and the stored facets form a closed coherently oriented sphere, so there are no others.
-Each facet is oriented so that A_{F,j} > 0, which is the orientation with D > 0.
+For Firsching's lists the facets are proved in exact arithmetic from his rational vertices:
+every stored 4-set has all other vertices strictly on one side of its hyperplane, so it is a
+simplex facet, and the stored facets form a closed coherently oriented sphere, so there are
+no others. Each facet is oriented so that A_{F,j} > 0, which is the orientation with D > 0.
+For a list of facets without vertices (``facet_list_line``) the facets are the listed ones,
+coherently oriented; either orientation serves, since reflecting a realisation reverses the
+sign of D.
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ from scipy.spatial import ConvexHull, QhullError
 
 from ..certify import ExactCertificate
 from ..combinatorics import OrientedComplex
+from ..combinatorics.orientation import orient
 
 if TYPE_CHECKING:
     from .maximisers import Maximiser
@@ -121,6 +125,13 @@ def _exact_line(line: str) -> str:
     return _encode(ExactHull(rational_points(line)).facets())
 
 
+def facet_list_line(line: str) -> str:
+    """One line of facets ``[a,b,...] [c,d,...] ...``, coherently oriented and encoded."""
+    facets = [tuple(int(v) for v in block.split(","))
+              for block in re.findall(r"\[([^\[\]]+)\]", line)]
+    return _encode(orient(sorted(sorted(f) for f in facets)).facets)
+
+
 def canonical_form(facets: Iterable[Iterable[int]], n: int) -> tuple[int, ...]:
     """A form shared exactly by combinatorially equivalent facet systems: the least encoding
     over the leaves of colour refinement with individualisation (no pruning)."""
@@ -200,12 +211,14 @@ class TypeCatalogue:
         return self.directory / f"{self.prefix}-{lo:06d}-{lo + SHARD - 1:06d}.txt.gz"
 
     def build(self, source_lines: list[str], workers: int = 1,
-              log: Callable[[str], None] = print) -> str:
-        """Prove and write the facets of every line; returns the catalogue hash."""
+              log: Callable[[str], None] = print,
+              encode: Callable[[str], str] = _exact_line) -> str:
+        """Prove and write the facets of every line; returns the catalogue hash. ``encode``
+        turns a source line into a catalogue line, by default from Firsching's vertices."""
         self.directory.mkdir(parents=True, exist_ok=True)
         with Pool(workers) as pool:
             for lo in range(0, len(source_lines), SHARD):
-                lines = pool.map(_exact_line, source_lines[lo:lo + SHARD], chunksize=50)
+                lines = pool.map(encode, source_lines[lo:lo + SHARD], chunksize=50)
                 buffer = io.BytesIO()
                 with gzip.GzipFile(fileobj=buffer, mode="wb", mtime=0, filename="") as fh:
                     fh.write(("\n".join(lines) + "\n").encode())

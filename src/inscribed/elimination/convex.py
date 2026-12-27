@@ -250,6 +250,21 @@ def _archive_job(job):
     return label, None if cc is None else (cc.digest(), archive.encode(cc))
 
 
+def _certify_archive_job(job):
+    """``_certify_job`` that also writes a proved certificate to ``target`` in the archive
+    format, in the worker; returns the outcome without the certificate and the file size."""
+    label, bound, routes, target = job
+    outcome = certify(label, bound, routes)
+    if outcome.certificate is None:
+        return Outcome(outcome.entry, None), None
+    raw = archive.encode(outcome.certificate)
+    path = Path(target)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.with_suffix(".part").write_bytes(raw)
+    path.with_suffix(".part").rename(path)
+    return Outcome(outcome.entry, None), len(raw)
+
+
 def _check_archived(job):
     """Decode the file at (path, offset, size) and check it; the SHA-256 is recomputed."""
     name, path, offset, size, bound = job
@@ -326,14 +341,29 @@ class ConvexCampaign:
                      or Fraction(entries[label].bound) != self.bound)]
 
     def run(self, labels: list[str], *, routes: tuple[str, ...] = DEFAULT_ROUTES,
-            retry_failed: bool = False) -> dict[str, int]:
+            retry_failed: bool = False, out: Path | None = None) -> dict[str, int]:
+        """Certify every pending label. With ``out``, each proved certificate is also written
+        as in ``archive``, by the worker that proved it, before its ledger line."""
         todo = self.pending(labels, retry_failed)
         self.log(f"{len(labels)} labels, {len(labels) - len(todo)} already done")
         counts: dict[str, int] = {}
+        index = None if out is None else out / "index.tsv"
+        if out is not None:
+            out.mkdir(parents=True, exist_ok=True)
         with self._pool() as pool:
-            jobs = [(label, self.bound, routes, False) for label in todo]
-            for k, outcome in enumerate(pool.imap_unordered(_certify_job, jobs), 1):
+            results: Iterator[tuple[Outcome, int | None]]
+            if out is None:
+                plain = [(label, self.bound, routes, False) for label in todo]
+                results = ((o, None) for o in pool.imap_unordered(_certify_job, plain))
+            else:
+                kept = [(label, self.bound, routes, str(self._archive_path(out, label)))
+                        for label in todo]
+                results = pool.imap_unordered(_certify_archive_job, kept)
+            for k, (outcome, size) in enumerate(results, 1):
                 e = outcome.entry
+                if index is not None and size is not None:
+                    with index.open("a") as fh:
+                        fh.write(f"{e.label}\t{e.route}\t{e.sha256}\tmatch\t{size}\n")
                 self.ledger.append(e)
                 counts[e.status] = counts.get(e.status, 0) + 1
                 tried = ", ".join(f"{r} {m:+.4f}" for r, m in e.attempts)
@@ -341,6 +371,9 @@ class ConvexCampaign:
                          f"{e.status} ({tried}; {e.seconds:.0f}s)")
         self.ledger.seal()
         return counts
+
+    def _archive_path(self, out: Path, label: str) -> Path:
+        return out / "certificates" / self.ledger._stem(label).name / f"{label}{archive.SUFFIX}"
 
     def verify(self, labels: list[str], write: Path | None = None) -> dict[str, list[str]]:
         """Rebuild the certificate of every label with its recorded route and check it exactly.
@@ -384,7 +417,7 @@ class ConvexCampaign:
             return self.ledger._stem(label).name
 
         def path(label: str) -> Path:
-            return out / "certificates" / shard(label) / f"{label}{archive.SUFFIX}"
+            return self._archive_path(out, label)
 
         todo = [label for label in dict.fromkeys(labels) if label in proved
                 and not path(label).exists() and not (out / f"{shard(label)}.tar").exists()]
