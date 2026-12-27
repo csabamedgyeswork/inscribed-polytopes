@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{booktabs}
 % sn-mathphys-num writes author-year \bibitem labels; natbib prints them as numbers.
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
@@ -19,8 +20,7 @@
 %% confused with the bibliography. Set \repobase and \repocommit once; every
 %% link and every citation follows.
 \newcommand{\repobase}{https://github.com/csabamedgyeswork/inscribed-polytopes}
-% TODO: set to the tag of the submitted version.
-\newcommand{\repocommit}{dim5vert9}
+\newcommand{\repocommit}{maxvol-d5-n9-v1}
 \newcommand{\repohref}{\href{\repobase}{\texttt{\repobase}}}
 % \nolinkurl rather than \texttt so a long path may break after a slash.
 \newcommand{\artpath}[1]{\href{\repobase/tree/\repocommit/#1}{\nolinkurl{#1}}}
