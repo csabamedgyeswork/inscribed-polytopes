@@ -1,0 +1,182 @@
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Inscribed polytopes}
+
+\begin{cited}{Notation}{{\cite[Section~1]{horvath-langi-2016}}}
+  Throughout the paper, by a polytope we mean a convex polytope. The vertex set
+  of a polytope $P$ is denoted by $V(P)$. We denote the family of
+  $d$-dimensional polytopes, with $n$ vertices and inscribed in the unit sphere
+  $\mathbb{S}^{d-1}$, by $\mathcal{P}_{d}(n)$. We denote $d$-dimensional
+  volume by $\vol_{d}$, and set
+  $v_{d}(n) = \max\{\vol_{d}(P) : P \in \mathcal{P}_{d}(n)\}$.
+\end{cited}
+
+Two polytopes are \emph{combinatorially equivalent} if their facet--vertex
+incidence matrices differ only by permutations of rows and columns
+\cite[Section~15.1.1]{henk-richter-gebert-ziegler-2017}. For simplicial
+polytopes this means that a bijection between the vertex sets carries the
+vertex sets of the facets of one onto those of the other.
+
+\begin{cited}{Definition 1}{{\cite[Section~2]{horvath-langi-2016}}}
+  Let $P \in \mathcal{P}_{d}(n)$ be a $d$-polytope with
+  $V(P) = \{p_{1}, p_{2}, \ldots, p_{n}\}$. If for each $i$, there is an open
+  set $U_{i} \subset \mathbb{S}^{d-1}$ such that $p_{i} \in U_{i}$, and for any
+  $q \in U_{i}$, we have
+  \begin{equation*}
+    \vol_{d}\bigl(\conv((V(P) \setminus \{p_{i}\}) \cup \{q\})\bigr)
+      \leq \vol_{d}(P),
+  \end{equation*}
+  then we say that $P$ satisfies Property Z.
+\end{cited}
+
+For $n \geq d + 1$, $v_{d}(n)$ is attained, and every
+$P \in \mathcal{P}_{d}(n)$ with $\vol_{d}(P) = v_{d}(n)$ satisfies Property Z
+\cite[Remarks~2.1 and~2.4]{medgyes-maxvol-d4-combined}. With the following
+lemma, this reduces the problem to simplicial polytopes.
+
+\begin{lemma}[{\cite[Lemma~1, part (1.2)]{horvath-langi-2016}}]
+  \label{lem:simplicial}
+  Every $P \in \mathcal{P}_{d}(n)$ satisfying Property Z is simplicial.
+\end{lemma}
+
+\subsection{Signed volume}
+
+For $v_{1}, \ldots, v_{d} \in \mathbb{R}^{d}$, $\det(v_{1}, \ldots, v_{d})$
+denotes the determinant of the matrix with columns $v_{1}, \ldots, v_{d}$.
+
+\begin{definition}[{\cite[Definition~2.6]{medgyes-maxvol-d4-combined}}]
+  \label{def:oriented-complex}
+  An \emph{orientation} of a finite set is an ordering of its elements up to
+  even permutations. Let $\mathcal{C} = (n, \mathcal{F})$, where
+  $\mathcal{F}$ is a finite set of ordered $d$-tuples
+  $F = (F_{1}, \ldots, F_{d})$ of distinct elements of $\{1, \ldots, n\}$,
+  called facets. Deleting $F_{a}$ gives a ridge, with the orientation of
+  $(F_{1}, \ldots, \widehat{F_{a}}, \ldots, F_{d})$ if $a$ is even and the
+  opposite one if $a$ is odd. The orientation of $\mathcal{C}$ is
+  \emph{coherent} if every ridge lies in exactly two facets and these induce
+  opposite orientations on it.
+\end{definition}
+
+We write $p_{F}$ for the set $\{p_{F_{1}}, \ldots, p_{F_{d}}\}$.
+
+\begin{definition}[{\cite[Definition~2.7]{medgyes-maxvol-d4-combined}}]
+  \label{def:signed-volume}
+  A point $p = (p_{1}, \ldots, p_{n}) \in (\mathbb{R}^{d})^{n}$
+  \emph{realises} $\mathcal{C}$ if $P = \conv\{p_{1}, \ldots, p_{n}\}$ has
+  $n$ distinct vertices $p_{1}, \ldots, p_{n}$ and its facets are exactly the
+  simplices
+  $\conv p_{F}$, $F \in \mathcal{F}$. The \emph{signed volume} of $p$ is
+  \begin{equation}
+    \label{eq:signed-volume}
+    D(p) = \sum_{F \in \mathcal{F}} \det(p_{F_{1}}, \ldots, p_{F_{d}}).
+  \end{equation}
+\end{definition}
+
+\begin{lemma}[{\cite[Lemma~2.8]{medgyes-maxvol-d4-combined}}]
+  \label{lem:volume}
+  If the orientation of $\mathcal{C}$ is coherent and $p$ realises
+  $\mathcal{C}$, then
+  \[
+    d!\,\vol_{d}(\conv\{p_{1}, \ldots, p_{n}\}) = |D(p)|.
+  \]
+\end{lemma}
+
+\subsection{Convexity certificates}
+
+Types other than that of the optimum are excluded by the certificates of
+\cite[Section~6]{medgyes-maxvol-d4-combined}, which are defined there for every
+$d$. We write $x_{i} = (x_{i,1}, \ldots, x_{i,d})$ for the coordinates of
+$p_{i}$ and regard $D$ as a polynomial in the $x_{i,a}$.
+
+\begin{definition}[{\cite[Definition~6.1]{medgyes-maxvol-d4-combined}}]
+  \label{def:facet-polynomial}
+  For $F \in \mathcal{F}$ and $j \in \{1, \ldots, n\}$ with $j \notin F$, the
+  \emph{facet polynomial} is
+  \begin{equation}
+    \label{eq:facet-polynomial}
+    A_{F,j}(x) = \det\bigl(x_{F_{1}} - x_{j}, \ldots, x_{F_{d}} - x_{j}\bigr).
+  \end{equation}
+\end{definition}
+
+\begin{definition}[{\cite[Definition~6.3]{medgyes-maxvol-d4-combined}}]
+  \label{def:convexity-certificate}
+  Let $v_{1}(x), \ldots, v_{r}(x)$ be vectors of monomials of degree at most
+  $\lceil d/2 \rceil$ in the $x_{i,a}$. A \emph{convexity certificate} for $\mathcal{C}$ and
+  $\beta \in \mathbb{Q}$ consists of symmetric positive definite matrices
+  $Q_{1}, \ldots, Q_{r}$ with rational entries, polynomials
+  $h_{1}, \ldots, h_{n}$ with rational coefficients, and rationals
+  $\lambda_{F,j} \geq 0$ for $F \in \mathcal{F}$ and $j \notin F$, such that
+  \begin{equation}
+    \label{eq:convexity-certificate}
+    \beta - D(x)
+    = \sum_{b=1}^{r} v_{b}(x)^{\mathsf{T}} Q_{b}\, v_{b}(x)
+      + \sum_{F \in \mathcal{F}} \sum_{j \notin F} \lambda_{F,j}\, A_{F,j}(x)
+      + \sum_{i=1}^{n} h_{i}(x)\bigl(|x_{i}|^{2} - 1\bigr)
+  \end{equation}
+  holds identically as polynomials in the $x_{i,a}$.
+\end{definition}
+
+For $d = 5$ the monomials have degree at most $3$.
+
+\begin{proposition}[{\cite[Proposition~6.4]{medgyes-maxvol-d4-combined}}]
+  \label{prop:convexity-certificate}
+  Suppose the orientation of $\mathcal{C}$ is coherent and a convexity
+  certificate for $\mathcal{C}$ and $\beta$ exists. Then every polytope
+  inscribed in $\mathbb{S}^{d-1}$ that realises $\mathcal{C}$ has volume at
+  most $\beta/d!$.
+\end{proposition}
+
+A convexity certificate is finite rational data, and the exact verifier of
+\cite[Section~6.3]{medgyes-maxvol-d4-combined} checks the hypotheses of
+Proposition~\ref{prop:convexity-certificate} in rational arithmetic: the signs of the multipliers, the
+identity \eqref{eq:convexity-certificate} coefficient by coefficient, the
+positive definiteness of the $Q_{b}$, and the coherence of the stored facets
+and their vertex sets.
+
+\subsection{Bivectors}
+
+\begin{definition}
+  The space $\Lambda^{2}\mathbb{R}^{N}$ of \emph{bivectors} is the space of
+  real skew-symmetric $N \times N$ matrices. The \emph{wedge product} of
+  $v, w \in \mathbb{R}^{N}$ is the bivector
+  $v \wedge w = vw^{\mathsf{T}} - wv^{\mathsf{T}}$. On
+  $\Lambda^{2}\mathbb{R}^{N}$ we use the inner product
+  $\langle X, Y\rangle = \frac12\operatorname{tr}(X^{\mathsf{T}}Y)$ and the
+  norm $|X| = \langle X, X\rangle^{1/2}$.
+\end{definition}
+
+The wedge product is bilinear and $w \wedge v = -\,v \wedge w$, so
+$v \wedge v = 0$.
+
+\begin{lemma}[Lagrange's identity]
+  \label{lem:lagrange}
+  For $a, b \in \mathbb{R}^{N}$,
+  $|a \wedge b|^{2} = |a|^{2}|b|^{2} - (a \cdot b)^{2}$.
+\end{lemma}
+
+\begin{proof}
+  With $X = a \wedge b$, we have $X^{\mathsf{T}}X = (ba^{\mathsf{T}} -
+  ab^{\mathsf{T}})(ab^{\mathsf{T}} - ba^{\mathsf{T}})$, and since
+  $\operatorname{tr}(uv^{\mathsf{T}}wz^{\mathsf{T}}) = (v \cdot w)(u \cdot z)$,
+  its trace is $2|a|^{2}|b|^{2} - 2(a \cdot b)^{2}$, which is
+  $2|X|^{2}$.
+\end{proof}
+
+We use it in the form $|a \wedge b| \leq |a|\,|b| \leq
+\frac12(|a|^{2} + |b|^{2})$, where both inequalities are equalities if and
+only if $a \cdot b = 0$ and $|a| = |b|$.
+
+\subsection{Direct sums}
+
+\begin{definition}[{\cite[Definition~2.16]{medgyes-maxvol-d4-combined}}]
+  Let $P \subseteq \mathbb{R}^{d}$ and $P' \subseteq \mathbb{R}^{d'}$ be a
+  $d$-polytope and a $d'$-polytope, both with the origin in their interiors.
+  Their \emph{direct sum} is
+  $P \oplus P' = \conv(\{(p, 0) : p \in P\} \cup \{(0, p') : p' \in P'\})$.
+\end{definition}
+
+By \cite[Section~15.1.3]{henk-richter-gebert-ziegler-2017}, if $P$ has $n$
+vertices and $m$ facets and $P'$ has $n'$ vertices and $m'$ facets, then
+$P \oplus P'$ is $(d + d')$-dimensional, with $n + n'$ vertices and
+$m \cdot m'$ facets.

@@ -1,0 +1,155 @@
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{booktabs}
+% sn-mathphys-num writes author-year \bibitem labels; natbib prints them as numbers.
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\spn}{span}
+
+%% Artifact references: a second reference group pointing into the repository
+%% rather than the literature, numbered [R1], [R2], ... so that it cannot be
+%% confused with the bibliography. Set \repobase and \repocommit once; every
+%% link and every citation follows.
+\newcommand{\repobase}{https://github.com/csabamedgyeswork/inscribed-polytopes}
+\newcommand{\repocommit}{maxvol-d5-n9-v1}
+\newcommand{\repohref}{\href{\repobase}{\texttt{\repobase}}}
+% \nolinkurl rather than \texttt so a long path may break after a slash.
+\newcommand{\artpath}[1]{\href{\repobase/tree/\repocommit/#1}{\nolinkurl{#1}}}
+
+\newcounter{artifact}
+\newenvironment{artifactlist}
+  {\sloppy % entries are mostly path, so prefer stretched spaces to overrun
+   \begin{list}{[R\arabic{artifact}]}
+     {\usecounter{artifact}%
+      \setlength{\labelwidth}{3.1em}\setlength{\leftmargin}{3.7em}%
+      \setlength{\labelsep}{0.6em}\setlength{\itemsep}{0.15ex}%
+      \setlength{\parsep}{0pt}}}
+  {\end{list}}
+\newcommand{\artifact}[3]{\item\label{art:#1}\artpath{#2}, #3}
+\newcommand{\artref}[1]{\hyperref[art:#1]{[R\ref*{art:#1}]}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% A quoted statement kept under the name and number of its source.
+\newcommand{\citedname}{}
+\newtheorem*{citedstatement}{\citedname}
+\newenvironment{cited}[2]
+  {\renewcommand{\citedname}{#1}\begin{citedstatement}[#2]}
+  {\end{citedstatement}}
+
+\title[Inscribed $5$-polytopes of maximal volume with nine vertices]
+      {Inscribed $5$-polytopes of maximal volume\\ with nine vertices}
+\author{Csaba Medgyes}
+\address{Budapest, Hungary\newline
+  ORCID: \href{https://orcid.org/0000-0002-2401-2140}{0000-0002-2401-2140}}
+\email{csaba.medgyes.work@gmail.com}
+
+\subjclass[2020]{Primary 52B11; Secondary 52A38, 52A40}
+\keywords{inscribed polytope, maximal volume, $5$-polytope, simplicial
+  polytope, combinatorial type, direct sum}
+
+\begin{document}
+
+\begin{abstract}
+  We determine the largest volume of a $5$-polytope with nine vertices
+  inscribed in the unit sphere $\mathbb{S}^{4}$. It is $\sqrt{3}/10$, and it
+  is attained only by the convex hull of a regular triangle and three
+  diameters of $\mathbb{S}^{4}$ in four mutually orthogonal linear subspaces,
+  up to orthogonal transformations. Nine is the smallest number of vertices
+  for which the results of Horv\'ath and L\'angi do not determine the
+  maximiser in dimension five. By another result of theirs, a polytope of
+  maximal volume is simplicial, so it suffices to bound the volume of each of
+  the $322$ combinatorial types of simplicial $5$-polytopes with nine
+  vertices. For the type of the optimum, whose boundary complex is the join
+  of the boundary of a triangle and three $0$-spheres, the volume is a single
+  determinant, and we obtain a sharp bound from Fischer's inequality and a
+  bound on the area vector of a triangle. Each of the other $321$ types is
+  excluded by a sum-of-squares certificate, verified in exact rational
+  arithmetic, which bounds the volume of every inscribed polytope of that
+  type below the optimum.
+\end{abstract}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/preliminaries}
+\input{sections/type}
+\input{sections/bound}
+\input{sections/elimination}
+\input{sections/computation}
+
+\section*{Related work}
+
+Ye \cite{ye-d5-n9-2026} announced the same theorem on 24 December 2026, with a
+different proof.
+
+\section*{AI assistance}
+
+An AI assistant was used during this work, including for mathematical
+discussion and drafting the text. The proofs do not depend on the assistant:
+they rest on the cited results, on the arguments given here, and on the
+certificates, which the exact verifier checks.
+
+\section*{Code and data}
+\label{sec:artifacts}
+
+{\footnotesize
+Everything reported here is available at \repohref, in the version tagged
+\href{\repobase/tree/\repocommit}{\texttt{\repocommit}}, and the certificates
+are deposited at \cite{medgyes-certificates-d5-2026}. The entries below are
+cited as [R$k$]; they are artifacts rather than literature and are numbered
+separately from the bibliography.
+
+\begin{artifactlist}
+  % Not in the repository: setup_data.py downloads it into data/.
+  \item\label{art:data}\nolinkurl{data/polytope_n9d5.txt}, the list of
+    Fukuda, Miyata and Moriyama of the combinatorial types of $5$-polytopes
+    with nine vertices, fetched by \artpath{scripts/setup\_data.py}
+  \artifact{cases}{src/inscribed/elimination/cases.py}{the bound, the
+    SHA-256 of the list and the rational near-optimum, with
+    \artpath{src/inscribed/elimination/maximisers.py}}
+  \artifact{catalogue}{results/certificates/d5-n09}{the oriented facets of
+    the $322$ simplicial types in \nolinkurl{types}, their lines in the list
+    in \nolinkurl{source_lines.json}, the checks of Lemma~\ref{lem:data} in
+    \nolinkurl{audit.json} and the ledger in \nolinkurl{ledger}, built by
+    \artpath{src/inscribed/elimination/catalogue.py}}
+  \artifact{pipeline}{scripts/eliminate\_d5n9.py}{the steps of
+    Section~\ref{sec:computation}, with the search in
+    \artpath{src/inscribed/sos/convexity.py}, the symmetry reduction in
+    \artpath{src/inscribed/sos/reduction.py} and the rounding in
+    \artpath{src/inscribed/sos/rounding.py}}
+  \artifact{archive}{src/inscribed/certify/archive.py}{the file format of the
+    certificates}
+  \artifact{verifier}{src/inscribed/certify/convexity.py}{the exact verifier,
+    with \artpath{src/inscribed/certify/verify.py} and
+    \artpath{src/inscribed/combinatorics/complex.py} checking coherence}
+  \artifact{tests}{tests/papers/maxvol\_d5\_n9/test\_d5n9.py}{tests of this
+    paper: Lemma~\ref{lem:data} from the catalogue and from the list, the
+    complex $\mathcal{K}$ and the volume in Lemma~\ref{lem:realise}, the
+    printed bound and $\beta$, and the ledger}
+\end{artifactlist}
+}
+
+% Springer Nature Math and Physical Sciences style (template v3.1, December 2024),
+% used unmodified as its licence requires; the @settings entry sorts it by surname.
+\providecommand{\bibcommenthead}{}% written by the style, defined only in sn-jnl.cls
+\nocite{sn-settings}
+\bibliographystyle{sn-mathphys-num}
+\bibliography{references}
+
+\end{document}

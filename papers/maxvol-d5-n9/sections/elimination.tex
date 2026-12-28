@@ -1,0 +1,92 @@
+\section{The other types}
+\label{sec:other}
+
+Section~\ref{sec:bound} bounds the volume of the type of
+Lemma~\ref{lem:realise}. This section bounds every other simplicial type below
+it, by the certificates of Section~\ref{sec:prelim}.
+
+\begin{theorem}[{\cite[Theorem~1.2, part (b)]{fukuda-miyata-moriyama-2013}}]
+  \label{thm:fmm}
+  There are exactly $47923$ combinatorial types of $5$-polytopes with nine
+  vertices, and $322$ of them are simplicial.
+\end{theorem}
+
+Fukuda, Miyata and Moriyama list these types in a file with one line per type,
+giving the vertex sets of its facets on the vertices $0, \ldots, 8$
+\artref{data}. The simplicial types are those whose facets all have five
+vertices; they are the last $322$ lines, and we label them
+\texttt{fmm-9-0} to \texttt{fmm-9-321} in file order.
+
+\begin{lemma}
+  \label{lem:data}
+  The types \texttt{fmm-9-0} to \texttt{fmm-9-321} are pairwise distinct and
+  are all the combinatorial types of simplicial $5$-polytopes with nine
+  vertices. Each has a coherent orientation, and the type of
+  \texttt{fmm-9-1} is that of the polytope of Lemma~\ref{lem:realise}.
+\end{lemma}
+
+\begin{proof}
+  We check by exact computation \artref{catalogue}, \artref{tests} that
+  exactly $322$ lines of the file have only $5$-element facets, that in each
+  of them every $4$-subset of a facet lies in exactly two facets, and that the
+  $322$ facet systems have pairwise distinct canonical forms under
+  relabelling. Since every line of the file is a type, the $322$ lines are
+  $322$ distinct simplicial types, so by Theorem~\ref{thm:fmm} they are all of them.
+  Each is the boundary complex of a simplicial $5$-polytope, a $4$-sphere, so
+  it has a coherent orientation; the catalogue stores one \artref{catalogue},
+  and the verifier checks it. The facets of \texttt{fmm-9-1} are exactly the
+  vertex sets of the facets of $\mathcal{K}$ for the triangle $\{3, 4, 5\}$
+  and the pairs $\{0, 8\}$, $\{1, 7\}$, $\{2, 6\}$, which by
+  Lemma~\ref{lem:realise} are those of the polytope there.
+\end{proof}
+
+The proofs below use the file only through Lemma~\ref{lem:data}: the
+certificates hold for any coherent orientation, and the list is complete by
+Theorem~\ref{thm:fmm}.
+
+\begin{proposition}
+  \label{prop:rivals}
+  Every simplicial $P \in \mathcal{P}_{5}(9)$ that is not combinatorially
+  equivalent to the polytope of Lemma~\ref{lem:realise} has
+  $\vol_{5}(P) \leq 173/1000$.
+\end{proposition}
+
+\begin{proof}
+  By Lemma~\ref{lem:data}, $P$ is combinatorially equivalent to
+  \texttt{fmm-9-$k$} for some $k \neq 1$. For each of these $321$ values of
+  $k$, the catalogue \artref{catalogue} gives a coherently oriented
+  $\mathcal{C}_{k} = (9, \mathcal{F}_{k})$ whose facet vertex sets are those
+  of \texttt{fmm-9-$k$}, and there is a convexity certificate for
+  $\mathcal{C}_{k}$ and $\beta = 519/25$ that passes the checks of the exact
+  verifier \artref{verifier}, \cite{medgyes-certificates-d5-2026}
+  (Section~\ref{sec:computation}). Since $P$ is combinatorially equivalent to
+  \texttt{fmm-9-$k$}, its vertices can be listed as
+  $p = (p_{1}, \ldots, p_{9})$ so that $p$ realises $\mathcal{C}_{k}$, and
+  Proposition~\ref{prop:convexity-certificate} gives
+  $\vol_{5}(P) \leq \beta/5! = 173/1000$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:v59}
+  \[
+    v_{5}(9) = \frac{\sqrt{3}}{10} = 0.173205\ldots,
+  \]
+  and every $P \in \mathcal{P}_{5}(9)$ with $\vol_{5}(P) = v_{5}(9)$ is, up to
+  an orthogonal transformation, the polytope of Lemma~\ref{lem:realise}: the
+  convex hull of a regular triangle inscribed in $\mathbb{S}^{4}$ and three
+  diameters of $\mathbb{S}^{4}$, in four mutually orthogonal linear subspaces.
+\end{theorem}
+
+\begin{proof}
+  By Lemma~\ref{lem:realise}, $v_{5}(9) \geq \sqrt{3}/10$.
+
+  Let $P \in \mathcal{P}_{5}(9)$ with $\vol_{5}(P) = v_{5}(9)$, which exists by
+  \cite[Remark~2.1]{medgyes-maxvol-d4-combined}. By
+  \cite[Remark~2.4]{medgyes-maxvol-d4-combined} and
+  Lemma~\ref{lem:simplicial}, $P$ is simplicial. Since
+  $173/1000 < \sqrt{3}/10$, Proposition~\ref{prop:rivals} shows that $P$ is
+  combinatorially equivalent to the polytope of Lemma~\ref{lem:realise}, and
+  Corollary~\ref{cor:main} gives $v_{5}(9) = \vol_{5}(P) \leq \sqrt{3}/10$.
+  So $v_{5}(9) = \sqrt{3}/10$, and the equality case of
+  Corollary~\ref{cor:main} identifies $P$.
+\end{proof}

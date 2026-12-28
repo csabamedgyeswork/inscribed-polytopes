@@ -1,0 +1,168 @@
+\section{The type of a triangle and three diameters}
+\label{sec:type}
+
+We first describe the boundary complex of the direct sum of a triangle and
+three segments, together with a coherent orientation.
+
+\begin{definition}
+  \label{def:K}
+  Label the nine vertices by $a_{1}, a_{2}, a_{3}$ (the vertices of the
+  triangle, with indices modulo $3$) and three pairs
+  $\{p_{1}, q_{1}\}$, $\{p_{2}, q_{2}\}$, $\{p_{3}, q_{3}\}$ (the endpoints of
+  the three segments). For each edge $(a_{i}, a_{i+1})$ of the triangle
+  ($i \in \mathbb{Z}_{3}$) and each choice $s = (s_{1}, s_{2}, s_{3})$ with
+  $s_{k} \in \{p_{k}, q_{k}\}$, let
+  $\varepsilon(s) = (-1)^{\#\{k : s_{k} = q_{k}\}}$, and define the ordered
+  facet
+  \[
+    F_{i,s} =
+    \begin{cases}
+      (a_{i}, a_{i+1}, s_{1}, s_{2}, s_{3}), & \varepsilon(s) = 1,\\
+      (a_{i+1}, a_{i}, s_{1}, s_{2}, s_{3}), & \varepsilon(s) = -1.
+    \end{cases}
+  \]
+  Let $\mathcal{K} = (9, \mathcal{F})$, where $\mathcal{F}$ consists of the
+  $3 \cdot 2^{3} = 24$ facets $F_{i,s}$.
+\end{definition}
+
+As a simplicial complex, $\mathcal{K}$ is the join of the boundary of a
+triangle and three $0$-spheres: each facet combines one edge of $a_{1}a_{2}a_{3}$
+with one vertex from each pair $\{p_{k}, q_{k}\}$. On the optimum, replacing a
+vertex $p_{k} = e_{k+2}$ by its antipode $q_{k} = -e_{k+2}$ reverses the sign
+of the determinant; swapping $a_{i}$ and $a_{i+1}$ whenever $s$ contains an
+odd number of $q_{k}$'s compensates for these sign changes, so $F_{i,s}$ has
+the orientation of $(a_{i}, a_{i+1}, s_{1}, s_{2}, s_{3})$ when
+$\varepsilon(s) = 1$ and the opposite one when $\varepsilon(s) = -1$.
+
+\begin{lemma}
+  \label{lem:coherent}
+  The orientation of $\mathcal{K}$ is coherent.
+\end{lemma}
+
+\begin{proof}
+  Reversing the orientation of a facet reverses the orientation it induces on
+  every ridge, so $F_{i,s}$ induces the same orientation as
+  $(a_{i}, a_{i+1}, s_{1}, s_{2}, s_{3})$ when $\varepsilon(s) = 1$ and the
+  opposite one when $\varepsilon(s) = -1$. A ridge omits either a vertex of
+  the triangle or a vertex $s_{k}$, so there are two cases.
+
+  The ridge $\{a_{i}, s_{1}, s_{2}, s_{3}\}$ lies in exactly the facets
+  $F_{i-1,s}$ and $F_{i,s}$, which contain the two edges of the triangle
+  through $a_{i}$. Both carry the same sign $\varepsilon(s)$, so it suffices
+  to compare $(a_{i-1}, a_{i}, s_{1}, s_{2}, s_{3})$ and
+  $(a_{i}, a_{i+1}, s_{1}, s_{2}, s_{3})$. Deleting entry~$1$ of the first,
+  an odd position, gives the opposite of $(a_{i}, s_{1}, s_{2}, s_{3})$;
+  deleting entry~$2$ of the second, an even position, gives
+  $(a_{i}, s_{1}, s_{2}, s_{3})$ itself.
+
+  The ridge obtained from $F_{i,s}$ by omitting $s_{k}$ lies in exactly
+  $F_{i,s}$ and $F_{i,s'}$, where $s'$ differs from $s$ only in its $k$-th
+  entry. Both induce it by deleting entry $k + 2$ of
+  $(a_{i}, a_{i+1}, \ldots)$, so before the signs they induce the same
+  orientation; since $\varepsilon(s') = -\varepsilon(s)$, they induce
+  opposite ones.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:det}
+  For every $x = (a_{1}, a_{2}, a_{3}, p_{1}, q_{1}, p_{2}, q_{2}, p_{3},
+  q_{3}) \in (\mathbb{R}^{5})^{9}$,
+  \[
+    D(x) = \det\bigl(a_{2} - a_{1},\ a_{3} - a_{1},\ p_{1} - q_{1},\
+      p_{2} - q_{2},\ p_{3} - q_{3}\bigr).
+  \]
+\end{lemma}
+
+\begin{proof}
+  By the orientation of $F_{i,s}$ noted after Definition~\ref{def:K},
+  $D(x) = \sum_{i}\sum_{s} \varepsilon(s)\det(a_{i}, a_{i+1}, s_{1}, s_{2},
+  s_{3})$. Since $\varepsilon(s)$ is the product of $+1$ for $s_{k} = p_{k}$
+  and $-1$ for $s_{k} = q_{k}$, multilinearity in the last three columns gives
+  \[
+    \sum_{s} \varepsilon(s)\det(a_{i}, a_{i+1}, s_{1}, s_{2}, s_{3})
+    = \det(a_{i}, a_{i+1}, p_{1} - q_{1}, p_{2} - q_{2}, p_{3} - q_{3}).
+  \]
+  Abbreviating the last three columns by $w$ and expanding the first two,
+  \[
+    \det(a_{2} - a_{1}, a_{3} - a_{1}, w)
+    = \det(a_{2}, a_{3}, w) - \det(a_{2}, a_{1}, w) - \det(a_{1}, a_{3}, w)
+    = \sum_{i \in \mathbb{Z}_{3}} \det(a_{i}, a_{i+1}, w),
+  \]
+  since $\det(a_{1}, a_{1}, w) = 0$ and swapping two columns changes the sign.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:realise}
+  Let $e_{1}, \ldots, e_{5}$ be an orthonormal basis of $\mathbb{R}^{5}$, and
+  let
+  \[
+    a_{i} = \cos\tfrac{2\pi i}{3}\,e_{1} + \sin\tfrac{2\pi i}{3}\,e_{2}, \qquad
+    p_{k} = e_{k+2}, \qquad q_{k} = -e_{k+2}
+  \]
+  for $i, k = 1, 2, 3$. Then $P = \conv\{a_{i}, p_{k}, q_{k}\} \in
+  \mathcal{P}_{5}(9)$, the point $(a_{1}, a_{2}, a_{3}, p_{1}, q_{1}, p_{2},
+  q_{2}, p_{3}, q_{3})$ realises $\mathcal{K}$, and
+  $\vol_{5}(P) = \sqrt{3}/10$.
+\end{lemma}
+
+\begin{proof}
+  $P$ is the direct sum of an equilateral triangle inscribed in the unit
+  circle of $\spn(e_{1}, e_{2})$ and three segments $[-e_{k+2}, e_{k+2}]$,
+  all with the origin in their relative interiors. If two polytopes contain
+  the balls of radius $r$ about the origin, their direct sum contains the
+  ball of radius $r/\sqrt{2}$, so each partial sum again has the origin in
+  its interior. By the facts on direct
+  sums in Section~\ref{sec:prelim}, applied three times, $P$ is
+  $5$-dimensional and has $9$ vertices and $3 \cdot 2^{3} = 24$ facets. All
+  nine points are unit vectors, so $P \in \mathcal{P}_{5}(9)$.
+
+  It remains to show that each of the $24$ distinct simplices
+  $\conv\{a_{i}, a_{i+1}, s_{1}, s_{2}, s_{3}\}$ is a facet. Fix $i$ and $s$,
+  let $\sigma_{k} = 1$ if $s_{k} = p_{k}$ and $\sigma_{k} = -1$ otherwise,
+  let $\nu_{i} = \cos\frac{(2i+1)\pi}{3}\,e_{1} + \sin\frac{(2i+1)\pi}{3}\,e_{2}$,
+  the unit vector towards the midpoint of the edge from $a_{i}$ to
+  $a_{i+1}$, and let
+  \[
+    \varphi(x) = 2\,\nu_{i} \cdot x + \sum_{k=1}^{3} \sigma_{k}\, e_{k+2} \cdot x.
+  \]
+  At $a_{j}$ the sum vanishes and
+  $2\,\nu_{i} \cdot a_{j} = 2\cos\frac{(2j-2i-1)\pi}{3}$, which equals $1$
+  for $j \in \{i, i+1\}$ and $-2$ for the third vertex. At $\pm e_{m+2}$ the
+  first term vanishes and the sum is $\pm\sigma_{m} \leq 1$, with equality
+  only at $s_{m}$. Since $\varphi$ is linear and $\varphi \leq 1$ at every
+  vertex, $\varphi \leq 1$ on $P$ and
+  $P \cap \{\varphi = 1\} = \conv\{a_{i}, a_{i+1}, s_{1}, s_{2}, s_{3}\}$.
+  This face is $4$-dimensional, as $a_{i}, a_{i+1}$ span
+  $\spn(e_{1}, e_{2})$ and $s_{k} = \pm e_{k+2}$, so the five points are
+  linearly, hence affinely, independent. Thus the $24$ simplices are facets,
+  and since $P$ has $24$ facets, they are all of them.
+
+  By Lemmas~\ref{lem:coherent}, \ref{lem:volume} and~\ref{lem:det},
+  $5!\,\vol_{5}(P)$ is the absolute value of the determinant of
+  Lemma~\ref{lem:det}. Here $a_{2} - a_{1}$ and $a_{3} - a_{1}$ span a
+  triangle of area $\frac{3\sqrt{3}}{4}$ in $\spn(e_{1}, e_{2})$ (so their
+  $2 \times 2$ determinant has absolute value $\frac{3\sqrt{3}}{2}$) and
+  $p_{k} - q_{k} = 2e_{k+2}$, so
+  $|D| = \frac{3\sqrt{3}}{2} \cdot 2^{3} = 12\sqrt{3}$ and
+  $\vol_{5}(P) = 12\sqrt{3}/5! = \sqrt{3}/10$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:labelling}
+  Let $P \in \mathcal{P}_{5}(9)$ be combinatorially equivalent to the polytope
+  of Lemma~\ref{lem:realise}. Then the vertices of $P$ can be labelled
+  $a_{1}, a_{2}, a_{3}, p_{1}, q_{1}, p_{2}, q_{2}, p_{3}, q_{3}$ so that
+  this $9$-tuple realises $\mathcal{K}$.
+\end{lemma}
+
+\begin{proof}
+  Let $P_{0}$ be the polytope of Lemma~\ref{lem:realise}. Since $P$ and
+  $P_{0}$ are combinatorially equivalent, there is a bijection
+  $\phi \colon V(P_{0}) \to V(P)$ carrying the vertex sets of the facets of
+  $P_{0}$ onto those of $P$. Each facet of $P_{0}$ has five vertices, so each
+  facet of $P$ is a $4$-polytope with five vertices, hence a $4$-simplex.
+  Labelling each vertex of $P$ by the label of its preimage under $\phi$
+  gives a $9$-tuple $x$ of distinct vertices whose facet vertex sets are the
+  sets $x_{F}$ for $F \in \mathcal{F}$; thus the facets of $P$ are exactly
+  the simplices $\conv x_{F}$, and $x$ realises $\mathcal{K}$.
+\end{proof}

@@ -1,0 +1,45 @@
+{
+ "bound": "173/1000",
+ "catalogue_sha256": "7bc3077bffa54c5420eeb369c2dbf9095fa65cb98ca6abe1b968105d69970a94",
+ "data_sha256": "01f3422341b04c43d9a68f1bb6f300ccbbab8c60608fff318e8b8e334844c682",
+ "denominator": 1000000000,
+ "maximisers": [
+  {
+   "name": "direct sum of a triangle and three segments",
+   "volume": "263485800009686896233297281974424/1521235975632366284102108987019075",
+   "volume_float": 0.17320508075688773
+  }
+ ],
+ "routes": [
+  {
+   "convexity": false,
+   "eps": 0.001,
+   "name": "sym",
+   "reduced": true
+  },
+  {
+   "convexity": false,
+   "eps": 1e-05,
+   "name": "sym-fine",
+   "reduced": true
+  },
+  {
+   "convexity": false,
+   "eps": null,
+   "name": "bare",
+   "reduced": false
+  },
+  {
+   "convexity": true,
+   "eps": null,
+   "name": "convex",
+   "reduced": false
+  }
+ ],
+ "types": 322,
+ "versions": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "scs": "3.3.1"
+ }
+}

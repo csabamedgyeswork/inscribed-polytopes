@@ -149,6 +149,23 @@ and `git status` then shows no change. For n = 10 this takes a few minutes.
 | Section 6.3 | the exact checks of a certificate | `src/inscribed/certify/` |
 | Remark 10.4, Tables 1–2, values of V* and β | numbers in the text | Step 1 |
 
+## Dimension 5 with nine vertices
+
+The article `papers/maxvol-d5-n9/` proves v5(9) = √3/10, attained by a regular triangle and
+three diameters. The other 321 types of Fukuda, Miyata and Moriyama's list are eliminated at
+the bound 173/1000 by certificates deposited on Zenodo,
+[doi:10.5281/zenodo.25680697](https://doi.org/10.5281/zenodo.25680697), in the same format
+as above. After downloading `inscribed-certificates-d5-n09.tar` (813 MB) into the repository
+folder:
+
+    poetry run pytest tests/papers/maxvol_d5_n9 -q
+    poetry run python scripts/setup_data.py
+    tar -xf inscribed-certificates-d5-n09.tar
+    poetry run python scripts/eliminate_d5n9.py check inscribed-certificates-d5-n09 --complete --workers 8
+
+The check takes about 3 hours with 8 workers and needs 6 GB of memory per worker. A passing
+run ends with `passed: 321 differ: 0 failed: 0 missing: 0`.
+
 ## Producing the certificates
 
 Not needed for checking. Every command takes `-n {7,8,9,10}` (default 10) and `--workers`;
@@ -220,8 +237,9 @@ certificates; `INSCRIBED_FULL_VERIFY=1` rebuilds all of them, which takes hours.
 
 ## Citing
 
-Please cite the software (`CITATION.cff`) and the certificate deposit on Zenodo,
-[doi:10.5281/zenodo.24926435](https://doi.org/10.5281/zenodo.24926435).
+Please cite the software (`CITATION.cff`) and the certificate deposits on Zenodo,
+[doi:10.5281/zenodo.24926435](https://doi.org/10.5281/zenodo.24926435) for dimension 4 and
+[doi:10.5281/zenodo.25680697](https://doi.org/10.5281/zenodo.25680697) for dimension 5.
 
 ## License
 

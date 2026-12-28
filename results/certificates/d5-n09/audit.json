@@ -1,0 +1,15 @@
+{
+ "catalogue_sha256": "7bc3077bffa54c5420eeb369c2dbf9095fa65cb98ca6abe1b968105d69970a94",
+ "distinct_canonical_forms": 322,
+ "maximisers": {
+  "direct sum of a triangle and three segments": [
+   "fmm-9-1"
+  ]
+ },
+ "pairwise_distinct": true,
+ "spheres": true,
+ "types": 322,
+ "winners": [
+  "fmm-9-1"
+ ]
+}
