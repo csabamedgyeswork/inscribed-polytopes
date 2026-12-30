@@ -52,19 +52,23 @@ them \texttt{firsching-7-0} to \texttt{firsching-7-4}.
 
 \begin{theorem}
   \label{thm:seven}
-  Every $P \in \mathcal{P}_{4}(7)$ of combinatorial type $C_{4}(7)$ has
-  $\vol_{4}(P) \leq 41/100$.
+  Every simplicial $P \in \mathcal{P}_{4}(7)$ that is not combinatorially
+  equivalent to \texttt{firsching-7-2} has $\vol_{4}(P) \leq 41/100$. In
+  particular, this holds for every $P \in \mathcal{P}_{4}(7)$ of
+  combinatorial type $C_{4}(7)$.
 \end{theorem}
 
 \begin{proof}
-  By Lemma~\ref{lem:dataseven}, $C_{4}(7)$ is the type of
-  \texttt{firsching-7-0}. The catalogue \artref{catalogue} gives a coherently
-  oriented $\mathcal{C} = (7, \mathcal{F})$ whose facet vertex sets are those
-  of \texttt{firsching-7-0}, and there is a convexity certificate for
-  $\mathcal{C}$ and $\beta = 246/25$ that passes the checks of
+  By Lemma~\ref{lem:dataseven}, $P$ is combinatorially equivalent to
+  \texttt{firsching-7-$k$} for some $k \neq 2$, with $k = 0$ for the type
+  $C_{4}(7)$. For each of these $4$ values of $k$, the catalogue
+  \artref{catalogue} gives a coherently oriented
+  $\mathcal{C}_{k} = (7, \mathcal{F}_{k})$ whose facet vertex sets are those
+  of \texttt{firsching-7-$k$}, and there is a convexity certificate for
+  $\mathcal{C}_{k}$ and $\beta = 246/25$ that passes the checks of
   Section~\ref{sec:verification} \artref{verifier},
   \cite{medgyes-certificates-2026} (Section~\ref{sec:computation}). After
-  relabelling its vertices, $P$ realises $\mathcal{C}$, so
+  relabelling its vertices, $P$ realises $\mathcal{C}_{k}$, so
   Proposition~\ref{prop:convexity-certificate} gives
   $\vol_{4}(P) \leq \beta/4! = 41/100$.
 \end{proof}
@@ -94,14 +98,13 @@ Problem~2 remains open for even $d \geq 6$.
 
 \begin{proof}
   Let $P \in \mathcal{P}_{4}(7)$ have volume $v_{4}(7)$; such $P$ exist by
-  Remark~\ref{rem:attained}. By Remark~\ref{rem:propertyz}, $P$ satisfies
-  Property~Z, and by Corollary~\ref{cor:problem2} it is not cyclic. Hence $P$
-  has maximal volume over the non-cyclic elements of $\mathcal{P}_{4}(7)$
-  satisfying Property~Z, and Theorem~\ref{thm:hl} with
-  Remark~\ref{rem:dim4} gives $\vol_{4}(P) = \sqrt{3}/4$. Moreover, by
-  Theorem~\ref{thm:hl}, $P$ is the convex hull of two diameters of
-  $\mathbb{S}^{3}$ and a regular triangle inscribed in $\mathbb{S}^{3}$, in
-  three mutually orthogonal linear subspaces. The two diameters span the
-  orthogonal complement of the plane of the triangle, and their four
-  endpoints are the vertices of a square in it.
+  Remark~\ref{rem:attained}. By Remark~\ref{rem:propertyz} and
+  Lemma~\ref{lem:simplicial}, $P$ is simplicial. By Lemma~\ref{lem:freesum}
+  and Corollary~\ref{cor:pair} with $(m, l) = (3, 4)$,
+  $v_{4}(7) \geq V^{*} = \sqrt{3}/4 > 41/100$, so Theorem~\ref{thm:seven}
+  shows that $P$ has the combinatorial type of \texttt{firsching-7-2}, which
+  by Lemma~\ref{lem:dataseven} is that of the polytope of
+  Lemma~\ref{lem:freesum} with $(m, l) = (3, 4)$. Corollary~\ref{cor:pair}
+  gives $v_{4}(7) = \vol_{4}(P) \leq V^{*}$, so $v_{4}(7) = V^{*}$, and its
+  equality case identifies $P$.
 \end{proof}
